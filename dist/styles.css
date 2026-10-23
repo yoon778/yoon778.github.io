@@ -21,6 +21,8 @@ dialog{background:var(--bg);color:var(--text);border:1px solid var(--line);borde
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}.hero-stage{transform:none!important}.hero-window{transform:rotate(-3deg)}.hero-phone,.praise-screen,.chat-screen{transform:none!important}.feature-praise:hover .app-screenshot,.feature-chat:hover .app-screenshot{transform:none!important}}
 @media(prefers-reduced-transparency:reduce){.site-header{background:var(--bg);backdrop-filter:none}.theme-panel{background:var(--elevated)}dialog::backdrop{backdrop-filter:none;background:rgba(14,18,26,.75)}}
 .hero-stage{overflow-x:clip;overflow-y:visible}
+.phone-quiz{right:32px}
+@media(max-width:767px){.phone-quiz{right:26px}}
 .chat-screen{width:calc(100% - 50px);max-width:540px;padding:6px;border-radius:15px;transform:translateX(35px) rotate(4deg);margin-top:38px}.chat-screen img{border-radius:9px}
 @media(prefers-reduced-motion:no-preference){.hero-copy>.hero-enter{animation-name:hero-copy-in;animation-duration:.6s}.hero-stage.hero-enter{animation:none}@keyframes hero-copy-in{from{transform:translateY(18px)}to{transform:translateY(0)}}@supports(animation-timeline:view()){.hero-stage.hero-enter{animation:stage-out linear both;animation-timeline:view();animation-range:exit 0% exit 90%}}}
 @media(max-width:767px){.chat-screen{margin-top:25px;transform:translateX(20px) rotate(4deg)}}
