@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko" data-theme="silver">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="개발자 최윤서의 포트폴리오. 게임, 웹, Android 프로젝트의 문제 해결과 구현, GitHub 활동과 배운 점을 소개합니다.">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta property="og:title" content="최윤서 | 생각을 경험으로 만드는 개발자">
+  <meta property="og:description" content="게임의 선택, 하루의 기록, 대화의 흐름을 코드로 구현합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://yoonseo-works-2026.well-myna-1618.chatgpt.site">
+  <meta property="og:image" content="https://yoonseo-works-2026.well-myna-1618.chatgpt.site/assets/schoolrun.webp">
+  <link rel="canonical" href="https://yoonseo-works-2026.well-myna-1618.chatgpt.site">
+  <title>최윤서 | 생각을 경험으로 만드는 개발자</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preload" href="./assets/schoolrun.webp" as="image" imagesrcset="./assets/schoolrun-small.webp 700w, ./assets/schoolrun.webp 1400w" imagesizes="(max-width: 767px) 92vw, 46vw" fetchpriority="high">
+  <link rel="modulepreload" href="./data.js">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    try {
+      const saved = localStorage.getItem('yoonseo-theme');
+      const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'midnight' : 'silver';
+      document.documentElement.dataset.theme = ['silver', 'midnight', 'forest'].includes(saved) ? saved : preferred;
+    } catch {}
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="wordmark" href="#top" aria-label="yoonseo. 최윤서 포트폴리오 홈">yoonseo<span>.</span></a>
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="#work">작업</a>
+        <a href="#journey">여정</a>
+        <a href="#journal">배움과 기록</a>
+        <a href="#about">소개</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-trigger" id="theme-toggle" aria-expanded="false" aria-controls="theme-panel" aria-label="사이트 색상 선택"><span class="theme-orb" aria-hidden="true"></span><span>색상</span></button>
+        <a class="contact-link" href="mailto:choiyoonseo@tukorea.ac.kr">연락하기 <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기"><span></span><span></span></button>
+      </div>
+      <div class="theme-panel" id="theme-panel" hidden>
+        <p>이 포트폴리오의 세 가지 분위기</p>
+        <div class="theme-options" role="group" aria-label="색상 제안">
+          <button data-theme-choice="silver" aria-pressed="true"><span class="palette palette-silver" aria-hidden="true"></span><strong>실버 & 블루</strong><small>명료하고 차분한 기본안</small></button>
+          <button data-theme-choice="midnight" aria-pressed="false"><span class="palette palette-midnight" aria-hidden="true"></span><strong>미드나이트</strong><small>화면과 작업에 집중</small></button>
+          <button data-theme-choice="forest" aria-pressed="false"><span class="palette palette-forest" aria-hidden="true"></span><strong>포레스트</strong><small>부드럽고 담백한 인상</small></button>
+        </div>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="모바일 메뉴" hidden><a href="#work">작업</a><a href="#journey">여정</a><a href="#journal">배움과 기록</a><a href="#about">소개</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-enter">CHOI YOONSEO · DEVELOPER</p>
+        <h1 class="hero-enter" id="hero-title">생각을 경험으로<span>만드는 개발자.</span></h1>
+        <p class="hero-description hero-enter">게임의 선택, 하루의 기록, 대화의 흐름을<br class="desktop-break"> 코드로 구현하는 최윤서입니다.</p>
+        <div class="hero-actions hero-enter"><a class="button primary" href="#work">대표 작업 보기 <span aria-hidden="true">↗</span></a><a class="text-link" href="#about">조금 더 알아보기 <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="hero-stage hero-enter" aria-label="직접 만든 게임과 앱의 실제 화면 모음">
+        <div class="stage-plane" aria-hidden="true"></div>
+        <figure class="hero-window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="./assets/schoolrun.webp" srcset="./assets/schoolrun-small.webp 700w, ./assets/schoolrun.webp 1400w" sizes="(max-width: 767px) 92vw, 46vw" width="1400" height="769" alt="직접 담당한 No Save Love 등교길 미니게임" fetchpriority="high"></figure>
+        <figure class="hero-phone phone-praise"><img src="./assets/giteukhae.webp" width="636" height="1048" alt="기특해의 칭찬일기 화면"></figure>
+        <figure class="hero-phone phone-quiz"><img src="./assets/fan-quiz.webp" width="390" height="844" alt="팬심 체크 퀴즈 화면"></figure>
+      </div>
+    </section>
+
+    <section class="intro-band section-shell reveal" aria-label="작업 범위">
+      <p>아이디어에서 구현까지.<br><strong>결과와 과정을 함께 남깁니다.</strong></p>
+      <div class="scope-stats"><div><strong id="project-count">21</strong><span>프로젝트·학습 활동</span></div><div><strong id="repo-count">19</strong><span>GitHub 저장소</span></div><div><strong>2026</strong><span>계속 쌓이는 기록</span></div></div>
+    </section>
+
+    <section class="work-section section-shell" id="work" aria-labelledby="work-title">
+      <div class="section-heading reveal"><h2 id="work-title">직접 만든, 서로 다른 경험.</h2><p>게임부터 일상 속 앱까지. 문제를 발견하고 작동하는 흐름으로 연결한 작업들입니다.</p></div>
+      <div class="featured-grid">
+        <article class="feature-card feature-game reveal">
+          <div class="feature-copy"><span class="project-kicker">C++ · Win32 · 팀 프로젝트</span><h3>선택하고, 달리고,<br>다른 결말에 도착하다.</h3><p>고백은 세이브 로드가 없다</p><button class="case-link" data-project="no-save-love">프로젝트 이야기 <span aria-hidden="true">↗</span></button></div>
+          <div class="game-screenshot"><img src="./assets/schoolrun.webp" width="1400" height="769" alt="No Save Love 등교길의 캐릭터와 장애물" loading="lazy"></div>
+          <div class="feature-caption"><span>내 역할 · 시나리오, 공동 프로그래밍, 등교길, 유혹피하기</span><span>5 미니게임 · 7 엔딩</span></div>
+        </article>
+        <article class="feature-card feature-praise reveal">
+          <div class="feature-copy"><span class="project-kicker">React · TypeScript · 토스 출시</span><h3>작은 성취에도,<br>다정한 한마디.</h3><p>기특해 · 칭찬일기</p><button class="case-link" data-project="giteukhae">만든 과정 보기 <span aria-hidden="true">↗</span></button></div>
+          <div class="app-screenshot praise-screen"><img src="./assets/giteukhae.webp" width="636" height="1048" alt="기특해의 실제 기록과 칭찬 화면" loading="lazy"></div>
+        </article>
+        <article class="feature-card feature-chat reveal">
+          <div class="feature-copy"><span class="project-kicker">Node.js · OpenAI API · SQLite</span><h3>대화의 다음을,<br>연습할 수 있도록.</h3><p>말사이 · AI 대화 연습</p><button class="case-link" data-project="mal-sai">해결한 문제 보기 <span aria-hidden="true">↗</span></button></div>
+          <div class="app-screenshot chat-screen"><img src="./assets/mal-sai.webp" width="960" height="763" alt="말사이의 AI 호출 없는 로컬 체험 화면" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="work-footnote reveal"><p>화면은 각 프로젝트의 실제 실행·문서용 캡처입니다. 개인 역할과 버전·검증 범위는 상세에서 확인할 수 있습니다.</p><a href="#archive" class="text-link">전체 활동으로 <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="archive-section section-shell" id="archive" aria-labelledby="archive-title">
+      <div class="section-heading reveal"><h2 id="archive-title">만들고, 배우고, 실험한 것들.</h2><p>작은 실습도 하나의 출발점. 프로젝트와 학습 기록을 함께 모았습니다.</p></div>
+      <div class="archive-toolbar reveal">
+        <div class="filter-tabs" role="group" aria-label="활동 종류"><button data-filter="all" aria-pressed="true">전체 <span>21</span></button><button data-filter="game" aria-pressed="false">게임</button><button data-filter="app" aria-pressed="false">웹·앱</button><button data-filter="study" aria-pressed="false">학습</button><button data-filter="experiment" aria-pressed="false">실험</button></div>
+        <div class="search-field"><label class="sr-only" for="project-search">프로젝트·기술 검색</label><input id="project-search" type="search" autocomplete="off" placeholder="프로젝트·기술 검색"><span aria-hidden="true">⌕</span></div>
+      </div>
+      <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+      <div id="project-grid" class="project-grid"></div>
+      <div id="archive-empty" class="empty-state" hidden><h3>아직 일치하는 기록이 없어요.</h3><p>다른 이름이나 기술로 검색해 보세요.</p><button id="reset-search" class="button secondary">전체 작업 보기</button></div>
+      <button id="show-more" class="button secondary show-more">전체 21개 활동 보기 <span aria-hidden="true">＋</span></button>
+      <noscript><p>전체 프로젝트 목록과 상세를 보려면 JavaScript를 켜 주세요. <a href="https://github.com/yoon778">GitHub에서 작업 보기</a></p></noscript>
+    </section>
+
+    <section class="journey-section" id="journey" aria-labelledby="journey-title">
+      <div class="section-shell journey-layout">
+        <div class="journey-heading reveal"><span class="eyebrow">A WORK IN PROGRESS</span><h2 id="journey-title">하나씩 만들며,<br><span>조금씩 넓어지는 세계.</span></h2><p>기초 실습에서 게임으로,<br>게임의 상호작용에서 일상 속 서비스로.</p><span class="journey-year">2026</span></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="journal-section section-shell" id="journal" aria-labelledby="journal-title">
+      <div class="section-heading reveal"><h2 id="journal-title">결과 뒤에 남은 배움.</h2><p>구현에서 다룬 주제와 학습 노트. 그때의 생각은 회고로 덧붙여 갑니다.</p></div>
+      <div class="learning-list" id="learning-list"></div>
+      <div class="reflection-panel reveal"><div><h3>다음 작업을 위한, 오늘의 기록.</h3><p>어려웠던 점과 느낀 점, 다음에 바꿔 볼 것을 짧게 남겨 보세요.</p></div><button id="write-reflection" class="button secondary">내 회고 남기기 <span aria-hidden="true">＋</span></button></div>
+      <div id="saved-reflections" class="saved-reflections" aria-live="polite"></div>
+    </section>
+
+    <section class="about-section section-shell" id="about" aria-labelledby="about-title">
+      <div class="about-intro reveal"><p class="eyebrow">ABOUT ME</p><h2 id="about-title">안녕하세요,<br>개발자 <span>최윤서</span>입니다.</h2><p>게임의 선택, 하루의 기록, 대화의 흐름.<br>사람이 직접 쓰고 반응을 느끼는 경험을 만듭니다.</p></div>
+      <div class="about-details reveal"><div class="about-row"><h3>만들어 온 것</h3><p>Win32·Unity·Roblox 게임<br>웹 서비스와 Apps in Toss 미니앱<br>Android 가계부와 인터랙션 실험</p></div><div class="about-row"><h3>작업에서 다룬 기술</h3><div class="skill-tags"><span>C++</span><span>C#</span><span>Luau</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Kotlin</span></div></div><div class="about-row contact-row"><h3>연결하기</h3><a href="https://github.com/yoon778" target="_blank" rel="noopener noreferrer">GitHub · yoon778 <span aria-hidden="true">↗</span></a><button id="copy-email">choiyoonseo@tukorea.ac.kr <span aria-hidden="true">⧉</span></button></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell"><a class="wordmark" href="#top">yoonseo<span>.</span></a><p>생각을 경험으로, 경험을 다음 배움으로.</p><span>© 2026 최윤서</span></footer>
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title"><button class="dialog-close" data-close-dialog aria-label="프로젝트 상세 닫기">×</button><div id="project-detail"></div></dialog>
+  <dialog id="learning-dialog" class="learning-dialog" aria-labelledby="learning-dialog-title"><button class="dialog-close" data-close-dialog aria-label="학습 기록 닫기">×</button><div id="learning-detail"></div></dialog>
+  <dialog id="reflection-dialog" class="reflection-dialog" aria-labelledby="reflection-title">
+    <button class="dialog-close" data-close-dialog aria-label="회고 작성 닫기">×</button>
+    <form id="reflection-form"><h2 id="reflection-title">오늘의 작업을 남겨요.</h2><p class="form-note">이 브라우저에만 저장되는 개인 메모입니다. 내보내기로 별도 보관할 수 있습니다.</p><label for="reflection-project">관련 작업</label><select id="reflection-project" name="projectId" required></select><label for="reflection-activity">무엇을 했나요?</label><input id="reflection-activity" name="activity" maxlength="160" required placeholder="오늘 작업을 한 줄로"><label for="reflection-feeling">어디서 막혔고, 무엇을 느꼈나요?</label><textarea id="reflection-feeling" name="feeling" rows="3" maxlength="3000" required placeholder="그때의 생각을 그대로 적어도 괜찮아요"></textarea><label for="reflection-learning">배운 점과 다음에 바꿀 것</label><textarea id="reflection-learning" name="learning" rows="3" maxlength="3000" placeholder="다음 작업에 가져갈 한 가지"></textarea><p id="reflection-error" class="form-error" role="alert" hidden></p><button type="submit" class="button primary">회고 저장하기</button></form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

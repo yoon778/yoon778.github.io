@@ -1,0 +1,5 @@
+.local/
+.artifacts/
+outputs/
+node_modules/
+*.log

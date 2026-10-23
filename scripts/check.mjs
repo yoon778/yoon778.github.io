@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { profile, projects, learning, activity } from '../dist/data.js';
+
+const root = resolve(import.meta.dirname, '..');
+const dist = join(root, 'dist');
+const identifiers = new Set(projects.map(project => project.id));
+assert.equal(identifiers.size, projects.length, 'Project IDs must be unique');
+assert.equal(profile.projectCount, projects.length, 'Displayed project count must match data');
+assert.equal(projects.filter(p => p.repository).length + 1, profile.repoCount, 'Repository coverage excludes only the GitHub profile repository');
+for (const project of projects) {
+  assert.ok(['game', 'app', 'study', 'experiment'].includes(project.category), `Invalid category: ${project.id}`);
+  for (const key of ['title', 'summary', 'problem', 'role', 'scope']) assert.ok(project[key], `${project.id} needs ${key}`);
+  assert.ok(project.activities.length > 0 && project.results.length > 0, `${project.id} needs actual activities and outcomes`);
+  for (const url of [project.repoUrl, project.live, project.commitsUrl, ...project.evidence.map(item => item.url)].filter(Boolean)) {
+    const parsed = new URL(url);
+    assert.equal(parsed.protocol, 'https:', `Unsafe URL: ${project.id}`);
+    assert.ok(!parsed.username && !parsed.password, 'No credentials in URLs');
+  }
+  if (project.image) assert.ok(statSync(join(dist, 'assets', project.image)).size > 0, `Missing/empty project image: ${project.image}`);
+  if (project.isFork) assert.ok(project.scope.includes('포크'), 'Forked work needs clear attribution');
+}
+for (const entry of learning) assert.ok(identifiers.has(entry.projectId), `Unknown learning project: ${entry.id}`);
+for (const moment of activity) for (const id of moment.projectIds) assert.ok(identifiers.has(id), `Unknown timeline project: ${id}`);
+const html = readFileSync(join(dist, 'index.html'), 'utf8');
+const app = readFileSync(join(dist, 'app.js'), 'utf8');
+const css = readFileSync(join(dist, 'styles.css'), 'utf8');
+assert.ok(/<html lang="ko"/.test(html), 'Korean document language');
+assert.equal((html.match(/<h1[ >]/g) || []).length, 1, 'One top-level heading');
+assert.ok(css.includes('prefers-reduced-motion'), 'Reduced motion support');
+assert.ok(css.includes('data-theme=midnight') && css.includes('data-theme=forest'), 'Three complete palettes');
+assert.ok(!app.includes('import-notes'), 'No unfinished import control');
+for (const match of html.matchAll(/(?:src|href)="\.\/([^"?#]+)"/g)) assert.ok(existsSync(join(dist, match[1])), `Missing HTML asset: ${match[1]}`);
+for (const file of readdirSync(join(dist, 'assets'))) assert.ok(statSync(join(dist, 'assets', file)).size > 0, `Empty asset: ${file}`);
+for (const file of ['app.js', 'data.js']) execFileSync(process.execPath, ['--check', join(dist, file)]);
+const visibleCopy = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '') + projects.map(p => [p.title, p.subtitle, p.summary, ...p.activities, ...p.results].join(' ')).join(' ');
+assert.ok(!/[—–]/.test(visibleCopy), 'No em-dash styling');
+console.log(`PASS: ${projects.length} activities, ${profile.repoCount} source repositories, attribution, assets, references, syntax, responsive/theme/motion hooks`);

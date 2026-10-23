@@ -1,0 +1,276 @@
+import { profile, projects, learning, activity } from './data.js';
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+const categoryNames = { game: '게임', app: '웹·앱', study: '학습', experiment: '실험' };
+const external = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} <span aria-hidden="true">↗</span></a>`;
+const state = { category: 'all', query: '', expanded: false };
+const noteKey = 'yoonseo-reflections-v1';
+let toastTimer;
+let notes = [];
+let notesReadable = true;
+let activeProject = null;
+
+function toast(message) {
+  const element = $('#toast');
+  clearTimeout(toastTimer);
+  element.textContent = message;
+  element.hidden = false;
+  toastTimer = setTimeout(() => { element.hidden = true; }, 3800);
+}
+
+function syncTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $$('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
+  $('meta[name="theme-color"]').content = { silver: '#fbfbfd', midnight: '#111114', forest: '#f8faf8' }[theme];
+}
+
+syncTheme(document.documentElement.dataset.theme);
+$('#theme-toggle').addEventListener('click', () => {
+  const panel = $('#theme-panel');
+  panel.hidden = !panel.hidden;
+  $('#theme-toggle').setAttribute('aria-expanded', String(!panel.hidden));
+});
+$$('[data-theme-choice]').forEach(button => button.addEventListener('click', () => {
+  syncTheme(button.dataset.themeChoice);
+  try { localStorage.setItem('yoonseo-theme', button.dataset.themeChoice); } catch { toast('색상은 적용되었지만 브라우저에 저장하지 못했어요.'); }
+}));
+
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+systemTheme.addEventListener('change', event => {
+  let chosen;
+  try { chosen = localStorage.getItem('yoonseo-theme'); } catch {}
+  if (!chosen) syncTheme(event.matches ? 'midnight' : 'silver');
+});
+
+function closeTheme(restoreFocus = false) {
+  $('#theme-panel').hidden = true;
+  $('#theme-toggle').setAttribute('aria-expanded', 'false');
+  if (restoreFocus) $('#theme-toggle').focus();
+}
+
+$('#menu-toggle').addEventListener('click', () => {
+  const nav = $('#mobile-nav');
+  nav.hidden = !nav.hidden;
+  $('#menu-toggle').setAttribute('aria-expanded', String(!nav.hidden));
+  $('#menu-toggle').setAttribute('aria-label', nav.hidden ? '메뉴 열기' : '메뉴 닫기');
+});
+$$('#mobile-nav a').forEach(link => link.addEventListener('click', () => {
+  $('#mobile-nav').hidden = true;
+  $('#menu-toggle').setAttribute('aria-expanded', 'false');
+  $('#menu-toggle').setAttribute('aria-label', '메뉴 열기');
+}));
+document.addEventListener('click', event => {
+  if (!event.target.closest('#theme-panel, #theme-toggle')) closeTheme();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    if (!$('#theme-panel').hidden) closeTheme(true);
+    if (!$('#mobile-nav').hidden) {
+      $('#mobile-nav').hidden = true;
+      $('#menu-toggle').setAttribute('aria-expanded', 'false');
+      $('#menu-toggle').setAttribute('aria-label', '메뉴 열기');
+      $('#menu-toggle').focus();
+    }
+  }
+});
+
+function filteredProjects() {
+  const query = state.query.toLocaleLowerCase('ko');
+  return projects.filter(project => {
+    const categoryMatch = state.category === 'all' || project.category === state.category;
+    const text = [project.title, project.shortTitle, project.subtitle, project.summary, project.repository, ...project.tags].join(' ').toLocaleLowerCase('ko');
+    return categoryMatch && (!query || text.includes(query));
+  });
+}
+
+function renderArchive() {
+  const results = filteredProjects();
+  const visible = state.expanded || state.query || state.category !== 'all' ? results : results.slice(0, 6);
+  $('#project-grid').innerHTML = visible.map((project, index) => `<button class="archive-card" data-project="${escape(project.id)}" style="--item-index:${Math.min(index, 6)}"><div><span class="archive-category">${escape(categoryNames[project.category])} · ${escape(project.status)}</span><h3>${escape(project.title)}</h3><p>${escape(project.summary)}</p></div><span class="archive-arrow" aria-hidden="true">↗</span><div class="archive-tags">${project.tags.slice(0, 4).map(tag => `<span>${escape(tag)}</span>`).join('')}</div></button>`).join('');
+  $('#result-count').textContent = `${results.length}개 활동${visible.length < results.length ? ` 중 ${visible.length}개 표시` : ''}`;
+  $('#archive-empty').hidden = results.length > 0;
+  $('#show-more').hidden = visible.length >= results.length;
+  $('#show-more').innerHTML = `전체 ${results.length}개 활동 보기 <span aria-hidden="true">＋</span>`;
+}
+
+$$('[data-filter]').forEach(button => button.addEventListener('click', () => {
+  state.category = button.dataset.filter;
+  state.expanded = false;
+  $$('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  renderArchive();
+}));
+$('#project-search').addEventListener('input', event => {
+  state.query = event.target.value.trim();
+  state.expanded = false;
+  renderArchive();
+});
+$('#show-more').addEventListener('click', () => { state.expanded = true; renderArchive(); });
+$('#reset-search').addEventListener('click', () => {
+  state.category = 'all'; state.query = ''; state.expanded = false;
+  $('#project-search').value = '';
+  $$('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === 'all')));
+  renderArchive();
+  $('#project-search').focus();
+});
+
+function renderProject(project) {
+  const list = (title, values) => values.length ? `<section><h3>${escape(title)}</h3><ul>${values.map(item => `<li>${escape(item)}</li>`).join('')}</ul></section>` : '';
+  return `<header class="detail-header"><p class="detail-status">${escape(categoryNames[project.category])} · ${escape(project.status)} · ${project.year}</p><h2 id="dialog-title">${escape(project.title)}</h2><p>${escape(project.subtitle)}</p><div class="detail-tags">${project.tags.map(tag => `<span>${escape(tag)}</span>`).join('')}</div></header>
+    ${project.image ? `<figure class="detail-image"><img src="./assets/${escape(project.image)}" alt="${escape(project.imageAlt)}"></figure>` : ''}
+    <div class="detail-body"><div class="detail-quicklinks">${project.repoUrl ? `<a class="button secondary" href="${escape(project.repoUrl)}" target="_blank" rel="noopener noreferrer">${project.private ? '비공개 저장소' : 'GitHub에서 보기'} <span aria-hidden="true">↗</span></a>` : ''}${project.live ? `<a class="button primary" href="${escape(project.live)}" target="_blank" rel="noopener noreferrer">서비스 열기 <span aria-hidden="true">↗</span></a>` : ''}<button class="button secondary" data-reflect-project="${escape(project.id)}">이 작업 회고하기 <span aria-hidden="true">＋</span></button></div>
+    <section><h3>어떤 문제를 다뤘나요?</h3><p>${escape(project.problem)}</p></section><section><h3>역할과 작업 범위</h3><p>${escape(project.role)}</p></section>
+    ${list('한 일', project.activities)}${list('남은 결과', project.results)}${list('배움으로 이어지는 주제', project.learning)}
+    <section><h3>기록의 근거</h3><div class="evidence-links">${project.evidence.map(item => external(item.url, item.label)).join('')}${project.commitsUrl ? external(project.commitsUrl, '커밋 기록') : ''}</div>${project.private ? '<p>저장소 접근 권한이 있어야 원문을 확인할 수 있습니다.</p>' : ''}</section>
+    <section class="scope-note"><h3>확인 범위</h3><p>${escape(project.scope)}</p>${project.localEvidence ? `<p class="local-reference">로컬 근거: ${escape(project.localEvidence)}</p>` : ''}${project.lastCommit ? `<p>기본 브랜치의 확인된 최근 커밋: ${escape(project.lastCommit)} · 자료 확인: ${profile.collectedOn}</p>` : ''}</section></div>`;
+}
+
+function openProject(id) {
+  const project = projects.find(item => item.id === id);
+  if (!project) return;
+  activeProject = id;
+  const dialog = $('#project-dialog');
+  $('#project-detail').innerHTML = renderProject(project);
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+document.addEventListener('click', event => {
+  const projectButton = event.target.closest('[data-project]');
+  if (projectButton) openProject(projectButton.dataset.project);
+  const closeButton = event.target.closest('[data-close-dialog]');
+  if (closeButton) closeButton.closest('dialog').close();
+  const reflectionButton = event.target.closest('[data-reflect-project]');
+  if (reflectionButton) {
+    $('#project-dialog').close();
+    openReflection(reflectionButton.dataset.reflectProject);
+  }
+});
+$$('dialog').forEach(dialog => dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+}));
+
+$('#timeline').innerHTML = activity.map(moment => `<article class="timeline-item reveal"><span class="timeline-month">${escape(moment.month)}월</span><div class="timeline-body"><h3>${escape(moment.title)}</h3><p>${escape(moment.text)}</p><div class="timeline-projects">${moment.projectIds.map(id => { const project = projects.find(item => item.id === id); return `<button data-project="${escape(id)}">${escape(project.shortTitle)} <span aria-hidden="true">↗</span></button>`; }).join('')}</div><small>${escape(moment.source)}</small></div></article>`).join('');
+
+$('#learning-list').innerHTML = learning.map(entry => `<button class="learning-item reveal" data-learning="${escape(entry.id)}"><span class="learning-category">${escape(entry.category)}</span><div><h3>${escape(entry.title)}</h3><p>${escape(entry.summary)}</p></div><span class="archive-arrow" aria-hidden="true">↗</span></button>`).join('');
+$$('[data-learning]').forEach(button => button.addEventListener('click', () => {
+  const entry = learning.find(item => item.id === button.dataset.learning);
+  $('#learning-detail').innerHTML = `<article class="learning-detail"><p class="eyebrow">${escape(entry.category)}</p><h2 id="learning-dialog-title">${escape(entry.title)}</h2><p>${escape(entry.body)}</p><p class="source-reference">${escape(entry.reference)}</p><button class="button secondary" id="related-project">관련 작업 살펴보기 <span aria-hidden="true">↗</span></button></article>`;
+  $('#related-project').addEventListener('click', () => { $('#learning-dialog').close(); openProject(entry.projectId); });
+  $('#learning-dialog').showModal();
+}));
+
+function validNote(note) {
+  return note && typeof note === 'object' && typeof note.id === 'string' && typeof note.projectId === 'string' && typeof note.activity === 'string' && typeof note.feeling === 'string' && typeof note.learning === 'string' && typeof note.createdAt === 'string' && !Number.isNaN(Date.parse(note.createdAt));
+}
+
+try {
+  const raw = localStorage.getItem(noteKey);
+  const parsed = raw ? JSON.parse(raw) : [];
+  if (!Array.isArray(parsed) || !parsed.every(validNote)) throw new Error('invalid notes');
+  notes = parsed;
+} catch {
+  notesReadable = false;
+  toast('개인 회고 저장소를 읽지 못했어요. 기존 저장값을 덮어쓰지 않습니다.');
+}
+
+function koreanDate(iso) {
+  return new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeZone: 'Asia/Seoul' }).format(new Date(iso));
+}
+
+function renderNotes() {
+  const container = $('#saved-reflections');
+  if (!notes.length) { container.innerHTML = ''; return; }
+  container.innerHTML = `<div class="notes-heading"><h3>이 브라우저의 개인 회고 ${notes.length}개</h3><div class="note-actions"><button id="export-notes">Markdown 내보내기 ↗</button></div></div>` + [...notes].reverse().map(note => {
+    const project = projects.find(item => item.id === note.projectId);
+    return `<article class="note-card"><header><p>${escape(project?.shortTitle || '그 밖의 활동')} · ${escape(koreanDate(note.createdAt))}</p><button data-delete-note="${escape(note.id)}">삭제</button></header><h4>${escape(note.activity)}</h4><dl><dt>어려움과 느낀 점</dt><dd>${escape(note.feeling)}</dd>${note.learning ? `<dt>배운 점과 다음 시도</dt><dd>${escape(note.learning)}</dd>` : ''}</dl></article>`;
+  }).join('');
+  $('#export-notes').addEventListener('click', exportNotes);
+  container.querySelectorAll('[data-delete-note]').forEach(button => button.addEventListener('click', () => {
+    const remaining = notes.filter(note => note.id !== button.dataset.deleteNote);
+    try { localStorage.setItem(noteKey, JSON.stringify(remaining)); notes = remaining; renderNotes(); toast('이 회고를 삭제했어요.'); } catch { toast('삭제하지 못했어요. 기존 회고는 유지됩니다.'); }
+  }));
+}
+
+function download(content, filename, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = document.createElement('a');
+  link.href = url; link.download = filename; document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportNotes() {
+  const markdown = '# 최윤서 · 작업 회고\n\n' + notes.map(note => {
+    const project = projects.find(item => item.id === note.projectId);
+    return `## ${note.activity}\n\n- 작업: ${project?.title || '그 밖의 활동'}\n- 기록일: ${koreanDate(note.createdAt)}\n\n### 어려움과 느낀 점\n\n${note.feeling}\n\n### 배운 점과 다음 시도\n\n${note.learning || '(미작성)'}\n`;
+  }).join('\n');
+  download(markdown, 'yoonseo-reflections.md', 'text/markdown;charset=utf-8');
+}
+
+$('#reflection-project').innerHTML = projects.map(project => `<option value="${escape(project.id)}">${escape(project.title)}</option>`).join('') + '<option value="other">그 밖의 활동</option>';
+
+function openReflection(projectId) {
+  if (projectId) $('#reflection-project').value = projectId;
+  $('#reflection-error').hidden = true;
+  $('#reflection-dialog').showModal();
+}
+
+$('#write-reflection').addEventListener('click', () => openReflection(activeProject));
+$('#reflection-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const error = $('#reflection-error');
+  if (!notesReadable) {
+    error.textContent = '브라우저 저장소를 읽을 수 없어 저장을 중단했어요. 입력 내용은 지우지 않았습니다.';
+    error.hidden = false; return;
+  }
+  const form = new FormData(event.currentTarget);
+  const record = { id: crypto.randomUUID(), projectId: form.get('projectId'), activity: String(form.get('activity')).trim(), feeling: String(form.get('feeling')).trim(), learning: String(form.get('learning')).trim(), createdAt: new Date().toISOString() };
+  if (!record.activity || !record.feeling) { error.textContent = '작업 내용과 느낀 점을 입력해 주세요.'; error.hidden = false; return; }
+  const next = [...notes, record];
+  try { localStorage.setItem(noteKey, JSON.stringify(next)); } catch { error.textContent = '브라우저에 저장하지 못했어요. 입력 내용을 복사해 별도로 보관해 주세요.'; error.hidden = false; return; }
+  notes = next;
+  renderNotes();
+  $('#reflection-dialog').close();
+  event.currentTarget.reset();
+  toast('이 브라우저에 회고를 저장했어요.');
+});
+
+$('#copy-email').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(profile.email); toast('이메일 주소를 복사했어요.'); } catch { toast(`이메일: ${profile.email}`); }
+});
+
+$('#project-count').textContent = profile.projectCount;
+$('#repo-count').textContent = profile.repoCount;
+renderArchive();
+renderNotes();
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -25px 0px' });
+  $$('.reveal').forEach(element => { element.classList.add('motion-ready'); observer.observe(element); });
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) { $$('.reveal').forEach(element => element.classList.add('is-visible')); observer.disconnect(); }
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  const navigationObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      $$('.desktop-nav a').forEach(link => {
+        if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-15% 0px -45% 0px', threshold: 0 });
+  $$('main > section[id]').forEach(section => navigationObserver.observe(section));
+}
+
+const route = new URLSearchParams(location.search).get('project');
+if (route) openProject(route);
