@@ -14,6 +14,9 @@ for (const project of projects) {
   assert.ok(['game', 'app', 'study', 'experiment'].includes(project.category), `Invalid category: ${project.id}`);
   assert.ok(['personal', 'team', 'learning', 'experiment'].includes(project.track), `Missing activity track: ${project.id}`);
   if (project.category === 'study' || project.isFork) assert.equal(project.track, 'learning', `Coursework must be separate from personal development: ${project.id}`);
+  if (project.track === 'personal') assert.ok(['game', 'web', 'app'].includes(project.kind), `Personal development needs a type: ${project.id}`);
+  if (project.track === 'learning') assert.ok(project.subject, `Learning needs a subject: ${project.id}`);
+  if (project.development) assert.ok(project.development.reason && ['early', 'unverified'].includes(project.development.phase), `Progress flags need evidence: ${project.id}`);
   for (const key of ['title', 'summary', 'problem', 'role', 'scope']) assert.ok(project[key], `${project.id} needs ${key}`);
   assert.ok(project.activities.length > 0 && project.results.length > 0, `${project.id} needs actual activities and outcomes`);
   for (const url of [project.repoUrl, project.live, project.commitsUrl, ...project.evidence.map(item => item.url)].filter(Boolean)) {
@@ -26,6 +29,10 @@ for (const project of projects) {
 }
 assert.equal(projects.find(project => project.id === 'no-save-love').track, 'team', 'The credited team project must not be presented as personal development');
 assert.ok(projects.filter(project => project.track === 'personal').every(project => project.category !== 'study' && !project.isFork), 'No coursework or classroom forks in personal development');
+assert.equal(new Set(projects.filter(project => project.track === 'learning').map(project => project.subject)).size, 7, 'All seven evidenced courses should be available');
+assert.equal(projects.find(project => project.id === 'watch').development.phase, 'early', 'The WFF spike is an initial investigation');
+for (const id of ['coffee', 'roundhouse', 'friend-pet', 'nbbang', 'run-art']) assert.notEqual(projects.find(project => project.id === id).development?.phase, 'early', 'A working prototype is not just a start');
+assert.equal(projects.find(project => project.id === 'good-deeds').previousAttempts[0].label, '보류·보존', 'Documented paused work stays separate from the current service');
 for (const entry of learning) assert.ok(identifiers.has(entry.projectId), `Unknown learning project: ${entry.id}`);
 for (const moment of activity) for (const id of moment.projectIds) assert.ok(identifiers.has(id), `Unknown timeline project: ${id}`);
 const html = readFileSync(join(dist, 'index.html'), 'utf8');

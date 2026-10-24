@@ -50,13 +50,13 @@ const entries = [
     summary: '연습부터 대전까지 연결한 Roblox 1:1 아케이드 격투 프로토타입.',
     tags: ['Luau', 'Roblox Studio', '서버 전투'], image: 'roundhouse.jpg', imageAlt: 'ROUNDHOUSE 로컬 Studio의 공용 광장과 세 링 화면',
     problem: '타격의 반응성과 경기 규칙의 일관성을 함께 다루는 멀티플레이 구조가 필요했습니다.',
-    role: 'GitHub v24와 로컬 v31의 기획·구현·검증 기록 확인. 이 페이지의 최신 기능 설명은 로컬 기록 기준입니다.',
+    role: 'GitHub v33의 구현 문서와 로컬 후속 검증 기록 확인. 이미지와 검증 기록은 각각 표시한 시점의 자료입니다.',
     activities: ['서버의 경기·피격 판정과 클라이언트 모션 분리', '입장·연습·라운드·재대전 흐름 구성', '로컬 후속 작업으로 3개 링·필살기·코스튬·효과음 확장'],
-    results: ['GitHub에 v24 프로토타입과 재현 문서 보관', '2026-10-20 로컬 기록에 6클라이언트와 세 링 동시 경기 검사', '서버가 확인한 접촉에 타격음을 연결한 로컬 v31'],
+    results: ['GitHub에 v33 프로토타입과 재현 문서 보관', '2026-10-20 로컬 기록에 6클라이언트와 세 링 동시 경기 검사', '서버가 확인한 접촉에 타격음을 연결한 구현 기록'],
     learning: ['서버 권한 판정과 클라이언트 피드백의 역할 분리', '절차적 모션과 카메라 반응의 연결', '여러 경기의 상태를 독립적으로 유지하는 구조'],
-    evidence: [{ label: 'GitHub v24와 실행 범위', path: 'README.md' }],
+    evidence: [{ label: 'GitHub 구현과 실행 범위', path: 'README.md' }],
     localEvidence: 'Projects/make_map_roblox/README.md · docs/analysis/v28-multi-ring/README.md · v31-audio/README.md',
-    scope: 'GitHub v24와 2026-10-20 로컬 v31은 서로 다른 상태입니다. 이미지는 로컬 Studio 화면이며 공개 Roblox 출시를 의미하지 않습니다.'
+    scope: '2026-10-25 확인한 GitHub README는 v33입니다. 이미지는 이전 로컬 v28 Studio 화면이며, 검증 기록은 각 문서의 시점에 해당합니다. 공개 Roblox 출시를 의미하지 않습니다.'
   },
   {
     id: 'automoney', repository: 'AutoMoney', title: 'AutoMoney', shortTitle: 'AutoMoney', category: 'app', status: 'Android MVP',
@@ -170,9 +170,24 @@ const entries = [
     activities: ['공 생성 위치·크기 수정', '공의 출렁거림 표현 조정'], results: ['2026-10-14의 변경 커밋 4건에서 활동 확인'], learning: ['움직임을 작은 변경 단위로 조정하는 실습'], evidence: [], scope: 'README가 없어 최근 커밋 메시지로 확인한 범위만 정리했습니다. 상세 과제 목표와 개인 회고는 보완할 항목입니다.'
   },
   {
-    id: 'arcade', title: '방과후 오락실', shortTitle: '방과후 오락실', category: 'game', status: '로컬 프로토타입',
+    id: 'arcade', repository: 'after-school-arcade', title: '방과후 오락실', shortTitle: '방과후 오락실', category: 'game', status: '프로토타입',
     subtitle: '팬을 움직이는 손맛을 실험하다', summary: '볶음밥과 계란프라이를 소재로 팬 조작·투척·충돌을 실험한 브라우저 게임.', tags: ['JavaScript', '3D 프로토타입', 'Web Audio'],
-    activities: ['음식 선택부터 3D 게임 진입·복귀 연결', '팬 접촉·투척·착지와 계란 출렁임 조정', '최고 기록·완성 횟수·음소거 저장'], results: ['두 음식의 3D 프로토타입과 기존 2D 보존본', '냉장고 전환과 동작 줄이기 설정 지원'], learning: ['물리 판정과 시각적 변형의 분리', '조작 반응과 효과음을 함께 다듬는 과정'], evidence: [], localEvidence: 'Projects/after_school_arcade/README.md', scope: '로컬 소스와 README 기준입니다. 연결된 GitHub 저장소나 공개 출시 링크는 확인하지 못했습니다.'
+    activities: ['음식 선택부터 3D 게임 진입·복귀 연결', '팬 접촉·투척·착지와 계란 출렁임 조정', '최고 기록·완성 횟수·음소거 저장'], results: ['두 음식의 3D 프로토타입과 기존 2D 보존본', '냉장고 전환과 동작 줄이기 설정 지원'], learning: ['물리 판정과 시각적 변형의 분리', '조작 반응과 효과음을 함께 다듬는 과정'], evidence: [{ label: '플레이와 실행 범위', path: 'README.md' }], localEvidence: 'Projects/after_school_arcade/README.md', scope: '2026-10-25 GitHub 저장소와 로컬 README에서 플레이 흐름을 확인했습니다. 공개 서비스 출시를 뜻하지 않습니다.'
+  },
+  {
+    id: 'operating-systems', title: '운영체제 학습실', shortTitle: '운영체제', category: 'study', status: '수업·실습',
+    subtitle: '스케줄링과 주소 변환을 따라 읽고 계산하기', summary: 'OSTEP 교재의 개념·숙제 해설과 CPU 스케줄링·페이징·페이지 교체 실험을 정리한 학습 자료.', tags: ['운영체제', 'OSTEP', '스케줄링', '메모리'],
+    activities: ['교재 개념과 공식 숙제의 풀이·출처 정리', '스케줄링·주소 변환·교체 정책의 계산 실험', '문제 풀이와 오답 복습용 학습실 구성'], results: ['개념·숙제·계산·복습 흐름을 갖춘 로컬 학습 웹'], learning: ['CPU 가상화와 프로세스 실행 흐름', '페이징·TLB·페이지 교체 정책의 차이', '공식 실험과 단순화한 학습 모델의 구분'], evidence: [], localEvidence: 'Knowledge/My Second Brain/10 University/2_2_operatingsystem/운영체제_학습웹/사용안내.md', scope: '로컬 사용 안내와 학습 자료를 확인한 요약입니다. 교재 원본 구현을 개인 개발 성과로 계산하지 않으며, 이번 포트폴리오 작업에서 모든 숙제를 다시 실행하지 않았습니다.'
+  },
+  {
+    id: 'algorithms', title: '알고리즘 학습실', shortTitle: '알고리즘', category: 'study', status: '수업·실습',
+    subtitle: '코드의 실행 순서와 비용을 함께 살펴보기', summary: '수업 코드의 개념·실행 추적·호출 횟수·연습 문제와 오답을 정리한 알고리즘 학습 자료.', tags: ['알고리즘', 'Python', '실행 추적', '복잡도'],
+    activities: ['수업 참고 코드와 개념·실행 추적 정리', '빈칸·출력·호출 횟수·OX 문제로 복습', '학습 기록과 오답 재도전 흐름 구성'], results: ['20개 단원의 개념과 연습을 담은 로컬 학습실'], learning: ['알고리즘의 실행 흐름과 연산 횟수', '시각화 함수 호출과 실제 비교·교환의 구분'], evidence: [], localEvidence: 'Knowledge/My Second Brain/10 University/2_2_algorithm/알고리즘_학습웹/사용안내.md', scope: '교수님 수업 저장소를 참고한 학습 자료입니다. 원본 수업 코드를 독자 구현으로 표시하지 않습니다. 기록된 학습실 구성과 실제 개인 숙련도는 구분합니다.'
+  },
+  {
+    id: 'game-math', title: '게임수학 · 매개변수 곡선', shortTitle: '게임수학', category: 'study', status: '수업·실습',
+    subtitle: '수식의 흐름을 설명할 수 있는 말로 정리하기', summary: '매개변수 곡선 단원의 슬라이드 범위와 수식·예시를 설명하는 발표 준비 자료.', tags: ['게임수학', '매개변수 곡선', '발표 준비'],
+    activities: ['제공된 슬라이드와 참고 영상 범위 구분', '수식·풀이의 낭독 대본과 판서 지시 작성', '설명 순서와 영상 대조 메모 정리'], results: ['긴 버전과 간결 버전의 발표용 녹화 대본'], learning: ['매개변수에 따른 곡선 표현', '수식·풀이·화면 전환의 설명 순서'], evidence: [], localEvidence: 'Knowledge/My Second Brain/10 University/2_2_gamemath/발표준비/6-1_매개변수곡선/게임수학_6-1_간결녹화대본.md', scope: '발표 준비 문서의 존재와 범위를 확인했습니다. 촬영 완료, 제출 완료나 평가 결과는 확인하지 않았습니다.'
   },
   {
     id: 'watch', title: 'Watch Animation', shortTitle: 'Watch Animation', category: 'experiment', status: '기술 검증',
@@ -186,12 +201,24 @@ const entries = [
   }
 ];
 
+const kinds = { 'no-save-love': 'game', 'giteukhae': 'app', 'mal-sai': 'web', roundhouse: 'game', automoney: 'app', 'fan-check': 'web', coffee: 'game', 'good-deeds': 'web', 'friend-pet': 'game', nbbang: 'game', 'run-art': 'app', arcade: 'game', watch: 'app' };
+const subjects = { 'windows-study': 'Windows 프로그래밍', 'data-structures': '자료구조', 'graphics-study': '컴퓨터그래픽스', 'star-catcher': '2D 게임 프로그래밍', '2d-course': '2D 게임 프로그래밍', 'drill-09': '2D 게임 프로그래밍', 'lec-11': '2D 게임 프로그래밍', 'operating-systems': '운영체제', algorithms: '알고리즘', 'game-math': '게임수학' };
+const development = {
+  watch: { phase: 'early', label: '초기 착수', reason: 'WFF 워치페이스의 AOD·깨어남 전환 검증만 확인했습니다. 캐릭터 선택·활동 감지·쓰다듬기를 연결하는 일반 앱 구현은 확인되지 않았습니다.' },
+  video: { phase: 'unverified', label: '범위 확인 필요', reason: '영상·이미지 결과물은 있으나 제작 코드와 직접 제작 범위를 확인할 자료가 부족해 초기 착수나 완료로 단정하지 않습니다.' }
+};
+const previousAttempts = { 'good-deeds': [{ title: '혜택줍', label: '보류·보존', reason: '선행동 README에 2026-09-10부터 개발을 보류한다고 명시했습니다. 탐색·보관함·로컬 실행 구현이 남아 있어 시작만 한 작업과 구분합니다.', url: 'https://github.com/yoon778/seonhaengdong/blob/main/README.md' }] };
+
 const projects = entries.map(entry => {
   const repo = source.repositories.find(repo => repo.name === entry.repository);
   const branch = entry.branch || 'main';
   return {
     ...entry,
     track: entry.track || (entry.id === 'no-save-love' ? 'team' : entry.category === 'study' ? 'learning' : entry.category === 'experiment' ? 'experiment' : 'personal'),
+    kind: kinds[entry.id] || null,
+    subject: subjects[entry.id] || null,
+    development: development[entry.id] || null,
+    previousAttempts: previousAttempts[entry.id] || [],
     year: '2026',
     role: entry.role || (repo ? '저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.' : '로컬 자료에서 확인한 활동입니다.'),
     problem: entry.problem || '학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.',
@@ -219,6 +246,6 @@ const activity = [
   { month: '10', title: '상호작용을 더 깊이', text: 'Roblox 격투와 2D 친구 놀이터를 정리하고, 게임 조작·모션·효과음을 로컬 작업으로 다듬었습니다.', projectIds: ['roundhouse', 'friend-pet', 'arcade'], source: 'GitHub·로컬 후속 기록' }
 ];
 
-const profile = { name: '최윤서', english: 'Yoonseo Choi', github: 'https://github.com/yoon778', email: 'choiyoonseo@tukorea.ac.kr', repoCount: source.repositories.length, projectCount: projects.length, collectedOn: '2026-10-23' };
+const profile = { name: '최윤서', english: 'Yoonseo Choi', github: 'https://github.com/yoon778', email: 'choiyoonseo@tukorea.ac.kr', repoCount: source.repositories.length, projectCount: projects.length, collectedOn: source.collectedOn };
 writeFileSync(join(root, 'dist/data.js'), `// GitHub와 로컬 문서를 확인하여 정리한 포트폴리오 스냅샷.\nexport const profile = ${JSON.stringify(profile, null, 2)};\nexport const projects = ${JSON.stringify(projects, null, 2)};\nexport const learning = ${JSON.stringify(learning, null, 2)};\nexport const activity = ${JSON.stringify(activity, null, 2)};\n`);
 console.log(JSON.stringify({ projects: projects.length, githubProjects: projects.filter(p => p.repository).length, localActivities: projects.filter(p => !p.repository).length, sourceRepositories: source.repositories.length }));

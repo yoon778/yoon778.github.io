@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
+const collectedOn = process.argv[2] || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 const output = join(root, '.local');
 mkdirSync(output, { recursive: true });
 const query = `query { viewer { login repositories(first:100, ownerAffiliations:[OWNER]) { nodes {
@@ -15,7 +16,7 @@ const result = JSON.parse(execFileSync('gh', ['api', 'graphql', '-f', `query=${q
 if (result.errors) throw new Error(JSON.stringify(result.errors));
 if (result.data.viewer.login !== 'yoon778') throw new Error('Unexpected GitHub account');
 const repos = result.data.viewer.repositories.nodes;
-writeFileSync(join(output, 'github-evidence.json'), JSON.stringify({ collectedOn: '2026-10-23', owner: 'yoon778', repositories: repos }, null, 2));
+writeFileSync(join(output, 'github-evidence.json'), JSON.stringify({ collectedOn, owner: 'yoon778', repositories: repos }, null, 2));
 for (const repo of repos) {
   const history = repo.defaultBranchRef?.target?.history;
   const text = repo.readme?.text || '';
