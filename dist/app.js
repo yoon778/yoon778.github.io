@@ -4,8 +4,17 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const categoryNames = { game: '게임', app: '웹·앱', study: '학습', experiment: '실험' };
+const trackNames = { personal: '개인 개발', team: '팀 프로젝트', learning: '학습·실습', experiment: '실험', all: '전체 활동' };
+const trackDescriptions = {
+  personal: '서비스와 게임을 직접 기획하고 구현한 개인 프로젝트입니다. 해결한 문제와 구현 결과를 중심으로 소개합니다.',
+  team: '함께 만든 프로젝트입니다. 팀의 결과와 내가 담당한 역할을 구분해서 소개합니다.',
+  learning: '수업·과제·실습과 수업 저장소 포크입니다. 익힌 개념, 직접 구현한 범위와 원본 출처를 함께 남깁니다.',
+  experiment: '기술 검증과 초기 실험 자료입니다. 구현한 범위와 아직 확인하지 못한 부분을 구분합니다.',
+  all: '개인 개발, 팀 프로젝트, 학습·실습과 실험을 모두 살펴볼 수 있습니다.'
+};
+const projectLabel = project => [...new Set([trackNames[project.track], ['game', 'app'].includes(project.category) ? categoryNames[project.category] : '', project.status === '수업·실습' ? '' : project.status])].filter(Boolean).join(' · ');
 const external = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} <span aria-hidden="true">↗</span></a>`;
-const state = { category: 'all', query: '', expanded: false };
+const state = { track: 'personal', query: '', expanded: false };
 const noteKey = 'yoonseo-reflections-v1';
 let toastTimer;
 let notes = [];
@@ -79,24 +88,25 @@ document.addEventListener('keydown', event => {
 function filteredProjects() {
   const query = state.query.toLocaleLowerCase('ko');
   return projects.filter(project => {
-    const categoryMatch = state.category === 'all' || project.category === state.category;
-    const text = [project.title, project.shortTitle, project.subtitle, project.summary, project.repository, ...project.tags].join(' ').toLocaleLowerCase('ko');
-    return categoryMatch && (!query || text.includes(query));
+    const trackMatch = state.track === 'all' || project.track === state.track;
+    const text = [project.title, project.shortTitle, project.subtitle, project.summary, project.repository, categoryNames[project.category], trackNames[project.track], ...project.tags].join(' ').toLocaleLowerCase('ko');
+    return trackMatch && (!query || text.includes(query));
   });
 }
 
 function renderArchive() {
   const results = filteredProjects();
-  const visible = state.expanded || state.query || state.category !== 'all' ? results : results.slice(0, 6);
-  $('#project-grid').innerHTML = visible.map((project, index) => `<button class="archive-card" data-project="${escape(project.id)}" style="--item-index:${Math.min(index, 6)}"><div><span class="archive-category">${escape(categoryNames[project.category])} · ${escape(project.status)}</span><h3>${escape(project.title)}</h3><p>${escape(project.summary)}</p></div><span class="archive-arrow" aria-hidden="true">↗</span><div class="archive-tags">${project.tags.slice(0, 4).map(tag => `<span>${escape(tag)}</span>`).join('')}</div></button>`).join('');
-  $('#result-count').textContent = `${results.length}개 활동${visible.length < results.length ? ` 중 ${visible.length}개 표시` : ''}`;
+  const visible = state.expanded || state.query ? results : results.slice(0, 6);
+  $('#project-grid').innerHTML = visible.map((project, index) => `<button class="archive-card" data-project="${escape(project.id)}" data-track="${escape(project.track)}" style="--item-index:${Math.min(index, 6)}"><div><span class="archive-category">${escape(projectLabel(project))}</span><h3>${escape(project.title)}</h3><p>${escape(project.summary)}</p></div><span class="archive-arrow" aria-hidden="true">↗</span><div class="archive-tags">${project.tags.slice(0, 4).map(tag => `<span>${escape(tag)}</span>`).join('')}</div></button>`).join('');
+  $('#group-description').textContent = trackDescriptions[state.track];
+  $('#result-count').textContent = `${trackNames[state.track]} ${results.length}개${visible.length < results.length ? ` 중 ${visible.length}개 표시` : ''}`;
   $('#archive-empty').hidden = results.length > 0;
   $('#show-more').hidden = visible.length >= results.length;
-  $('#show-more').innerHTML = `전체 ${results.length}개 활동 보기 <span aria-hidden="true">＋</span>`;
+  $('#show-more').innerHTML = `${trackNames[state.track]} ${results.length}개 모두 보기 <span aria-hidden="true">＋</span>`;
 }
 
 $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
-  state.category = button.dataset.filter;
+  state.track = button.dataset.filter;
   state.expanded = false;
   $$('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   renderArchive();
@@ -108,7 +118,7 @@ $('#project-search').addEventListener('input', event => {
 });
 $('#show-more').addEventListener('click', () => { state.expanded = true; renderArchive(); });
 $('#reset-search').addEventListener('click', () => {
-  state.category = 'all'; state.query = ''; state.expanded = false;
+  state.track = 'all'; state.query = ''; state.expanded = false;
   $('#project-search').value = '';
   $$('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === 'all')));
   renderArchive();
@@ -117,11 +127,12 @@ $('#reset-search').addEventListener('click', () => {
 
 function renderProject(project) {
   const list = (title, values) => values.length ? `<section><h3>${escape(title)}</h3><ul>${values.map(item => `<li>${escape(item)}</li>`).join('')}</ul></section>` : '';
-  return `<header class="detail-header"><p class="detail-status">${escape(categoryNames[project.category])} · ${escape(project.status)} · ${project.year}</p><h2 id="dialog-title">${escape(project.title)}</h2><p>${escape(project.subtitle)}</p><div class="detail-tags">${project.tags.map(tag => `<span>${escape(tag)}</span>`).join('')}</div></header>
+  const isLearning = project.track === 'learning';
+  return `<header class="detail-header"><p class="detail-status">${escape(projectLabel(project))} · ${project.year}</p><h2 id="dialog-title">${escape(project.title)}</h2><p>${escape(project.subtitle)}</p><div class="detail-tags">${project.tags.map(tag => `<span>${escape(tag)}</span>`).join('')}</div></header>
     ${project.image ? `<figure class="detail-image"><img src="./assets/${escape(project.image)}" alt="${escape(project.imageAlt)}"></figure>` : ''}
     <div class="detail-body"><div class="detail-quicklinks">${project.repoUrl ? `<a class="button secondary" href="${escape(project.repoUrl)}" target="_blank" rel="noopener noreferrer">${project.private ? '비공개 저장소' : 'GitHub에서 보기'} <span aria-hidden="true">↗</span></a>` : ''}${project.live ? `<a class="button primary" href="${escape(project.live)}" target="_blank" rel="noopener noreferrer">서비스 열기 <span aria-hidden="true">↗</span></a>` : ''}<button class="button secondary" data-reflect-project="${escape(project.id)}">이 작업 회고하기 <span aria-hidden="true">＋</span></button></div>
-    <section><h3>어떤 문제를 다뤘나요?</h3><p>${escape(project.problem)}</p></section><section><h3>역할과 작업 범위</h3><p>${escape(project.role)}</p></section>
-    ${list('한 일', project.activities)}${list('남은 결과', project.results)}${list('배움으로 이어지는 주제', project.learning)}
+    <section><h3>${isLearning ? '학습 목표와 주제' : '어떤 문제를 다뤘나요?'}</h3><p>${escape(project.problem)}</p></section><section><h3>${isLearning ? '실습과 원본 범위' : '역할과 작업 범위'}</h3><p>${escape(project.role)}</p></section>
+    ${list(isLearning ? '학습·실습한 내용' : '한 일', project.activities)}${list(isLearning ? '실습 결과' : '남은 결과', project.results)}${list(isLearning ? '익힌 개념과 개선할 점' : '배움으로 이어지는 주제', project.learning)}
     <section><h3>기록의 근거</h3><div class="evidence-links">${project.evidence.map(item => external(item.url, item.label)).join('')}${project.commitsUrl ? external(project.commitsUrl, '커밋 기록') : ''}</div>${project.private ? '<p>저장소 접근 권한이 있어야 원문을 확인할 수 있습니다.</p>' : ''}</section>
     <section class="scope-note"><h3>확인 범위</h3><p>${escape(project.scope)}</p>${project.localEvidence ? `<p class="local-reference">로컬 근거: ${escape(project.localEvidence)}</p>` : ''}${project.lastCommit ? `<p>기본 브랜치의 확인된 최근 커밋: ${escape(project.lastCommit)} · 자료 확인: ${profile.collectedOn}</p>` : ''}</section></div>`;
 }
@@ -244,6 +255,9 @@ $('#copy-email').addEventListener('click', async () => {
 
 $('#project-count').textContent = profile.projectCount;
 $('#repo-count').textContent = profile.repoCount;
+$$('[data-track-count]').forEach(element => {
+  element.textContent = element.dataset.trackCount === 'all' ? projects.length : projects.filter(project => project.track === element.dataset.trackCount).length;
+});
 renderArchive();
 renderNotes();
 

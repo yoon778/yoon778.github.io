@@ -53,6 +53,7 @@ export const projects = [
       }
     ],
     "scope": "팀 전체 구현과 개인 담당을 구분했습니다. 공통 시스템의 파일별 기여율은 확정하지 않았습니다.",
+    "track": "team",
     "year": "2026",
     "repoUrl": "https://github.com/yoon778/26_WinAPI_No_Save_Love_Project",
     "private": false,
@@ -106,6 +107,7 @@ export const projects = [
       }
     ],
     "scope": "출시 상태는 저장소의 공개 출시 안내와 토스 링크를 기준으로 정리했습니다. 이용자 수나 유지율은 집계 자료가 없습니다.",
+    "track": "personal",
     "year": "2026",
     "repoUrl": "https://github.com/yoon778/giteukhae",
     "private": false,
@@ -159,6 +161,7 @@ export const projects = [
       }
     ],
     "scope": "테스트 수는 2026-10-13 저장소 기록입니다. 실제 AI 품질·학습 효과나 공개 서비스 출시를 뜻하지 않습니다. 화면은 로컬 체험 모드입니다.",
+    "track": "personal",
     "year": "2026",
     "repoUrl": "https://github.com/yoon778/mal-sai",
     "private": false,
@@ -207,6 +210,7 @@ export const projects = [
     ],
     "localEvidence": "Projects/make_map_roblox/README.md · docs/analysis/v28-multi-ring/README.md · v31-audio/README.md",
     "scope": "GitHub v24와 2026-10-20 로컬 v31은 서로 다른 상태입니다. 이미지는 로컬 Studio 화면이며 공개 Roblox 출시를 의미하지 않습니다.",
+    "track": "personal",
     "year": "2026",
     "repoUrl": "https://github.com/yoon778/roundhouse-roblox",
     "private": true,
@@ -253,6 +257,7 @@ export const projects = [
       }
     ],
     "scope": "Android MVP 구현 범위입니다. 실제 금융 계좌 연동이나 스토어 출시, 파싱 정확도 수치는 확인되지 않았습니다.",
+    "track": "personal",
     "year": "2026",
     "repoUrl": "https://github.com/yoon778/AutoMoney",
     "private": false,
@@ -304,6 +309,7 @@ export const projects = [
       }
     ],
     "scope": "문항 수와 화면은 2026-10-12 로컬 기록입니다. 현재 운영 서비스와 동일한 버전이라고 확인한 것은 아닙니다.",
+    "track": "personal",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "repoUrl": "https://github.com/yoon778/f1-fan-check",
@@ -350,6 +356,7 @@ export const projects = [
       }
     ],
     "scope": "main의 초기 그레이박스와 후속 개발 브랜치는 다릅니다. 상세 내용은 개발 브랜치 기준이며 공개 출시 상태가 아닙니다.",
+    "track": "personal",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "repoUrl": "https://github.com/yoon778/extra-shot-please/tree/yoon778/coffee-shop-simulator-prototype",
@@ -396,6 +403,7 @@ export const projects = [
       }
     ],
     "scope": "나무와 숲은 기록을 표현한 것입니다. 실제 식재·탄소 절감 성과나 사용자 수로 해석하지 않습니다.",
+    "track": "personal",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "repoUrl": "https://github.com/yoon778/seonhaengdong",
@@ -445,6 +453,7 @@ export const projects = [
     ],
     "localEvidence": "Projects/damagojji/README.md",
     "scope": "이미지는 GitHub 문서용 자체 데모입니다. 최신 로컬 구현과 다르며, 실제 친구 사진이나 AI 생성 결과가 아닙니다.",
+    "track": "personal",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "repoUrl": "https://github.com/yoon778/damagojji",
@@ -491,6 +500,7 @@ export const projects = [
       }
     ],
     "scope": "예상 분담액을 계산하는 게임입니다. 실제 결제·송금은 수행하지 않습니다.",
+    "track": "personal",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "repoUrl": "https://github.com/yoon778/nbbang-battle",
@@ -536,6 +546,7 @@ export const projects = [
       }
     ],
     "scope": "경로 탐색 프로토타입입니다. 샘플 코스는 실제 완주 성과를 의미하지 않습니다.",
+    "track": "personal",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "repoUrl": "https://github.com/yoon778/appintoss_runningapp",
@@ -577,6 +588,7 @@ export const projects = [
       }
     ],
     "scope": "수업 실습 모음입니다. 전체 예제의 빌드·실행을 이번 포트폴리오 작업에서 재검증하지 않았습니다.",
+    "track": "learning",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
@@ -622,6 +634,7 @@ export const projects = [
     ],
     "localEvidence": "Knowledge/My Second Brain/10 University/2_1_datastrucer/자료구조 - 구현 코드 회고.md",
     "scope": "코드 회고를 바탕으로 정리한 학습입니다. 성능 향상 배수나 모든 과제의 통과를 주장하지 않습니다.",
+    "track": "learning",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
@@ -664,6 +677,7 @@ export const projects = [
       }
     ],
     "scope": "현재 저장소의 기초 계산·자료 처리 범위입니다. 고급 렌더러 제작 경험으로 확대하지 않습니다.",
+    "track": "learning",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
@@ -703,6 +717,7 @@ export const projects = [
         "url": "https://github.com/yoon778/26_2_2d-programming/blob/main/README.md"
       }
     ],
+    "track": "learning",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
@@ -745,6 +760,7 @@ export const projects = [
       }
     ],
     "scope": "수업 원본에서 포크한 저장소입니다. 전체 코드나 원본 커밋을 개인의 독자적 구현 성과로 계산하지 않습니다.",
+    "track": "learning",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
@@ -786,6 +802,7 @@ export const projects = [
         "url": "https://github.com/yoon778/DRILL_09/blob/main/README.md"
       }
     ],
+    "track": "learning",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
@@ -821,6 +838,7 @@ export const projects = [
     ],
     "evidence": [],
     "scope": "README가 없어 최근 커밋 메시지로 확인한 범위만 정리했습니다. 상세 과제 목표와 개인 회고는 보완할 항목입니다.",
+    "track": "learning",
     "year": "2026",
     "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
     "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
@@ -859,6 +877,7 @@ export const projects = [
     "evidence": [],
     "localEvidence": "Projects/after_school_arcade/README.md",
     "scope": "로컬 소스와 README 기준입니다. 연결된 GitHub 저장소나 공개 출시 링크는 확인하지 못했습니다.",
+    "track": "personal",
     "year": "2026",
     "role": "로컬 자료에서 확인한 활동입니다.",
     "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
@@ -896,6 +915,7 @@ export const projects = [
     "evidence": [],
     "localEvidence": "Projects/watch_animation/watchface/README.md",
     "scope": "기술 검증 단계입니다. 배터리 목표 달성, Apple Watch 구현, 제품 출시를 확인한 것은 아닙니다.",
+    "track": "experiment",
     "year": "2026",
     "role": "로컬 자료에서 확인한 활동입니다.",
     "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
@@ -927,6 +947,7 @@ export const projects = [
     "evidence": [],
     "localEvidence": "Projects/make_vidio/output/downloads",
     "scope": "영상 파일의 존재만 확인했습니다. 제작 도구·직접 제작 범위·성과는 아직 확인되지 않아 추가 회고가 필요합니다.",
+    "track": "experiment",
     "year": "2026",
     "role": "로컬 자료에서 확인한 활동입니다.",
     "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",

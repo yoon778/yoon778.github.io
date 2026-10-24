@@ -79,16 +79,16 @@
       <div class="section-heading reveal"><h2 id="work-title">직접 만든, 서로 다른 경험.</h2><p>게임부터 일상 속 앱까지. 문제를 발견하고 작동하는 흐름으로 연결한 작업들입니다.</p></div>
       <div class="featured-grid">
         <article class="feature-card feature-game reveal">
-          <div class="feature-copy"><span class="project-kicker">C++ · Win32 · 팀 프로젝트</span><h3>선택하고, 달리고,<br>다른 결말에 도착하다.</h3><p>고백은 세이브 로드가 없다</p><button class="case-link" data-project="no-save-love">프로젝트 이야기 <span aria-hidden="true">↗</span></button></div>
+          <div class="feature-copy"><span class="project-kicker">팀·수업 프로젝트 · C++ · Win32</span><h3>선택하고, 달리고,<br>다른 결말에 도착하다.</h3><p>고백은 세이브 로드가 없다</p><button class="case-link" data-project="no-save-love">프로젝트 이야기 <span aria-hidden="true">↗</span></button></div>
           <div class="game-screenshot"><img src="./assets/schoolrun.webp" width="1400" height="769" alt="No Save Love 등교길의 캐릭터와 장애물" loading="lazy"></div>
           <div class="feature-caption"><span>내 역할 · 시나리오, 공동 프로그래밍, 등교길, 유혹피하기</span><span>5 미니게임 · 7 엔딩</span></div>
         </article>
         <article class="feature-card feature-praise reveal">
-          <div class="feature-copy"><span class="project-kicker">React · TypeScript · 토스 출시</span><h3>작은 성취에도,<br>다정한 한마디.</h3><p>기특해 · 칭찬일기</p><button class="case-link" data-project="giteukhae">만든 과정 보기 <span aria-hidden="true">↗</span></button></div>
+          <div class="feature-copy"><span class="project-kicker">개인 개발 · React · 토스 출시</span><h3>작은 성취에도,<br>다정한 한마디.</h3><p>기특해 · 칭찬일기</p><button class="case-link" data-project="giteukhae">만든 과정 보기 <span aria-hidden="true">↗</span></button></div>
           <div class="app-screenshot praise-screen"><img src="./assets/giteukhae.webp" width="636" height="1048" alt="기특해의 실제 기록과 칭찬 화면" loading="lazy"></div>
         </article>
         <article class="feature-card feature-chat reveal">
-          <div class="feature-copy"><span class="project-kicker">Node.js · OpenAI API · SQLite</span><h3>대화의 다음을,<br>연습할 수 있도록.</h3><p>말사이 · AI 대화 연습</p><button class="case-link" data-project="mal-sai">해결한 문제 보기 <span aria-hidden="true">↗</span></button></div>
+          <div class="feature-copy"><span class="project-kicker">개인 개발 · Node.js · OpenAI API</span><h3>대화의 다음을,<br>연습할 수 있도록.</h3><p>말사이 · AI 대화 연습</p><button class="case-link" data-project="mal-sai">해결한 문제 보기 <span aria-hidden="true">↗</span></button></div>
           <div class="app-screenshot chat-screen"><img src="./assets/mal-sai.webp" width="960" height="763" alt="말사이의 AI 호출 없는 로컬 체험 화면" loading="lazy"></div>
         </article>
       </div>
@@ -96,15 +96,16 @@
     </section>
 
     <section class="archive-section section-shell" id="archive" aria-labelledby="archive-title">
-      <div class="section-heading reveal"><h2 id="archive-title">만들고, 배우고, 실험한 것들.</h2><p>작은 실습도 하나의 출발점. 프로젝트와 학습 기록을 함께 모았습니다.</p></div>
+      <div class="section-heading reveal"><h2 id="archive-title">만든 것과 배운 것.</h2><p>개인 개발과 팀 프로젝트, 수업·실습 기록을 구분해 살펴보세요.</p></div>
       <div class="archive-toolbar reveal">
-        <div class="filter-tabs" role="group" aria-label="활동 종류"><button data-filter="all" aria-pressed="true">전체 <span>21</span></button><button data-filter="game" aria-pressed="false">게임</button><button data-filter="app" aria-pressed="false">웹·앱</button><button data-filter="study" aria-pressed="false">학습</button><button data-filter="experiment" aria-pressed="false">실험</button></div>
+        <div class="filter-tabs" role="group" aria-label="개발과 학습 분류"><button data-filter="personal" aria-pressed="true">개인 개발 <span data-track-count="personal">11</span></button><button data-filter="team" aria-pressed="false">팀 프로젝트 <span data-track-count="team">1</span></button><button data-filter="learning" aria-pressed="false">학습·실습 <span data-track-count="learning">7</span></button><button data-filter="experiment" aria-pressed="false">실험 <span data-track-count="experiment">2</span></button><button data-filter="all" aria-pressed="false">전체 <span data-track-count="all">21</span></button></div>
         <div class="search-field"><label class="sr-only" for="project-search">프로젝트·기술 검색</label><input id="project-search" type="search" autocomplete="off" placeholder="프로젝트·기술 검색"><span aria-hidden="true">⌕</span></div>
       </div>
+      <p id="group-description" class="group-description">서비스와 게임을 직접 기획하고 구현한 개인 프로젝트입니다.</p>
       <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
       <div id="project-grid" class="project-grid"></div>
       <div id="archive-empty" class="empty-state" hidden><h3>아직 일치하는 기록이 없어요.</h3><p>다른 이름이나 기술로 검색해 보세요.</p><button id="reset-search" class="button secondary">전체 작업 보기</button></div>
-      <button id="show-more" class="button secondary show-more">전체 21개 활동 보기 <span aria-hidden="true">＋</span></button>
+      <button id="show-more" class="button secondary show-more">개인 개발 11개 모두 보기 <span aria-hidden="true">＋</span></button>
       <noscript><p>전체 프로젝트 목록과 상세를 보려면 JavaScript를 켜 주세요. <a href="https://github.com/yoon778">GitHub에서 작업 보기</a></p></noscript>
     </section>
 

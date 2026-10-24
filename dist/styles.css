@@ -21,6 +21,10 @@ dialog{background:var(--bg);color:var(--text);border:1px solid var(--line);borde
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}.hero-stage{transform:none!important}.hero-window{transform:rotate(-3deg)}.hero-phone,.praise-screen,.chat-screen{transform:none!important}.feature-praise:hover .app-screenshot,.feature-chat:hover .app-screenshot{transform:none!important}}
 @media(prefers-reduced-transparency:reduce){.site-header{background:var(--bg);backdrop-filter:none}.theme-panel{background:var(--elevated)}dialog::backdrop{backdrop-filter:none;background:rgba(14,18,26,.75)}}
 .hero-stage{overflow-x:clip;overflow-y:visible}
+.group-description{font-size:12px;line-height:1.8;color:var(--muted);margin-bottom:14px;max-width:760px}
+.filter-tabs{overflow-x:auto;scrollbar-width:thin}.filter-tabs button{flex-shrink:0}
+@media(max-width:767px){.filter-tabs{gap:0;justify-content:flex-start}.filter-tabs button{padding-inline:10px}.group-description{font-size:11px}}
+@media(max-width:374px){.filter-tabs button{padding-inline:8px;font-size:10px}}
 .phone-quiz{right:32px}
 @media(max-width:767px){.phone-quiz{right:26px}}
 .chat-screen{width:calc(100% - 50px);max-width:540px;padding:6px;border-radius:15px;transform:translateX(35px) rotate(4deg);margin-top:38px}.chat-screen img{border-radius:9px}

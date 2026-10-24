@@ -191,6 +191,7 @@ const projects = entries.map(entry => {
   const branch = entry.branch || 'main';
   return {
     ...entry,
+    track: entry.track || (entry.id === 'no-save-love' ? 'team' : entry.category === 'study' ? 'learning' : entry.category === 'experiment' ? 'experiment' : 'personal'),
     year: '2026',
     role: entry.role || (repo ? '저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.' : '로컬 자료에서 확인한 활동입니다.'),
     problem: entry.problem || '학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.',
