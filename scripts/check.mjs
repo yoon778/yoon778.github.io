@@ -9,7 +9,8 @@ const dist = join(root, 'dist');
 const identifiers = new Set(projects.map(project => project.id));
 assert.equal(identifiers.size, projects.length, 'Project IDs must be unique');
 assert.equal(profile.projectCount, projects.length, 'Displayed project count must match data');
-assert.equal(projects.filter(p => p.repository).length + 1, profile.repoCount, 'Repository coverage excludes only the GitHub profile repository');
+// A repository can hold a retired concept and its successor; historical records stay visible.
+assert.equal(new Set(projects.filter(p => p.repository && p.currentRepositoryAvailable !== false).map(p => p.repository)).size + 1, profile.repoCount, 'Current repository coverage must not count renamed or reused repositories twice');
 for (const project of projects) {
   assert.ok(['game', 'app', 'study', 'experiment'].includes(project.category), `Invalid category: ${project.id}`);
   assert.ok(['personal', 'team', 'learning', 'experiment'].includes(project.track), `Missing activity track: ${project.id}`);
@@ -25,6 +26,19 @@ for (const project of projects) {
     assert.ok(!parsed.username && !parsed.password, 'No credentials in URLs');
   }
   if (project.image) assert.ok(statSync(join(dist, 'assets', project.image)).size > 0, `Missing/empty project image: ${project.image}`);
+  assert.ok(['idea', 'active', 'done', 'paused', 'dropped'].includes(project.lifecycle?.state), `Missing project lifecycle: ${project.id}`);
+  assert.ok(project.lifecycle.reason && project.lifecycle.checkedOn && project.lifecycle.sourceLabels?.length, `Lifecycle needs dated evidence: ${project.id}`);
+  if (project.lifecycle.needsConfirmation) assert.ok(project.lifecycle.confirmationQuestion, `Unknown progress needs a specific question: ${project.id}`);
+  assert.ok(!project.localEvidence, `Internal paths must not be shipped: ${project.id}`);
+  if (project.private || project.currentRepositoryAvailable === false) {
+    assert.ok(!project.repoUrl && !project.commitsUrl, `Unavailable repository links must not be exposed: ${project.id}`);
+    assert.ok(!project.evidence.some(e => e.url?.startsWith('https://github.com/yoon778/')), `Private source links must not be shipped: ${project.id}`);
+  }
+  for (const picture of project.gallery || []) {
+    assert.ok(picture.alt && picture.caption, `Screenshots need context: ${project.id}`);
+    assert.ok(!picture.src.includes('..') && existsSync(join(dist, 'assets', picture.src)), `Missing gallery asset: ${picture.src}`);
+  }
+  if (project.imageKind === 'illustration') assert.ok(project.gallery.some(p => p.caption.includes('실제 플레이 캡처 아님')), `Illustration must not imply gameplay: ${project.id}`);
   if (project.isFork) assert.ok(project.scope.includes('포크'), 'Forked work needs clear attribution');
 }
 assert.equal(projects.find(project => project.id === 'no-save-love').track, 'team', 'The credited team project must not be presented as personal development');
@@ -45,7 +59,7 @@ assert.ok(css.includes('data-theme=midnight') && css.includes('data-theme=forest
 assert.ok(!app.includes('import-notes'), 'No unfinished import control');
 for (const match of html.matchAll(/(?:src|href)="\.\/([^"?#]+)"/g)) assert.ok(existsSync(join(dist, match[1])), `Missing HTML asset: ${match[1]}`);
 for (const file of readdirSync(join(dist, 'assets'))) assert.ok(statSync(join(dist, 'assets', file)).size > 0, `Empty asset: ${file}`);
-for (const file of ['app.js', 'data.js']) execFileSync(process.execPath, ['--check', join(dist, file)]);
+for (const file of ['app.js', 'board.js', 'data.js']) execFileSync(process.execPath, ['--check', join(dist, file)]);
 const visibleCopy = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '') + projects.map(p => [p.title, p.subtitle, p.summary, ...p.activities, ...p.results].join(' ')).join(' ');
 assert.ok(!/[—–]/.test(visibleCopy), 'No em-dash styling');
 console.log(`PASS: ${projects.length} activities, ${profile.repoCount} source repositories, attribution, assets, references, syntax, responsive/theme/motion hooks`);

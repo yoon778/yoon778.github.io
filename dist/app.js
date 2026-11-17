@@ -1,4 +1,5 @@
 import { profile, projects, learning, activity } from './data.js';
+import { initBoard, lifecycleNames } from './board.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -13,7 +14,7 @@ const trackDescriptions = {
   experiment: '기술 검증과 초기 실험 자료입니다. 구현한 범위와 아직 확인하지 못한 부분을 구분합니다.',
   all: '개인 개발, 팀 프로젝트, 학습·실습과 실험을 모두 살펴볼 수 있습니다.'
 };
-const projectLabel = project => [...new Set([trackNames[project.track], project.subject || kindNames[project.kind] || '', project.status === '수업·실습' ? '' : project.status])].filter(Boolean).join(' · ');
+const projectLabel = project => [...new Set([trackNames[project.track], project.subject || kindNames[project.kind] || '', project.lifecycle?.needsConfirmation ? '진행 확인 필요' : project.status === '수업·실습' ? '' : project.status])].filter(Boolean).join(' · ');
 const external = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} <span aria-hidden="true">↗</span></a>`;
 const state = { track: 'personal', kind: 'all', subject: 'all', query: '', expanded: false };
 const noteKey = 'yoonseo-reflections-v1';
@@ -100,7 +101,7 @@ function filteredProjects() {
 function renderArchive() {
   const results = filteredProjects();
   const visible = state.expanded || state.query ? results : results.slice(0, 6);
-  $('#project-grid').innerHTML = visible.map((project, index) => `<button class="archive-card" data-project="${escape(project.id)}" data-track="${escape(project.track)}" data-kind="${escape(project.kind || '')}" data-subject="${escape(project.subject || '')}" style="--item-index:${Math.min(index, 6)}"><div><span class="archive-category">${escape(projectLabel(project))}</span><h3>${escape(project.title)}</h3>${project.development ? `<span class="phase-badge">${escape(project.development.label)}</span>` : ''}<p>${escape(project.summary)}</p></div><span class="archive-arrow" aria-hidden="true">↗</span><div class="archive-tags">${project.tags.slice(0, 4).map(tag => `<span>${escape(tag)}</span>`).join('')}</div></button>`).join('');
+  $('#project-grid').innerHTML = visible.map((project, index) => `<button class="archive-card" data-project="${escape(project.id)}" data-track="${escape(project.track)}" data-kind="${escape(project.kind || '')}" data-subject="${escape(project.subject || '')}" style="--item-index:${Math.min(index, 6)}">${project.image ? `<img class="archive-thumbnail" src="./assets/${escape(project.image)}" alt="${escape(project.imageAlt || project.title + ' 개발 화면')}" loading="lazy" width="640" height="360">${project.imageKind === 'illustration' ? '<span class="archive-image-label">소개 이미지</span>' : ''}` : ''}<div><span class="archive-category">${escape(projectLabel(project))}</span><h3>${escape(project.title)}</h3>${project.lifecycle?.needsConfirmation ? '<span class="confirmation-badge">진행 확인 필요</span>' : ''}${project.development ? `<span class="phase-badge">${escape(project.development.label)}</span>` : ''}<p>${escape(project.summary)}</p></div><span class="archive-arrow" aria-hidden="true">↗</span><div class="archive-tags">${project.tags.slice(0, 4).map(tag => `<span>${escape(tag)}</span>`).join('')}</div></button>`).join('');
   $('#personal-kinds').hidden = state.track !== 'personal';
   $('#subject-filter').hidden = state.track !== 'learning';
   const detail = state.track === 'personal' && state.kind !== 'all' ? kindNames[state.kind] : state.track === 'learning' && state.subject !== 'all' ? state.subject : '';
@@ -152,14 +153,20 @@ function renderProject(project) {
   const list = (title, values) => values.length ? `<section><h3>${escape(title)}</h3><ul>${values.map(item => `<li>${escape(item)}</li>`).join('')}</ul></section>` : '';
   const isLearning = project.track === 'learning';
   const progress = project.development ? `<section class="scope-note"><h3>개발 현황 · ${escape(project.development.label)}</h3><p>${escape(project.development.reason)}</p><p>진행 범위 확인: ${escape(profile.collectedOn)}</p></section>` : '';
-  const previous = project.previousAttempts.length ? `<section><h3>이전에 시도한 작업</h3>${project.previousAttempts.map(attempt => `<h4>${escape(attempt.title)} · ${escape(attempt.label)}</h4><p>${escape(attempt.reason)}</p><div class="evidence-links">${external(attempt.url, '보류 기록 확인')}</div>`).join('')}</section>` : '';
+  const previous = project.previousAttempts.length ? `<section><h3>이전에 시도한 작업</h3>${project.previousAttempts.map(attempt => `<h4>${escape(attempt.title)} · ${escape(attempt.label)}</h4><p>${escape(attempt.reason)}</p>${attempt.url && !project.private ? `<div class="evidence-links">${external(attempt.url, '보류 기록 확인')}</div>` : ''}`).join('')}</section>` : '';
+  const life = project.lifecycle || {};
+  const needsConfirmation = life.needsConfirmation || !lifecycleNames[life.state] || life.state === 'unknown';
+  const currentStage = needsConfirmation ? 'unknown' : life.state;
+  const lifecycle = `<section class="lifecycle-detail" data-stage="${escape(currentStage)}"><h3><span class="status-dot" data-stage="${escape(currentStage)}" aria-hidden="true"></span>${escape(lifecycleNames[currentStage])}</h3>${needsConfirmation && life.state && life.state !== 'unknown' ? `<p><strong>마지막 확인 단계</strong> · ${escape(lifecycleNames[life.state] || life.state)}</p>` : ''}<p>${escape(life.reason || '현재 진행 단계를 확인할 기록이 충분하지 않습니다.')}</p>${needsConfirmation && life.confirmationQuestion ? `<p class="confirmation-question"><strong>확인할 내용</strong><br>${escape(life.confirmationQuestion)}</p>` : ''}${life.next ? `<p><strong>다음 단계</strong> · ${escape(life.next)}</p>` : ''}<p class="lifecycle-meta">${escape((life.sourceLabels || []).join(' · ') || '작업 기록')} 확인 · ${escape(life.checkedOn || profile.collectedOn)}</p></section>`;
+  const gallery = project.gallery?.length ? `<div class="detail-gallery">${project.gallery.map(shot => `<figure><a href="./assets/${escape(shot.src)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(shot.alt || project.title)} 원본 화면 보기"><img src="./assets/${escape(shot.src)}" alt="${escape(shot.alt || project.title)}" loading="lazy"></a>${shot.caption ? `<figcaption>${escape(shot.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : '';
   return `<header class="detail-header"><p class="detail-status">${escape(projectLabel(project))} · ${project.year}</p><h2 id="dialog-title">${escape(project.title)}</h2><p>${escape(project.subtitle)}</p><div class="detail-tags">${project.tags.map(tag => `<span>${escape(tag)}</span>`).join('')}</div></header>
-    ${project.image ? `<figure class="detail-image"><img src="./assets/${escape(project.image)}" alt="${escape(project.imageAlt)}"></figure>` : ''}
-    <div class="detail-body"><div class="detail-quicklinks">${project.repoUrl ? `<a class="button secondary" href="${escape(project.repoUrl)}" target="_blank" rel="noopener noreferrer">${project.private ? '비공개 저장소' : 'GitHub에서 보기'} <span aria-hidden="true">↗</span></a>` : ''}${project.live ? `<a class="button primary" href="${escape(project.live)}" target="_blank" rel="noopener noreferrer">서비스 열기 <span aria-hidden="true">↗</span></a>` : ''}<button class="button secondary" data-reflect-project="${escape(project.id)}">이 작업 회고하기 <span aria-hidden="true">＋</span></button></div>
+    ${gallery || (project.image ? `<figure class="detail-image"><img src="./assets/${escape(project.image)}" alt="${escape(project.imageAlt)}"></figure>` : '')}
+    <div class="detail-body"><div class="detail-quicklinks">${project.repoUrl && !project.private ? `<a class="button secondary" href="${escape(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub에서 보기 <span aria-hidden="true">↗</span></a>` : ''}${project.live ? `<a class="button primary" href="${escape(project.live)}" target="_blank" rel="noopener noreferrer">서비스 열기 <span aria-hidden="true">↗</span></a>` : ''}<button class="button secondary" data-reflect-project="${escape(project.id)}">이 작업 회고하기 <span aria-hidden="true">＋</span></button></div>
+    ${lifecycle}
     <section><h3>${isLearning ? '학습 목표와 주제' : '어떤 문제를 다뤘나요?'}</h3><p>${escape(project.problem)}</p></section><section><h3>${isLearning ? '실습과 원본 범위' : '역할과 작업 범위'}</h3><p>${escape(project.role)}</p></section>
     ${progress}${list(isLearning ? '학습·실습한 내용' : '한 일', project.activities)}${list(isLearning ? '실습 결과' : '남은 결과', project.results)}${list(isLearning ? '익힌 개념과 개선할 점' : '배움으로 이어지는 주제', project.learning)}${previous}
-    <section><h3>기록의 근거</h3><div class="evidence-links">${project.evidence.map(item => external(item.url, item.label)).join('')}${project.commitsUrl ? external(project.commitsUrl, '커밋 기록') : ''}</div>${project.private ? '<p>저장소 접근 권한이 있어야 원문을 확인할 수 있습니다.</p>' : ''}</section>
-    <section class="scope-note"><h3>확인 범위</h3><p>${escape(project.scope)}</p>${project.localEvidence ? `<p class="local-reference">로컬 근거: ${escape(project.localEvidence)}</p>` : ''}${project.lastCommit ? `<p>기본 브랜치의 확인된 최근 커밋: ${escape(project.lastCommit)} · 자료 확인: ${profile.collectedOn}</p>` : ''}</section></div>`;
+    <section><h3>기록의 근거</h3>${project.private ? '<p>비공개 작업 기록을 확인해 공개 가능한 구현 범위만 정리했습니다.</p>' : project.evidence.length || project.commitsUrl ? `<div class="evidence-links">${project.evidence.map(item => external(item.url, item.label)).join('')}${project.commitsUrl ? external(project.commitsUrl, '커밋 기록') : ''}</div>` : `<p>${escape((life.sourceLabels || []).join(' · ') || '작업 기록')}에서 확인한 활동 요약입니다. 공개 원문 링크가 없는 기록은 확인 범위에 구분했습니다.</p>`}</section>
+    <section class="scope-note"><h3>확인 범위</h3><p>${escape(project.scope)}</p>${project.lastCommit ? `<p>기본 브랜치의 확인된 최근 커밋: ${escape(project.lastCommit)} · 자료 확인: ${escape(profile.collectedOn)}</p>` : ''}</section></div>`;
 }
 
 function openProject(id) {
@@ -296,6 +303,7 @@ $$('[data-track-count]').forEach(element => {
 });
 renderArchive();
 renderNotes();
+initBoard({ projects, profile });
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
@@ -314,7 +322,7 @@ if ('IntersectionObserver' in window) {
   const navigationObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      $$('.desktop-nav a').forEach(link => {
+      $$('.desktop-nav a, #mobile-nav a').forEach(link => {
         if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
       });
     });

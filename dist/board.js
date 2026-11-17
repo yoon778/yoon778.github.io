@@ -1,0 +1,117 @@
+export const lifecycleNames = { idea: '아이디어', active: '작업중', done: '작업완료', paused: '보류', dropped: '포기', unknown: '진행 확인 필요' };
+const descriptions = {
+  idea: '아직 구현 전인 생각과 계획',
+  active: '구현하고 검증하며 다듬는 중',
+  done: '명시한 범위의 결과물 완성',
+  paused: '잠시 멈추고 다음을 기다리는 작업',
+  dropped: '중단을 결정한 시도와 그 이유',
+  unknown: '마지막 기록은 있지만 현재 단계는 추가 확인이 필요한 작업'
+};
+const emptyMessages = {
+  idea: '확인된 아이디어 단계의 작업이 없습니다.',
+  active: '이 조건에 맞는 진행 중 작업이 없습니다.',
+  done: '이 조건에서 완료로 확인된 작업이 없습니다.',
+  paused: '이 조건에서 보류로 확인된 작업이 없습니다.',
+  dropped: '포기로 확인된 작업이 없습니다. 오래된 기록도 임의로 옮기지 않았습니다.',
+  unknown: '이 조건에서 추가 확인이 필요한 작업은 없습니다.'
+};
+const kindLabels = { game: '게임', web: '웹', app: '앱', learning: '학습', experiment: '실험' };
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+const kinds = project => project.track === 'learning' ? 'learning' : project.track === 'experiment' ? 'experiment' : project.kind || project.category;
+
+export function initBoard({ projects, profile }) {
+  const root = document.querySelector('#studio');
+  if (!root) return;
+  const $ = selector => root.querySelector(selector);
+  const state = { status: 'all', kind: 'all', subject: 'all', query: '', expanded: new Set() };
+  const statuses = Object.keys(lifecycleNames);
+  const stageOf = project => project.lifecycle?.needsConfirmation ? 'unknown' : statuses.includes(project.lifecycle?.state) ? project.lifecycle.state : 'unknown';
+  const dateLabel = value => String(value || '').replaceAll('-', '.');
+  const dateOf = project => project.lifecycle?.lastActivity || '';
+  const allProjects = [...projects].sort((a, b) => dateOf(b).localeCompare(dateOf(a)) || a.title.localeCompare(b.title, 'ko'));
+  $('#board-updated').textContent = dateLabel(profile.collectedOn);
+  document.querySelector('#hero-updated').textContent = dateLabel(profile.collectedOn);
+  const subjects = [...new Set(projects.filter(project => project.track === 'learning').map(project => project.subject).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
+  $('#board-subject').innerHTML += subjects.map(subject => `<option value="${escape(subject)}">${escape(subject)}</option>`).join('');
+
+  function filterByContent(project) {
+    const query = state.query.toLocaleLowerCase('ko');
+    const text = [project.title, project.shortTitle, project.summary, project.updatedSummary, project.subject, project.lifecycle?.reason, ...(project.tags || [])].join(' ').toLocaleLowerCase('ko');
+    return (state.kind === 'all' || kinds(project) === state.kind)
+      && (state.kind !== 'learning' || state.subject === 'all' || project.subject === state.subject)
+      && (!query || text.includes(query));
+  }
+
+  function card(project) {
+    const life = project.lifecycle || {};
+    const category = [kindLabels[kinds(project)], project.track === 'team' ? '팀 작업' : '', project.subject].filter(Boolean).join(' · ');
+    const sourceLabels = (life.sourceLabels || []).join(' + ');
+    const preview = project.image || project.gallery?.[0]?.src;
+    return `<button type="button" class="board-card" data-project="${escape(project.id)}" aria-label="${escape(project.title)} 상세 보기">${preview ? `<span class="board-card-image"><img src="./assets/${escape(preview)}" alt="${escape(project.imageAlt || project.gallery?.[0]?.alt || project.title + (project.imageKind === 'illustration' ? ' 소개 이미지' : ' 개발 화면'))}" loading="lazy" width="480" height="270">${project.imageKind === 'illustration' ? '<span class="image-kind-label">소개 이미지</span>' : ''}</span>` : ''}<span class="board-card-top"><span>${escape(category)}</span><span aria-hidden="true">↗</span></span><h4>${escape(project.title)}</h4>${stageOf(project) === 'unknown' ? '<span class="confirmation-badge">진행 확인 필요</span>' : ''}<p>${escape(project.updatedSummary || project.summary)}</p><span class="board-card-tags">${(project.tags || []).slice(0, 2).map(tag => `<span>${escape(tag)}</span>`).join('')}</span><span class="board-card-bottom"><span>${escape(sourceLabels || '작업 기록')}</span>${dateOf(project) ? `<time datetime="${escape(dateOf(project))}">${escape(dateLabel(dateOf(project)))}</time>` : ''}</span></button>`;
+  }
+
+  function render() {
+    const matching = allProjects.filter(filterByContent);
+    const results = matching.filter(project => state.status === 'all' || stageOf(project) === state.status);
+    const groups = state.status === 'all' ? statuses : [state.status];
+    $('#board-status-filters').innerHTML = [['all', '전체'], ...Object.entries(lifecycleNames)].map(([value, label]) => {
+      const count = value === 'all' ? matching.length : matching.filter(project => stageOf(project) === value).length;
+      return `<button type="button" data-board-status="${value}" aria-pressed="${value === state.status}">${value !== 'all' ? `<span class="status-dot" data-stage="${value}" aria-hidden="true"></span>` : ''}${label}<span class="board-filter-count">${count}</span></button>`;
+    }).join('');
+    const board = $('#project-board');
+    board.dataset.view = state.status === 'all' ? 'all' : 'single';
+    board.innerHTML = groups.map(stage => {
+      const items = results.filter(project => stageOf(project) === stage);
+      const expanded = state.expanded.has(stage);
+      const visible = expanded ? items : items.slice(0, 3);
+      return `<section class="board-column" data-stage="${stage}" aria-labelledby="board-heading-${stage}"><header class="board-column-heading"><h3 id="board-heading-${stage}"><span class="status-dot" data-stage="${stage}" aria-hidden="true"></span>${lifecycleNames[stage]}<span>${items.length}</span></h3><p>${descriptions[stage]}</p></header><div class="board-card-list">${visible.map(card).join('') || `<div class="board-column-empty"><span aria-hidden="true">○</span><p>${emptyMessages[stage]}</p></div>`}</div>${items.length > 3 ? `<button type="button" class="board-more" data-board-expand="${stage}" aria-expanded="${expanded}">${expanded ? '접기' : `${items.length - 3}개 더 보기`} <span aria-hidden="true">${expanded ? '−' : '＋'}</span></button>` : ''}</section>`;
+    }).join('');
+    $('#board-result').textContent = `${results.length}개 작업${state.kind !== 'all' ? ` · ${kindLabels[state.kind]}` : ''}${state.status !== 'all' ? ` · ${lifecycleNames[state.status]}` : ''}${state.query ? ' · 검색 결과' : ''}`;
+    $('#board-empty').hidden = results.length > 0 || (state.kind === 'all' && !state.query && state.status === 'all');
+    $('#board-subject-wrap').hidden = state.kind !== 'learning';
+    root.querySelectorAll('[data-board-kind]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.boardKind === state.kind)));
+  }
+
+  root.addEventListener('click', event => {
+    const status = event.target.closest('[data-board-status]');
+    const kind = event.target.closest('[data-board-kind]');
+    const more = event.target.closest('[data-board-expand]');
+    if (status) {
+      state.status = status.dataset.boardStatus;
+      render();
+      root.querySelector(`[data-board-status="${state.status}"]`).focus({ preventScroll: true });
+    }
+    if (kind) {
+      state.kind = kind.dataset.boardKind;
+      state.subject = 'all';
+      $('#board-subject').value = 'all';
+      state.expanded.clear();
+      render();
+    }
+    if (more) {
+      const key = more.dataset.boardExpand;
+      state.expanded.has(key) ? state.expanded.delete(key) : state.expanded.add(key);
+      render();
+      root.querySelector(`[data-board-expand="${key}"]`).focus({ preventScroll: true });
+    }
+  });
+  $('#board-search').addEventListener('input', event => {
+    state.query = event.target.value.trim();
+    state.expanded.clear();
+    render();
+  });
+  $('#board-subject').addEventListener('change', event => {
+    state.subject = event.target.value;
+    state.expanded.clear();
+    render();
+  });
+  $('#board-reset').addEventListener('click', () => {
+    Object.assign(state, { status: 'all', kind: 'all', subject: 'all', query: '' });
+    state.expanded.clear();
+    $('#board-search').value = '';
+    $('#board-subject').value = 'all';
+    render();
+    $('#board-search').focus();
+  });
+  render();
+}
