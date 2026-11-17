@@ -53,7 +53,7 @@ export function initBoard({ projects, profile }) {
   function render() {
     const matching = allProjects.filter(filterByContent);
     const results = matching.filter(project => state.status === 'all' || stageOf(project) === state.status);
-    const groups = state.status === 'all' ? statuses : [state.status];
+    const groups = state.status === 'all' ? statuses.filter(stage => stage !== 'unknown' || matching.some(project => stageOf(project) === stage)) : [state.status];
     $('#board-status-filters').innerHTML = [['all', '전체'], ...Object.entries(lifecycleNames)].map(([value, label]) => {
       const count = value === 'all' ? matching.length : matching.filter(project => stageOf(project) === value).length;
       return `<button type="button" data-board-status="${value}" aria-pressed="${value === state.status}">${value !== 'all' ? `<span class="status-dot" data-stage="${value}" aria-hidden="true"></span>` : ''}${label}<span class="board-filter-count">${count}</span></button>`;

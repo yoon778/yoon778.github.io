@@ -314,7 +314,7 @@ export const projects = [
     "title": "AutoMoney",
     "shortTitle": "AutoMoney",
     "category": "app",
-    "status": "Android MVP · 개발 중",
+    "status": "포기 · 이전 기록 보존",
     "subtitle": "알림이 거래 기록이 되기까지",
     "summary": "금융 알림을 파싱하고 중복을 판별해 거래·예산·월간 리포트로 연결하는 Android 가계부.",
     "tags": [
@@ -359,17 +359,16 @@ export const projects = [
     "lastCommit": "2026-10-28",
     "commitsUrl": "https://github.com/yoon778/AutoMoney/commits/main",
     "lifecycle": {
-      "state": "active",
-      "reason": "실기기에 설치한 MVP 이력과 개발 중이라는 최신 README를 함께 반영했습니다. 스토어 출시 완료로 분류하지 않습니다.",
+      "state": "dropped",
+      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
       "checkedOn": "2026-11-17",
       "sourceLabels": [
         "GitHub",
-        "Codex"
+        "Codex",
+        "본인 확인"
       ],
-      "next": "지원 알림 형식·권한 흐름과 출시 범위 점검",
-      "lastActivity": "2026-10-28",
-      "needsConfirmation": true,
-      "confirmationQuestion": "MVP 이후 계속 개발 중인지, 보류 또는 이번 범위를 마감했는지 확인이 필요합니다."
+      "next": "종료한 시도에서 배운 점 정리",
+      "lastActivity": "2026-10-28"
     },
     "currentRepositoryAvailable": true
   },
@@ -636,7 +635,7 @@ export const projects = [
     "title": "N빵배틀",
     "shortTitle": "N빵배틀",
     "category": "game",
-    "status": "미니게임 3종 · 프로토타입",
+    "status": "포기 · 이전 기록 보존",
     "subtitle": "한 대의 휴대폰으로 즐기는 식사비 게임",
     "summary": "한 대의 휴대폰에서 세 가지 짧은 게임을 번갈아 즐기고 식사비 분담액을 확인하는 게임.",
     "tags": [
@@ -676,16 +675,15 @@ export const projects = [
     "lastCommit": "2026-10-28",
     "commitsUrl": null,
     "lifecycle": {
-      "state": "active",
-      "reason": "로컬 문서에 세 가지 게임과 Android 구성이 확인됩니다. GitHub의 이전 한 종류 프로토타입과 최신 로컬 범위를 구분합니다.",
+      "state": "dropped",
+      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
       "checkedOn": "2026-11-17",
       "sourceLabels": [
         "GitHub",
-        "로컬 문서"
+        "로컬 문서",
+        "본인 확인"
       ],
-      "next": "세 게임의 실기기 진행·결과 흐름 확인",
-      "needsConfirmation": true,
-      "confirmationQuestion": "세 게임의 구현 이후 계속 개발 중인지와 현재 목표를 확인해야 합니다."
+      "next": "종료한 시도에서 배운 점 정리"
     },
     "currentRepositoryAvailable": true
   },
@@ -695,7 +693,7 @@ export const projects = [
     "title": "런아트",
     "shortTitle": "런아트",
     "category": "app",
-    "status": "이전 프로토타입 · 상태 확인 필요",
+    "status": "포기 · 이전 기록 보존",
     "subtitle": "달리는 길이 그림이 되는 실험",
     "summary": "도안과 최대 거리를 바탕으로 보행 가능한 러닝 경로를 찾는 토스 미니앱 실험.",
     "tags": [
@@ -734,15 +732,14 @@ export const projects = [
     "lastCommit": "2026-10-14",
     "commitsUrl": null,
     "lifecycle": {
-      "state": "active",
-      "reason": "이전 구현 기록은 있지만 현재 저장소 접근과 개발 단계를 확인하지 못했습니다. 기록 부재를 포기로 판정하지 않았습니다.",
+      "state": "dropped",
+      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
       "checkedOn": "2026-11-17",
       "sourceLabels": [
-        "GitHub"
+        "GitHub",
+        "본인 확인"
       ],
-      "next": "원본 소스 위치와 현재 개발 상태 확인",
-      "needsConfirmation": true,
-      "confirmationQuestion": "현재 계속 개발 중인지, 보류 또는 종료했는지 확인이 필요합니다."
+      "next": "종료한 시도에서 배운 점 정리"
     },
     "currentRepositoryAvailable": false
   },
@@ -917,7 +914,7 @@ export const projects = [
     "title": "별 받기",
     "shortTitle": "별 받기",
     "category": "study",
-    "status": "과거 실습 · 현재 상태 확인 필요",
+    "status": "포기 · 이전 기록 보존",
     "subtitle": "입력·진행·다시 시작을 연결한 첫 흐름",
     "summary": "바구니를 움직여 별 다섯 개를 받는 Python·pico2d 2D 게임.",
     "tags": [
@@ -951,15 +948,14 @@ export const projects = [
     "commitsUrl": null,
     "scope": "저장소의 학습·구현 기록을 기준으로 정리했습니다. 이번 작업에서 원본 프로젝트의 전체 실행을 재검증한 것은 아닙니다. 현재 GitHub에서는 저장소를 확인하지 못해 이전 기록만 보존합니다.",
     "lifecycle": {
-      "state": "done",
-      "reason": "이전에 확인한 실습 산출물 범위로 보존합니다. 현재 저장소와 후속 상태는 재확인해야 하며 포기 판정은 아닙니다.",
+      "state": "dropped",
+      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
       "checkedOn": "2026-11-17",
       "sourceLabels": [
-        "GitHub"
+        "GitHub",
+        "본인 확인"
       ],
-      "next": "현재 소스 위치와 실습 후속 기록 확인",
-      "needsConfirmation": true,
-      "confirmationQuestion": "이 실습을 완료한 결과물로 보관했는지 확인이 필요합니다."
+      "next": "종료한 시도에서 배운 점 정리"
     },
     "currentRepositoryAvailable": false
   },
@@ -1029,7 +1025,7 @@ export const projects = [
     "title": "DRILL 09",
     "shortTitle": "DRILL 09",
     "category": "study",
-    "status": "과거 실습 · 현재 상태 확인 필요",
+    "status": "포기 · 이전 기록 보존",
     "subtitle": "움직임을 입력과 시간으로 나누기",
     "summary": "방향키 이동·스프라이트 애니메이션·화면 경계를 익힌 pico2d 과제.",
     "tags": [
@@ -1065,15 +1061,14 @@ export const projects = [
     "commitsUrl": null,
     "scope": "저장소의 학습·구현 기록을 기준으로 정리했습니다. 이번 작업에서 원본 프로젝트의 전체 실행을 재검증한 것은 아닙니다. 현재 GitHub에서는 저장소를 확인하지 못해 이전 기록만 보존합니다.",
     "lifecycle": {
-      "state": "done",
-      "reason": "이전에 확인한 실습 산출물 범위로 보존합니다. 현재 저장소와 후속 상태는 재확인해야 하며 포기 판정은 아닙니다.",
+      "state": "dropped",
+      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
       "checkedOn": "2026-11-17",
       "sourceLabels": [
-        "GitHub"
+        "GitHub",
+        "본인 확인"
       ],
-      "next": "현재 소스 위치와 실습 후속 기록 확인",
-      "needsConfirmation": true,
-      "confirmationQuestion": "실습 완료 여부와 원본 소스가 이동했는지 확인이 필요합니다."
+      "next": "종료한 시도에서 배운 점 정리"
     },
     "currentRepositoryAvailable": false
   },
@@ -1083,7 +1078,7 @@ export const projects = [
     "title": "LEC 11 · 공 움직임",
     "shortTitle": "LEC 11",
     "category": "study",
-    "status": "과거 실습 · 현재 상태 확인 필요",
+    "status": "포기 · 이전 기록 보존",
     "subtitle": "작은 움직임을 반복해서 조정하기",
     "summary": "공의 생성 위치와 크기, 출렁거림을 조정한 Python 수업 활동.",
     "tags": [
@@ -1116,15 +1111,14 @@ export const projects = [
     "lastCommit": "2026-10-14",
     "commitsUrl": null,
     "lifecycle": {
-      "state": "done",
-      "reason": "이전에 확인한 실습 산출물 범위로 보존합니다. 현재 저장소와 후속 상태는 재확인해야 하며 포기 판정은 아닙니다.",
+      "state": "dropped",
+      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
       "checkedOn": "2026-11-17",
       "sourceLabels": [
-        "GitHub"
+        "GitHub",
+        "본인 확인"
       ],
-      "next": "현재 소스 위치와 실습 후속 기록 확인",
-      "needsConfirmation": true,
-      "confirmationQuestion": "이 실습을 완료한 결과물로 보관했는지 확인이 필요합니다."
+      "next": "종료한 시도에서 배운 점 정리"
     },
     "currentRepositoryAvailable": false
   },
@@ -1134,7 +1128,7 @@ export const projects = [
     "title": "방과후 오락실",
     "shortTitle": "방과후 오락실",
     "category": "game",
-    "status": "물리·타이밍 프로토타입",
+    "status": "포기 · 이전 기록 보존",
     "subtitle": "팬을 움직이는 손맛을 실험하다",
     "summary": "팬으로 요리를 뒤집고 물수제비 타이밍을 맞추는 짧은 브라우저 게임 모음.",
     "tags": [
@@ -1172,17 +1166,16 @@ export const projects = [
     "lastCommit": "2026-10-28",
     "commitsUrl": null,
     "lifecycle": {
-      "state": "active",
-      "reason": "짧은 조작의 물리 반응과 타이밍을 실험한 프로토타입입니다. 마지막 검수는 물수제비 콤보·재시작 범위입니다.",
+      "state": "dropped",
+      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
       "checkedOn": "2026-11-17",
       "sourceLabels": [
         "GitHub",
-        "Codex"
+        "Codex",
+        "본인 확인"
       ],
-      "next": "직접 플레이 피드백을 바탕으로 조작감 조정",
-      "lastActivity": "2026-10-29",
-      "needsConfirmation": true,
-      "confirmationQuestion": "프로토타입 실험 이후 개발을 이어가는지, 보류 또는 마감했는지 확인이 필요합니다."
+      "next": "종료한 시도에서 배운 점 정리",
+      "lastActivity": "2026-10-29"
     },
     "currentRepositoryAvailable": true
   },
@@ -1356,7 +1349,7 @@ export const projects = [
     "title": "Watch Animation",
     "shortTitle": "Watch Animation",
     "category": "experiment",
-    "status": "기술 검증",
+    "status": "포기 · 이전 기록 보존",
     "subtitle": "손목 위에서 곁을 지키는 캐릭터",
     "summary": "Wear OS의 상시 표시와 깨어남 전환을 실험한 반려 캐릭터 워치페이스.",
     "tags": [
@@ -1383,7 +1376,7 @@ export const projects = [
     "subject": null,
     "development": {
       "phase": "early",
-      "label": "초기 착수",
+      "label": "포기 전 초기 착수",
       "reason": "WFF 워치페이스의 AOD·깨어남 전환 검증만 확인했습니다. 캐릭터 선택·활동 감지·쓰다듬기를 연결하는 일반 앱 구현은 확인되지 않았습니다."
     },
     "previousAttempts": [],
@@ -1396,16 +1389,15 @@ export const projects = [
     "lastCommit": null,
     "commitsUrl": null,
     "lifecycle": {
-      "state": "active",
-      "reason": "이전에 WFF 워치페이스의 AOD·깨어남 전환만 확인한 초기 기술 검증입니다. 일반 앱·캐릭터 상호작용 구현은 미확인입니다.",
+      "state": "dropped",
+      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
       "checkedOn": "2026-11-17",
       "sourceLabels": [
-        "로컬 문서"
+        "로컬 문서",
+        "본인 확인"
       ],
-      "next": "워치페이스 실기기 표시·배터리와 일반 앱 구현 가능성 확인",
-      "lastActivity": "2026-10-25",
-      "needsConfirmation": true,
-      "confirmationQuestion": "초기 워치페이스 검증 이후 앱 구현을 진행했는지 확인이 필요합니다."
+      "next": "종료한 시도에서 배운 점 정리",
+      "lastActivity": "2026-10-25"
     },
     "currentRepositoryAvailable": false
   },
@@ -1878,7 +1870,7 @@ export const projects = [
   {
     "shortTitle": "FortuneShop",
     "category": "game",
-    "status": "아이디어 · 환경 준비",
+    "status": "포기 · 이전 기록 보존",
     "tags": [
       "Unity",
       "게임 기획"
@@ -1887,7 +1879,7 @@ export const projects = [
     "previousAttempts": [],
     "development": {
       "phase": "early",
-      "label": "구현 전",
+      "label": "포기 전 구현 전",
       "reason": "콘셉트와 환경 준비 기록만 있으며 게임 실행 결과는 확인되지 않았습니다."
     },
     "track": "personal",
@@ -1917,16 +1909,15 @@ export const projects = [
     ],
     "scope": "7월 18일 기록에서 기획과 환경 준비만 확인했습니다. 실행 가능한 게임 구현은 확인하지 않았으며 오래된 기록을 포기로 처리하지 않았습니다.",
     "lifecycle": {
-      "state": "idea",
-      "reason": "게임 콘셉트와 Unity 환경 준비까지만 확인했습니다. 실제 게임 구현·실행 근거는 없습니다.",
+      "state": "dropped",
+      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
       "checkedOn": "2026-11-17",
       "sourceLabels": [
-        "Codex"
+        "Codex",
+        "본인 확인"
       ],
-      "next": "핵심 선택 한 번을 체험하는 최소 프로토타입 범위 결정",
-      "lastActivity": "2026-07-18",
-      "needsConfirmation": true,
-      "confirmationQuestion": "기획 유지, 개발 착수, 종료 중 현재 단계를 확인해야 합니다."
+      "next": "종료한 시도에서 배운 점 정리",
+      "lastActivity": "2026-07-18"
     },
     "currentRepositoryAvailable": false
   },
@@ -2152,7 +2143,7 @@ export const projects = [
   {
     "shortTitle": "DRILL 15",
     "category": "study",
-    "status": "저장소 준비 · 구현 미확인",
+    "status": "포기 · 이전 기록 보존",
     "tags": [
       "Python",
       "pico2d"
@@ -2166,7 +2157,7 @@ export const projects = [
     "previousAttempts": [],
     "development": {
       "phase": "early",
-      "label": "구현 전",
+      "label": "포기 전 구현 전",
       "reason": "현재 기본 브랜치와 커밋이 없는 빈 저장소로 확인했습니다."
     },
     "track": "learning",
@@ -2194,16 +2185,15 @@ export const projects = [
     "learning": [],
     "scope": "11월 17일 조회에서 기본 브랜치·구현 커밋이 없는 저장소입니다. 실행 가능한 실습이 있다고 표시하지 않습니다.",
     "lifecycle": {
-      "state": "idea",
-      "reason": "11월 16일 생성된 저장소만 있고 구현 커밋은 확인되지 않았습니다. 다음 실습의 준비 단계로 표시합니다.",
+      "state": "dropped",
+      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
       "checkedOn": "2026-11-17",
       "sourceLabels": [
-        "GitHub"
+        "GitHub",
+        "본인 확인"
       ],
-      "next": "과제 요구와 첫 구현 기록 추가",
-      "lastActivity": "2026-11-16",
-      "needsConfirmation": true,
-      "confirmationQuestion": "원격 저장소는 비어 있어 로컬 구현이 따로 있는지 확인이 필요합니다."
+      "next": "종료한 시도에서 배운 점 정리",
+      "lastActivity": "2026-11-16"
     },
     "currentRepositoryAvailable": true
   }
