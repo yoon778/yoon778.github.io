@@ -1,11 +1,11 @@
-// 공개·비공개 GitHub 및 로컬 자료를 대조한 포트폴리오 스냅샷.
+// 공개·비공개 GitHub 및 아이디어 문서를 대조한 포트폴리오 스냅샷.
 export const profile = {
   "name": "최윤서",
   "english": "Yoonseo Choi",
   "github": "https://github.com/yoon778",
   "email": "choiyoonseo@tukorea.ac.kr",
   "repoCount": 19,
-  "projectCount": 34,
+  "projectCount": 43,
   "collectedOn": "2026-11-21",
   "publicRepoCount": 7,
   "privateRepoCount": 12,
@@ -1457,7 +1457,12 @@ export const projects = [
       "next": "종료한 시도에서 배운 점 정리",
       "lastActivity": "2026-10-25"
     },
-    "currentRepositoryAvailable": false
+    "currentRepositoryAvailable": false,
+    "ideaOrigin": {
+      "section": "웹·앱 아이디어",
+      "summary": "숫자 대신 움직임으로 시간을 보여주는 워치 구상. 디자인과 대상 기기는 문서에서 미정입니다.",
+      "checkedOn": "2026-11-21"
+    }
   },
   {
     "id": "video",
@@ -1589,6 +1594,11 @@ export const projects = [
       "checkedOn": "2026-11-21",
       "recency": "recent_code",
       "summary": "최근 개인 개발 브랜치의 실제 코드 변경 확인. 기본 브랜치 문서 갱신과 구분합니다."
+    },
+    "ideaOrigin": {
+      "section": "게임 아이디어",
+      "summary": "1인칭에서 물건을 잡고 놓는 거리에 따라 크기가 달라지는 착시 퍼즐. 초기에는 확대·축소 총과 1~4번 인벤토리도 구상했습니다.",
+      "checkedOn": "2026-11-21"
     }
   },
   {
@@ -1893,7 +1903,12 @@ export const projects = [
     ],
     "image": "screenshot-philosophy-verdict.jpg",
     "imageAlt": "철학 재판소의 예시 사건 판결과 철학자 대화 화면",
-    "imageKind": "screenshot"
+    "imageKind": "screenshot",
+    "ideaOrigin": {
+      "section": "웹·앱 아이디어",
+      "summary": "철학자나 위인을 선택해 고민을 전하면, 실제 발언과 사상에 근거해 AI가 의견이나 판결을 내리는 서비스.",
+      "checkedOn": "2026-11-21"
+    }
   },
   {
     "shortTitle": "해 지기 전에",
@@ -2175,6 +2190,11 @@ export const projects = [
       "checkedOn": "2026-11-21",
       "recency": "recent_code",
       "summary": "최근 학교 타워 코드 푸시 확인. 11월 21일 로컬 후속 구현은 아직 원격 범위와 다릅니다."
+    },
+    "ideaOrigin": {
+      "section": "게임 아이디어",
+      "summary": "운동으로 능력치를 반자동 성장시키고 학생 NPC를 상대해 돈을 벌면서 여러 학교를 정복하는 게임 구상.",
+      "checkedOn": "2026-11-21"
     }
   },
   {
@@ -2237,6 +2257,455 @@ export const projects = [
       "checkedOn": "2026-11-21",
       "recency": "recent_code",
       "summary": "최근 초기 Phaser 프로토타입 푸시 확인. 최신 Unity 버전은 로컬 후속 작업입니다."
+    }
+  },
+  {
+    "id": "idea-firefighter",
+    "title": "소방관 게임",
+    "shortTitle": "소방관 게임",
+    "category": "game",
+    "kind": "game",
+    "track": "personal",
+    "subject": null,
+    "status": "아이디어 · 구현 전",
+    "subtitle": "문서에 남긴 다음 작업의 씨앗",
+    "summary": "의태화한 불을 몬스터로 표현하고 원념을 풀어 주는 소방관 액션 게임 구상.",
+    "tags": [
+      "소방관",
+      "액션",
+      "서사"
+    ],
+    "problem": "의태화한 불을 몬스터로 표현하고 원념을 풀어 주는 소방관 액션 게임 구상.",
+    "role": "공유한 아이디어 문서의 콘셉트와 초기 규칙을 정리한 기획 단계입니다.",
+    "activities": [
+      "물·불·신성의 개념을 나누고, 빌딩 구조 출동에서 주인공이 죽음을 맞는 도입부를 구상했습니다."
+    ],
+    "results": [
+      "아이디어 문서에 콘셉트와 미정 항목 기록"
+    ],
+    "learning": [
+      "구조 활동과 불 몬스터의 원념 해소를 어떤 조작으로 연결할지 결정"
+    ],
+    "evidence": [],
+    "scope": "Google Docs 아이디어 문서에 적힌 구상만 반영했습니다. 구현·실행·배포 결과는 확인되지 않았으며 대상 플랫폼과 세부 기능은 기획 과정에서 정할 항목입니다.",
+    "development": null,
+    "previousAttempts": [],
+    "year": "2026",
+    "private": false,
+    "isFork": false,
+    "currentRepositoryAvailable": false,
+    "lifecycle": {
+      "state": "idea",
+      "reason": "문서에 콘셉트를 남긴 아이디어 단계이며 구현 결과로 표시하지 않습니다.",
+      "checkedOn": "2026-11-21",
+      "sourceLabels": [
+        "Google Docs"
+      ],
+      "next": "기획할 내용 · 구조 활동과 불 몬스터의 원념 해소를 어떤 조작으로 연결할지 결정"
+    },
+    "ideaOrigin": {
+      "section": "게임 아이디어",
+      "summary": "의태화한 불을 몬스터로 표현하고 원념을 풀어 주는 소방관 액션 게임 구상. 물·불·신성의 개념을 나누고, 빌딩 구조 출동에서 주인공이 죽음을 맞는 도입부를 구상했습니다.",
+      "checkedOn": "2026-11-21"
+    }
+  },
+  {
+    "id": "idea-pet-snacks",
+    "title": "반려동물 간식 찾기",
+    "shortTitle": "반려동물 간식 찾기",
+    "category": "game",
+    "kind": "game",
+    "track": "personal",
+    "subject": null,
+    "status": "아이디어 · 구현 전",
+    "subtitle": "문서에 남긴 다음 작업의 씨앗",
+    "summary": "강아지나 고양이가 간식을 찾아 몰래 꺼내는 과정을 게임으로 만드는 아이디어.",
+    "tags": [
+      "강아지·고양이",
+      "탐색",
+      "몰래 찾기"
+    ],
+    "problem": "강아지나 고양이가 간식을 찾아 몰래 꺼내는 과정을 게임으로 만드는 아이디어.",
+    "role": "공유한 아이디어 문서의 콘셉트와 초기 규칙을 정리한 기획 단계입니다.",
+    "activities": [
+      "반려동물의 간식 찾기와 몰래 꺼내는 행동을 핵심 경험으로 적었습니다. 구체적인 조작과 진행 방식은 아직 정하지 않았습니다."
+    ],
+    "results": [
+      "아이디어 문서에 콘셉트와 미정 항목 기록"
+    ],
+    "learning": [
+      "간식을 발견하고 몰래 꺼내는 한 장면의 규칙 결정"
+    ],
+    "evidence": [],
+    "scope": "Google Docs 아이디어 문서에 적힌 구상만 반영했습니다. 구현·실행·배포 결과는 확인되지 않았으며 대상 플랫폼과 세부 기능은 기획 과정에서 정할 항목입니다.",
+    "development": null,
+    "previousAttempts": [],
+    "year": "2026",
+    "private": false,
+    "isFork": false,
+    "currentRepositoryAvailable": false,
+    "lifecycle": {
+      "state": "idea",
+      "reason": "문서에 콘셉트를 남긴 아이디어 단계이며 구현 결과로 표시하지 않습니다.",
+      "checkedOn": "2026-11-21",
+      "sourceLabels": [
+        "Google Docs"
+      ],
+      "next": "기획할 내용 · 간식을 발견하고 몰래 꺼내는 한 장면의 규칙 결정"
+    },
+    "ideaOrigin": {
+      "section": "게임 아이디어",
+      "summary": "강아지나 고양이가 간식을 찾아 몰래 꺼내는 과정을 게임으로 만드는 아이디어. 반려동물의 간식 찾기와 몰래 꺼내는 행동을 핵심 경험으로 적었습니다. 구체적인 조작과 진행 방식은 아직 정하지 않았습니다.",
+      "checkedOn": "2026-11-21"
+    }
+  },
+  {
+    "id": "idea-first-person-defense",
+    "title": "1인칭 타워 디펜스",
+    "shortTitle": "1인칭 타워 디펜스",
+    "category": "game",
+    "kind": "game",
+    "track": "personal",
+    "subject": null,
+    "status": "아이디어 · 구현 전",
+    "subtitle": "문서에 남긴 다음 작업의 씨앗",
+    "summary": "1인칭 시점의 타워 디펜스라는 초기 게임 방향.",
+    "tags": [
+      "1인칭",
+      "타워 디펜스"
+    ],
+    "problem": "1인칭 시점의 타워 디펜스라는 초기 게임 방향.",
+    "role": "공유한 아이디어 문서의 콘셉트와 초기 규칙을 정리한 기획 단계입니다.",
+    "activities": [
+      "문서에는 제목만 기록되어 있으며 구체적인 규칙은 미정입니다. 기존 3인칭 최후의 방어선과는 별도 아이디어로 정리합니다."
+    ],
+    "results": [
+      "아이디어 문서에 콘셉트와 미정 항목 기록"
+    ],
+    "learning": [
+      "1인칭 시점에서 직접 할 행동과 방어 규칙 결정"
+    ],
+    "evidence": [],
+    "scope": "Google Docs 아이디어 문서에 적힌 구상만 반영했습니다. 구현·실행·배포 결과는 확인되지 않았으며 대상 플랫폼과 세부 기능은 기획 과정에서 정할 항목입니다.",
+    "development": null,
+    "previousAttempts": [],
+    "year": "2026",
+    "private": false,
+    "isFork": false,
+    "currentRepositoryAvailable": false,
+    "lifecycle": {
+      "state": "idea",
+      "reason": "문서에 콘셉트를 남긴 아이디어 단계이며 구현 결과로 표시하지 않습니다.",
+      "checkedOn": "2026-11-21",
+      "sourceLabels": [
+        "Google Docs"
+      ],
+      "next": "기획할 내용 · 1인칭 시점에서 직접 할 행동과 방어 규칙 결정"
+    },
+    "ideaOrigin": {
+      "section": "게임 아이디어",
+      "summary": "1인칭 시점의 타워 디펜스라는 초기 게임 방향. 문서에는 제목만 기록되어 있으며 구체적인 규칙은 미정입니다. 기존 3인칭 최후의 방어선과는 별도 아이디어로 정리합니다.",
+      "checkedOn": "2026-11-21"
+    }
+  },
+  {
+    "id": "idea-blacksmith",
+    "title": "대장장이 시뮬레이션",
+    "shortTitle": "대장장이 시뮬레이션",
+    "category": "game",
+    "kind": "game",
+    "track": "personal",
+    "subject": null,
+    "status": "아이디어 · 구현 전",
+    "subtitle": "문서에 남긴 다음 작업의 씨앗",
+    "summary": "재료를 모아 무기를 만들고 용사에게 팔아 공방을 키우는 대장장이 시뮬레이션.",
+    "tags": [
+      "시뮬레이션",
+      "무기 제작",
+      "공방"
+    ],
+    "problem": "재료를 모아 무기를 만들고 용사에게 팔아 공방을 키우는 대장장이 시뮬레이션.",
+    "role": "공유한 아이디어 문서의 콘셉트와 초기 규칙을 정리한 기획 단계입니다.",
+    "activities": [
+      "채광이나 몬스터 사냥으로 재료를 모으고 제작·판매·공방 업그레이드로 연결합니다. 최종 목표의 키워드는 용이며, 용의 역할은 미정입니다."
+    ],
+    "results": [
+      "아이디어 문서에 콘셉트와 미정 항목 기록"
+    ],
+    "learning": [
+      "재료 수집·제작·판매의 최소 흐름과 용의 역할 결정"
+    ],
+    "evidence": [],
+    "scope": "Google Docs 아이디어 문서에 적힌 구상만 반영했습니다. 구현·실행·배포 결과는 확인되지 않았으며 대상 플랫폼과 세부 기능은 기획 과정에서 정할 항목입니다.",
+    "development": null,
+    "previousAttempts": [],
+    "year": "2026",
+    "private": false,
+    "isFork": false,
+    "currentRepositoryAvailable": false,
+    "lifecycle": {
+      "state": "idea",
+      "reason": "문서에 콘셉트를 남긴 아이디어 단계이며 구현 결과로 표시하지 않습니다.",
+      "checkedOn": "2026-11-21",
+      "sourceLabels": [
+        "Google Docs"
+      ],
+      "next": "기획할 내용 · 재료 수집·제작·판매의 최소 흐름과 용의 역할 결정"
+    },
+    "ideaOrigin": {
+      "section": "게임 아이디어",
+      "summary": "재료를 모아 무기를 만들고 용사에게 팔아 공방을 키우는 대장장이 시뮬레이션. 채광이나 몬스터 사냥으로 재료를 모으고 제작·판매·공방 업그레이드로 연결합니다. 최종 목표의 키워드는 용이며, 용의 역할은 미정입니다.",
+      "checkedOn": "2026-11-21"
+    }
+  },
+  {
+    "id": "idea-first-person-mafia",
+    "title": "1인칭 마피아",
+    "shortTitle": "1인칭 마피아",
+    "category": "game",
+    "kind": "game",
+    "track": "personal",
+    "subject": null,
+    "status": "아이디어 · 구현 전",
+    "subtitle": "문서에 남긴 다음 작업의 씨앗",
+    "summary": "낮에는 돌아다니며 대화하고, 밤에는 마피아만 움직일 수 있는 1인칭 마피아 게임.",
+    "tags": [
+      "1인칭",
+      "대화",
+      "추리"
+    ],
+    "problem": "낮에는 돌아다니며 대화하고, 밤에는 마피아만 움직일 수 있는 1인칭 마피아 게임.",
+    "role": "공유한 아이디어 문서의 콘셉트와 초기 규칙을 정리한 기획 단계입니다.",
+    "activities": [
+      "밤이 되기 전 자기 방에 돌아가지 못하면 그 자리에서 잠듭니다. 마피아는 밤에도 움직일 수 있다는 시간·이동 규칙을 적었습니다."
+    ],
+    "results": [
+      "아이디어 문서에 콘셉트와 미정 항목 기록"
+    ],
+    "learning": [
+      "낮의 대화와 밤의 이동이 추리에 미치는 규칙 결정"
+    ],
+    "evidence": [],
+    "scope": "Google Docs 아이디어 문서에 적힌 구상만 반영했습니다. 구현·실행·배포 결과는 확인되지 않았으며 대상 플랫폼과 세부 기능은 기획 과정에서 정할 항목입니다.",
+    "development": null,
+    "previousAttempts": [],
+    "year": "2026",
+    "private": false,
+    "isFork": false,
+    "currentRepositoryAvailable": false,
+    "lifecycle": {
+      "state": "idea",
+      "reason": "문서에 콘셉트를 남긴 아이디어 단계이며 구현 결과로 표시하지 않습니다.",
+      "checkedOn": "2026-11-21",
+      "sourceLabels": [
+        "Google Docs"
+      ],
+      "next": "기획할 내용 · 낮의 대화와 밤의 이동이 추리에 미치는 규칙 결정"
+    },
+    "ideaOrigin": {
+      "section": "게임 아이디어",
+      "summary": "낮에는 돌아다니며 대화하고, 밤에는 마피아만 움직일 수 있는 1인칭 마피아 게임. 밤이 되기 전 자기 방에 돌아가지 못하면 그 자리에서 잠듭니다. 마피아는 밤에도 움직일 수 있다는 시간·이동 규칙을 적었습니다.",
+      "checkedOn": "2026-11-21"
+    }
+  },
+  {
+    "id": "idea-food-discovery",
+    "title": "게임처럼 즐기는 주변 맛집 추천",
+    "shortTitle": "게임처럼 즐기는 주변 맛집 추천",
+    "category": "app",
+    "kind": "app",
+    "track": "personal",
+    "subject": null,
+    "status": "아이디어 · 구현 전",
+    "subtitle": "문서에 남긴 다음 작업의 씨앗",
+    "summary": "주변 맛집을 찾는 과정을 게임처럼 즐기는 서비스 아이디어.",
+    "tags": [
+      "맛집 추천",
+      "게임화",
+      "서비스 구상"
+    ],
+    "problem": "주변 맛집을 찾는 과정을 게임처럼 즐기는 서비스 아이디어.",
+    "role": "공유한 아이디어 문서의 콘셉트와 초기 규칙을 정리한 기획 단계입니다.",
+    "activities": [
+      "맛집 탐색의 게임화를 콘셉트로 적었습니다. 적용할 게임 방식과 구체적인 기능은 미정입니다."
+    ],
+    "results": [
+      "아이디어 문서에 콘셉트와 미정 항목 기록"
+    ],
+    "learning": [
+      "맛집 탐색에 적용할 게임 규칙 결정"
+    ],
+    "evidence": [],
+    "scope": "Google Docs 아이디어 문서에 적힌 구상만 반영했습니다. 구현·실행·배포 결과는 확인되지 않았으며 대상 플랫폼과 세부 기능은 기획 과정에서 정할 항목입니다.",
+    "development": null,
+    "previousAttempts": [],
+    "year": "2026",
+    "private": false,
+    "isFork": false,
+    "currentRepositoryAvailable": false,
+    "lifecycle": {
+      "state": "idea",
+      "reason": "문서에 콘셉트를 남긴 아이디어 단계이며 구현 결과로 표시하지 않습니다.",
+      "checkedOn": "2026-11-21",
+      "sourceLabels": [
+        "Google Docs"
+      ],
+      "next": "기획할 내용 · 맛집 탐색에 적용할 게임 규칙 결정"
+    },
+    "ideaOrigin": {
+      "section": "웹·앱 아이디어",
+      "summary": "주변 맛집을 찾는 과정을 게임처럼 즐기는 서비스 아이디어. 맛집 탐색의 게임화를 콘셉트로 적었습니다. 적용할 게임 방식과 구체적인 기능은 미정입니다.",
+      "checkedOn": "2026-11-21"
+    }
+  },
+  {
+    "id": "idea-walking-growth",
+    "title": "걸으면 업그레이드되는 앱",
+    "shortTitle": "걸으면 업그레이드되는 앱",
+    "category": "app",
+    "kind": "app",
+    "track": "personal",
+    "subject": null,
+    "status": "아이디어 · 구현 전",
+    "subtitle": "문서에 남긴 다음 작업의 씨앗",
+    "summary": "걸을수록 앱 속 무언가가 성장하는 걷기 앱 아이디어.",
+    "tags": [
+      "걷기",
+      "성장",
+      "앱 구상"
+    ],
+    "problem": "걸을수록 앱 속 무언가가 성장하는 걷기 앱 아이디어.",
+    "role": "공유한 아이디어 문서의 콘셉트와 초기 규칙을 정리한 기획 단계입니다.",
+    "activities": [
+      "걷기와 성장의 연결을 적었습니다. 무엇을 성장시킬지는 미정입니다."
+    ],
+    "results": [
+      "아이디어 문서에 콘셉트와 미정 항목 기록"
+    ],
+    "learning": [
+      "성장 대상과 걷기 보상의 의미 결정"
+    ],
+    "evidence": [],
+    "scope": "Google Docs 아이디어 문서에 적힌 구상만 반영했습니다. 구현·실행·배포 결과는 확인되지 않았으며 대상 플랫폼과 세부 기능은 기획 과정에서 정할 항목입니다.",
+    "development": null,
+    "previousAttempts": [],
+    "year": "2026",
+    "private": false,
+    "isFork": false,
+    "currentRepositoryAvailable": false,
+    "lifecycle": {
+      "state": "idea",
+      "reason": "문서에 콘셉트를 남긴 아이디어 단계이며 구현 결과로 표시하지 않습니다.",
+      "checkedOn": "2026-11-21",
+      "sourceLabels": [
+        "Google Docs"
+      ],
+      "next": "기획할 내용 · 성장 대상과 걷기 보상의 의미 결정"
+    },
+    "ideaOrigin": {
+      "section": "웹·앱 아이디어",
+      "summary": "걸을수록 앱 속 무언가가 성장하는 걷기 앱 아이디어. 걷기와 성장의 연결을 적었습니다. 무엇을 성장시킬지는 미정입니다.",
+      "checkedOn": "2026-11-21"
+    }
+  },
+  {
+    "id": "idea-animal-care",
+    "title": "작은 동물 친구들의 마음 돌봄 앱",
+    "shortTitle": "작은 동물 친구들의 마음 돌봄 앱",
+    "category": "app",
+    "kind": "app",
+    "track": "personal",
+    "subject": null,
+    "status": "아이디어 · 구현 전",
+    "subtitle": "문서에 남긴 다음 작업의 씨앗",
+    "summary": "작은 동물 캐릭터가 마음을 돌봐주는 앱 콘셉트.",
+    "tags": [
+      "동물 캐릭터",
+      "마음 돌봄",
+      "앱 구상"
+    ],
+    "problem": "작은 동물 캐릭터가 마음을 돌봐주는 앱 콘셉트.",
+    "role": "공유한 아이디어 문서의 콘셉트와 초기 규칙을 정리한 기획 단계입니다.",
+    "activities": [
+      "작은 동물 친구들의 마음 돌봄이라는 방향을 적었습니다. 구체적인 기능과 방식은 미정이며 기특해와 동일한 서비스로 단정하지 않습니다."
+    ],
+    "results": [
+      "아이디어 문서에 콘셉트와 미정 항목 기록"
+    ],
+    "learning": [
+      "캐릭터의 돌봄 방식과 사용자가 남길 기록 결정"
+    ],
+    "evidence": [],
+    "scope": "Google Docs 아이디어 문서에 적힌 구상만 반영했습니다. 구현·실행·배포 결과는 확인되지 않았으며 대상 플랫폼과 세부 기능은 기획 과정에서 정할 항목입니다.",
+    "development": null,
+    "previousAttempts": [],
+    "year": "2026",
+    "private": false,
+    "isFork": false,
+    "currentRepositoryAvailable": false,
+    "lifecycle": {
+      "state": "idea",
+      "reason": "문서에 콘셉트를 남긴 아이디어 단계이며 구현 결과로 표시하지 않습니다.",
+      "checkedOn": "2026-11-21",
+      "sourceLabels": [
+        "Google Docs"
+      ],
+      "next": "기획할 내용 · 캐릭터의 돌봄 방식과 사용자가 남길 기록 결정"
+    },
+    "ideaOrigin": {
+      "section": "웹·앱 아이디어",
+      "summary": "작은 동물 캐릭터가 마음을 돌봐주는 앱 콘셉트. 작은 동물 친구들의 마음 돌봄이라는 방향을 적었습니다. 구체적인 기능과 방식은 미정이며 기특해와 동일한 서비스로 단정하지 않습니다.",
+      "checkedOn": "2026-11-21"
+    }
+  },
+  {
+    "id": "idea-fortune-judgement",
+    "title": "점술가 인상 판정 게임",
+    "shortTitle": "점술가 인상 판정 게임",
+    "category": "game",
+    "kind": "game",
+    "track": "personal",
+    "subject": null,
+    "status": "아이디어 · 구현 전",
+    "subtitle": "문서에 남긴 다음 작업의 씨앗",
+    "summary": "점술가가 손님을 보고 판정하며, 결과가 뒤늦게 드러나거나 하루 점수로 나오는 게임. 실제 점술을 배우는 방향과 손님을 속이는 방향을 함께 구상했습니다.",
+    "tags": [
+      "점술",
+      "판정",
+      "사후 결과"
+    ],
+    "problem": "점술가가 손님을 보고 판정하며, 결과가 뒤늦게 드러나거나 하루 점수로 나오는 게임. 실제 점술을 배우는 방향과 손님을 속이는 방향을 함께 구상했습니다.",
+    "role": "공유한 아이디어 문서의 콘셉트와 초기 규칙을 정리한 기획 단계입니다.",
+    "activities": [
+      "손님 판정의 결과를 나중에 확인하거나 하루 점수로 보여주는 방향입니다. 실제 점술을 배우는 방식과 손님을 속이는 방식을 함께 구상했습니다."
+    ],
+    "results": [
+      "아이디어 문서에 콘셉트와 미정 항목 기록"
+    ],
+    "learning": [
+      "판정의 기준과 결과를 확인하는 하루의 흐름 결정"
+    ],
+    "evidence": [],
+    "scope": "Google Docs 아이디어 문서에 적힌 구상만 반영했습니다. 구현·실행·배포 결과는 확인되지 않았으며 대상 플랫폼과 세부 기능은 기획 과정에서 정할 항목입니다.",
+    "development": null,
+    "previousAttempts": [],
+    "year": "2026",
+    "private": false,
+    "isFork": false,
+    "currentRepositoryAvailable": false,
+    "lifecycle": {
+      "state": "idea",
+      "reason": "문서에 콘셉트를 남긴 아이디어 단계이며 구현 결과로 표시하지 않습니다.",
+      "checkedOn": "2026-11-21",
+      "sourceLabels": [
+        "Google Docs"
+      ],
+      "next": "기획할 내용 · 판정의 기준과 결과를 확인하는 하루의 흐름 결정"
+    },
+    "ideaOrigin": {
+      "section": "게임 아이디어",
+      "summary": "점술가가 손님을 보고 판정하며, 결과가 뒤늦게 드러나거나 하루 점수로 나오는 게임. 실제 점술을 배우는 방향과 손님을 속이는 방향을 함께 구상했습니다. 손님 판정의 결과를 나중에 확인하거나 하루 점수로 보여주는 방향입니다. 실제 점술을 배우는 방식과 손님을 속이는 방식을 함께 구상했습니다.",
+      "checkedOn": "2026-11-21"
     }
   }
 ];
@@ -2401,5 +2870,98 @@ export const activity = [
       "magic-on-shift"
     ],
     "source": "GitHub · 로컬 문서 · 2026.11.21 확인"
+  }
+];
+export const ideaNotes = [
+  {
+    "id": "doc-idea-1",
+    "title": "소방관 게임",
+    "projectId": "idea-firefighter",
+    "summary": "의태화한 불을 몬스터로 표현하고 원념을 풀어 주는 소방관 액션 게임 구상.",
+    "section": "게임 아이디어"
+  },
+  {
+    "id": "doc-idea-2",
+    "title": "반려동물 간식 찾기",
+    "projectId": "idea-pet-snacks",
+    "summary": "강아지나 고양이가 간식을 찾아 몰래 꺼내는 과정을 게임으로 만드는 아이디어.",
+    "section": "게임 아이디어"
+  },
+  {
+    "id": "doc-idea-3",
+    "title": "1인칭 타워 디펜스",
+    "projectId": "idea-first-person-defense",
+    "summary": "1인칭 시점의 타워 디펜스라는 초기 게임 방향.",
+    "section": "게임 아이디어"
+  },
+  {
+    "id": "doc-idea-4",
+    "title": "대장장이 시뮬레이션",
+    "projectId": "idea-blacksmith",
+    "summary": "재료를 모아 무기를 만들고 용사에게 팔아 공방을 키우는 대장장이 시뮬레이션.",
+    "section": "게임 아이디어"
+  },
+  {
+    "id": "doc-idea-5",
+    "title": "점술가 인상 판정 게임",
+    "projectId": "idea-fortune-judgement",
+    "summary": "점술가가 손님을 보고 판정하며, 결과가 뒤늦게 드러나거나 하루 점수로 나오는 게임. 실제 점술을 배우는 방향과 손님을 속이는 방향을 함께 구상했습니다.",
+    "section": "게임 아이디어"
+  },
+  {
+    "id": "doc-idea-6",
+    "title": "1인칭 마피아",
+    "projectId": "idea-first-person-mafia",
+    "summary": "낮에는 돌아다니며 대화하고, 밤에는 마피아만 움직일 수 있는 1인칭 마피아 게임.",
+    "section": "게임 아이디어"
+  },
+  {
+    "id": "doc-idea-7",
+    "title": "물건 크기를 바꾸는 3D 착시 게임",
+    "projectId": "out-of-scale",
+    "summary": "1인칭에서 물건을 잡고 놓는 거리에 따라 크기가 달라지는 착시 퍼즐. 초기에는 확대·축소 총과 1~4번 인벤토리도 구상했습니다.",
+    "section": "게임 아이디어"
+  },
+  {
+    "id": "doc-idea-8",
+    "title": "로블록스 학교 정복 게임",
+    "projectId": "school-dominion",
+    "summary": "운동으로 능력치를 반자동 성장시키고 학생 NPC를 상대해 돈을 벌면서 여러 학교를 정복하는 게임 구상.",
+    "section": "게임 아이디어"
+  },
+  {
+    "id": "doc-idea-9",
+    "title": "철학 재판소",
+    "projectId": "philosophy-court",
+    "summary": "철학자나 위인을 선택해 고민을 전하면, 실제 발언과 사상에 근거해 AI가 의견이나 판결을 내리는 서비스.",
+    "section": "웹·앱 아이디어"
+  },
+  {
+    "id": "doc-idea-10",
+    "title": "게임처럼 즐기는 주변 맛집 추천",
+    "projectId": "idea-food-discovery",
+    "summary": "주변 맛집을 찾는 과정을 게임처럼 즐기는 서비스 아이디어.",
+    "section": "웹·앱 아이디어"
+  },
+  {
+    "id": "doc-idea-11",
+    "title": "걸으면 업그레이드되는 앱",
+    "projectId": "idea-walking-growth",
+    "summary": "걸을수록 앱 속 무언가가 성장하는 걷기 앱 아이디어.",
+    "section": "웹·앱 아이디어"
+  },
+  {
+    "id": "doc-idea-12",
+    "title": "시간을 애니메이션으로 보여주는 워치",
+    "projectId": "watch",
+    "summary": "숫자 대신 움직임으로 시간을 보여주는 워치 구상. 디자인과 대상 기기는 문서에서 미정입니다.",
+    "section": "웹·앱 아이디어"
+  },
+  {
+    "id": "doc-idea-13",
+    "title": "작은 동물 친구들의 마음 돌봄 앱",
+    "projectId": "idea-animal-care",
+    "summary": "작은 동물 캐릭터가 마음을 돌봐주는 앱 콘셉트.",
+    "section": "웹·앱 아이디어"
   }
 ];

@@ -27,7 +27,7 @@ export function repositoryPushDate(project) {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
 }
 
-export function initBoard({ projects, profile }) {
+export function initBoard({ projects, profile, ideaNotes = [] }) {
   const root = document.querySelector('#studio');
   if (!root) return;
   const $ = selector => root.querySelector(selector);
@@ -41,6 +41,15 @@ export function initBoard({ projects, profile }) {
   document.querySelector('#hero-updated').textContent = dateLabel(profile.collectedOn);
   const subjects = [...new Set(projects.filter(project => project.track === 'learning').map(project => project.subject).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
   $('#board-subject').innerHTML += subjects.map(subject => `<option value="${escape(subject)}">${escape(subject)}</option>`).join('');
+  if (ideaNotes.length) {
+    $('#idea-notes').hidden = false;
+    $('#idea-notes-summary').textContent = `문서에서 정리한 아이디어 ${ideaNotes.length}개`;
+    $('#idea-notes-list').innerHTML = ideaNotes.map(note => {
+      const project = projects.find(item => item.id === note.projectId);
+      const stage = project ? stageOf(project) : 'unknown';
+      return `<article class="idea-note" data-idea-note="${escape(note.id)}"><p class="idea-note-section">${escape(note.section)}</p><h4>${project ? `<button type="button" data-project="${escape(project.id)}">${escape(note.title)}</button>` : escape(note.title)}</h4><span class="idea-note-status"><span class="status-dot" data-stage="${stage}" aria-hidden="true"></span>${project ? `현재 ${lifecycleNames[stage]}` : '연결 확인 필요'}</span><p class="idea-note-summary">${escape(note.summary)}</p>${!project ? `<p class="idea-note-confirmation">${escape(note.confirmationQuestion || '기존 작업과 같은 기획인지 확인 필요')}</p>` : ''}</article>`;
+    }).join('');
+  }
 
   function filterByContent(project) {
     const query = state.query.toLocaleLowerCase('ko');
@@ -57,8 +66,9 @@ export function initBoard({ projects, profile }) {
     const sourceLabels = (life.sourceLabels || []).join(' + ');
     const preview = project.image || project.gallery?.[0]?.src;
     const visibility = repositoryVisibility(project);
+    const visibilityLabel = visibility === 'local' && life.state === 'idea' ? '아이디어 문서' : visibilityLabels[visibility];
     const date = dateOf(project);
-    return `<button type="button" class="board-card" data-project="${escape(project.id)}" aria-label="${escape(project.title)} 상세 보기">${preview ? `<span class="board-card-image"><img src="./assets/${escape(preview)}" alt="${escape(project.imageAlt || project.gallery?.[0]?.alt || project.title + (project.imageKind === 'illustration' ? ' 소개 이미지' : ' 개발 화면'))}" loading="lazy" width="480" height="270">${project.imageKind === 'illustration' ? '<span class="image-kind-label">소개 이미지</span>' : ''}</span>` : ''}<span class="board-card-top"><span>${escape(category)}</span><span aria-hidden="true">↗</span></span><h4>${escape(project.title)}</h4><span class="repository-badge" data-visibility="${visibility}">${visibilityLabels[visibility]}</span>${stageOf(project) === 'unknown' ? '<span class="confirmation-badge">진행 확인 필요</span>' : ''}<p>${escape(project.updatedSummary || project.summary)}</p><span class="board-card-tags">${(project.tags || []).slice(0, 2).map(tag => `<span>${escape(tag)}</span>`).join('')}</span><span class="board-card-bottom"><span>${escape(sourceLabels || '작업 기록')}</span>${date ? `<time class="repository-date" datetime="${escape(visibility === 'local' ? date : project.repositoryActivity.lastPushedAt)}">${visibility === 'local' ? '기록' : '푸시'} ${escape(dateLabel(date))}</time>` : visibility !== 'local' ? '<span class="repository-date">푸시일 미확인</span>' : ''}</span></button>`;
+    return `<button type="button" class="board-card" data-project="${escape(project.id)}" aria-label="${escape(project.title)} 상세 보기">${preview ? `<span class="board-card-image"><img src="./assets/${escape(preview)}" alt="${escape(project.imageAlt || project.gallery?.[0]?.alt || project.title + (project.imageKind === 'illustration' ? ' 소개 이미지' : ' 개발 화면'))}" loading="lazy" width="480" height="270">${project.imageKind === 'illustration' ? '<span class="image-kind-label">소개 이미지</span>' : ''}</span>` : ''}<span class="board-card-top"><span>${escape(category)}</span><span aria-hidden="true">↗</span></span><h4>${escape(project.title)}</h4><span class="repository-badge" data-visibility="${visibility}">${visibilityLabel}</span>${stageOf(project) === 'unknown' ? '<span class="confirmation-badge">진행 확인 필요</span>' : ''}<p>${escape(project.updatedSummary || project.summary)}</p><span class="board-card-tags">${(project.tags || []).slice(0, 2).map(tag => `<span>${escape(tag)}</span>`).join('')}</span><span class="board-card-bottom"><span>${escape(sourceLabels || '작업 기록')}</span>${date ? `<time class="repository-date" datetime="${escape(visibility === 'local' ? date : project.repositoryActivity.lastPushedAt)}">${visibility === 'local' ? '기록' : '푸시'} ${escape(dateLabel(date))}</time>` : visibility !== 'local' ? '<span class="repository-date">푸시일 미확인</span>' : ''}</span></button>`;
   }
 
   function render() {

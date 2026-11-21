@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { profile, projects, learning, activity } from '../dist/data.js';
+import { profile, projects, learning, activity, ideaNotes } from '../dist/data.js';
 
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
@@ -57,6 +57,12 @@ for (const id of ['coffee', 'roundhouse', 'friend-pet', 'nbbang', 'run-art']) as
 assert.equal(projects.find(project => project.id === 'good-deeds').previousAttempts[0].label, '보류·보존', 'Documented paused work stays separate from the current service');
 for (const entry of learning) assert.ok(identifiers.has(entry.projectId), `Unknown learning project: ${entry.id}`);
 for (const moment of activity) for (const id of moment.projectIds) assert.ok(identifiers.has(id), `Unknown timeline project: ${id}`);
+assert.equal(new Set(ideaNotes.map(note => note.id)).size, ideaNotes.length, 'Idea note IDs must be unique');
+for (const note of ideaNotes) {
+  const project = projects.find(item => item.id === note.projectId);
+  assert.ok((project?.ideaOrigin || (!note.projectId && note.relationNote)) && note.title && note.summary && note.section, `Idea note needs a project or explicit unresolved relation and source context: ${note.id}`);
+}
+for (const id of ['watch', 'fortune-shop']) assert.equal(projects.find(project => project.id === id).lifecycle.state, 'dropped', 'Reading an old idea must not reverse a confirmed retirement');
 const html = readFileSync(join(dist, 'index.html'), 'utf8');
 const app = readFileSync(join(dist, 'app.js'), 'utf8');
 const css = readFileSync(join(dist, 'styles.css'), 'utf8');
