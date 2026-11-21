@@ -147,3 +147,23 @@ dialog{background:var(--bg);color:var(--text);border:1px solid var(--line);borde
 @media(max-width:374px){.studio-shell{width:calc(100% - 32px)}.studio-heading h2{font-size:26px}.board-status-filters button{padding-inline:7px}.board-kind-filters button{padding-inline:8px}.hero-update{gap:6px}.studio-snapshot{gap:6px 8px}}
 @media(prefers-reduced-motion:no-preference){.board-card{animation:board-enter .32s var(--ease) both}@keyframes board-enter{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
 @media print{.studio-controls,.board-meta>a,.board-more,.hero-update{display:none!important}.studio-section{margin-top:25px;padding-block:25px;background:none}.studio-shell{width:100%}.studio-heading{margin-bottom:20px}.project-board{grid-template-columns:repeat(2,minmax(0,1fr))}.board-card{break-inside:avoid}.studio-heading h2{font-size:28px}}
+
+/* Repository visibility and activity keep local records distinct from GitHub. */
+.board-visibility{display:flex;align-items:center;gap:10px;min-width:0}
+.board-visibility label{font-size:14px;color:var(--muted);white-space:nowrap}
+.board-visibility select{font-size:14px;line-height:1.5;min-height:44px;max-width:100%;padding:9px 30px 9px 12px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.repository-badge{display:inline-flex;align-self:flex-start;max-width:100%;font-size:14px;line-height:1.5;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin-bottom:12px}
+.repository-badge[data-visibility=private]{background:var(--tint)}
+.board-card-bottom:has(.repository-date){flex-wrap:wrap;align-items:flex-start}
+.board-card-bottom .repository-date{display:block;flex-basis:100%;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums;white-space:normal}
+.detail-body .repository-facts h3{font-size:16px}
+.detail-body .repository-facts p{font-size:16px;line-height:1.8}
+.detail-body .repository-facts .repository-visibility-label,.detail-body .repository-facts .repository-checked{font-size:14px;color:var(--muted)}
+.repository-facts dl{display:grid;gap:12px;margin:16px 0 20px}
+.repository-facts dl>div{display:grid;grid-template-columns:135px 1fr;gap:12px}
+.repository-facts dt{font-size:14px;color:var(--muted);line-height:1.7}
+.repository-facts dd{margin:0;font-size:16px;line-height:1.6;font-variant-numeric:tabular-nums;min-width:0}
+.repository-facts dd>span{font-size:14px;color:var(--muted)}
+.repository-facts .repository-checked{margin-top:12px}
+.studio-shell .board-note{font-size:14px;line-height:1.85;max-width:1000px}
+@media(max-width:767px){.board-visibility{padding:7px 3px;width:100%}.board-visibility select{flex:1;min-width:0}.repository-facts dl>div{grid-template-columns:1fr;gap:3px}.board-card-bottom .repository-date{font-size:14px}.studio-shell .board-note{font-size:14px}}

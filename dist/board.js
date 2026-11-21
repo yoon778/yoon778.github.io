@@ -18,16 +18,24 @@ const emptyMessages = {
 const kindLabels = { game: '게임', web: '웹', app: '앱', learning: '학습', experiment: '실험' };
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const kinds = project => project.track === 'learning' ? 'learning' : project.track === 'experiment' ? 'experiment' : project.kind || project.category;
+const visibilityLabels = { public: '공개 저장소', private: '비공개 저장소', local: '로컬 기록' };
+export const repositoryVisibility = project => project.currentRepositoryAvailable && project.repository ? (project.private ? 'private' : 'public') : 'local';
+export function repositoryPushDate(project) {
+  if (repositoryVisibility(project) === 'local' || !project.repositoryActivity?.lastPushedAt) return '';
+  const date = new Date(project.repositoryActivity.lastPushedAt);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+}
 
 export function initBoard({ projects, profile }) {
   const root = document.querySelector('#studio');
   if (!root) return;
   const $ = selector => root.querySelector(selector);
-  const state = { status: 'all', kind: 'all', subject: 'all', query: '', expanded: new Set() };
+  const state = { status: 'all', kind: 'all', subject: 'all', visibility: 'all', query: '', expanded: new Set() };
   const statuses = Object.keys(lifecycleNames);
   const stageOf = project => project.lifecycle?.needsConfirmation ? 'unknown' : statuses.includes(project.lifecycle?.state) ? project.lifecycle.state : 'unknown';
   const dateLabel = value => String(value || '').replaceAll('-', '.');
-  const dateOf = project => project.lifecycle?.lastActivity || '';
+  const dateOf = project => repositoryVisibility(project) === 'local' ? project.lifecycle?.lastActivity || '' : repositoryPushDate(project);
   const allProjects = [...projects].sort((a, b) => dateOf(b).localeCompare(dateOf(a)) || a.title.localeCompare(b.title, 'ko'));
   $('#board-updated').textContent = dateLabel(profile.collectedOn);
   document.querySelector('#hero-updated').textContent = dateLabel(profile.collectedOn);
@@ -39,6 +47,7 @@ export function initBoard({ projects, profile }) {
     const text = [project.title, project.shortTitle, project.summary, project.updatedSummary, project.subject, project.lifecycle?.reason, ...(project.tags || [])].join(' ').toLocaleLowerCase('ko');
     return (state.kind === 'all' || kinds(project) === state.kind)
       && (state.kind !== 'learning' || state.subject === 'all' || project.subject === state.subject)
+      && (state.visibility === 'all' || repositoryVisibility(project) === state.visibility)
       && (!query || text.includes(query));
   }
 
@@ -47,7 +56,9 @@ export function initBoard({ projects, profile }) {
     const category = [kindLabels[kinds(project)], project.track === 'team' ? '팀 작업' : '', project.subject].filter(Boolean).join(' · ');
     const sourceLabels = (life.sourceLabels || []).join(' + ');
     const preview = project.image || project.gallery?.[0]?.src;
-    return `<button type="button" class="board-card" data-project="${escape(project.id)}" aria-label="${escape(project.title)} 상세 보기">${preview ? `<span class="board-card-image"><img src="./assets/${escape(preview)}" alt="${escape(project.imageAlt || project.gallery?.[0]?.alt || project.title + (project.imageKind === 'illustration' ? ' 소개 이미지' : ' 개발 화면'))}" loading="lazy" width="480" height="270">${project.imageKind === 'illustration' ? '<span class="image-kind-label">소개 이미지</span>' : ''}</span>` : ''}<span class="board-card-top"><span>${escape(category)}</span><span aria-hidden="true">↗</span></span><h4>${escape(project.title)}</h4>${stageOf(project) === 'unknown' ? '<span class="confirmation-badge">진행 확인 필요</span>' : ''}<p>${escape(project.updatedSummary || project.summary)}</p><span class="board-card-tags">${(project.tags || []).slice(0, 2).map(tag => `<span>${escape(tag)}</span>`).join('')}</span><span class="board-card-bottom"><span>${escape(sourceLabels || '작업 기록')}</span>${dateOf(project) ? `<time datetime="${escape(dateOf(project))}">${escape(dateLabel(dateOf(project)))}</time>` : ''}</span></button>`;
+    const visibility = repositoryVisibility(project);
+    const date = dateOf(project);
+    return `<button type="button" class="board-card" data-project="${escape(project.id)}" aria-label="${escape(project.title)} 상세 보기">${preview ? `<span class="board-card-image"><img src="./assets/${escape(preview)}" alt="${escape(project.imageAlt || project.gallery?.[0]?.alt || project.title + (project.imageKind === 'illustration' ? ' 소개 이미지' : ' 개발 화면'))}" loading="lazy" width="480" height="270">${project.imageKind === 'illustration' ? '<span class="image-kind-label">소개 이미지</span>' : ''}</span>` : ''}<span class="board-card-top"><span>${escape(category)}</span><span aria-hidden="true">↗</span></span><h4>${escape(project.title)}</h4><span class="repository-badge" data-visibility="${visibility}">${visibilityLabels[visibility]}</span>${stageOf(project) === 'unknown' ? '<span class="confirmation-badge">진행 확인 필요</span>' : ''}<p>${escape(project.updatedSummary || project.summary)}</p><span class="board-card-tags">${(project.tags || []).slice(0, 2).map(tag => `<span>${escape(tag)}</span>`).join('')}</span><span class="board-card-bottom"><span>${escape(sourceLabels || '작업 기록')}</span>${date ? `<time class="repository-date" datetime="${escape(visibility === 'local' ? date : project.repositoryActivity.lastPushedAt)}">${visibility === 'local' ? '기록' : '푸시'} ${escape(dateLabel(date))}</time>` : visibility !== 'local' ? '<span class="repository-date">푸시일 미확인</span>' : ''}</span></button>`;
   }
 
   function render() {
@@ -66,8 +77,8 @@ export function initBoard({ projects, profile }) {
       const visible = expanded ? items : items.slice(0, 3);
       return `<section class="board-column" data-stage="${stage}" aria-labelledby="board-heading-${stage}"><header class="board-column-heading"><h3 id="board-heading-${stage}"><span class="status-dot" data-stage="${stage}" aria-hidden="true"></span>${lifecycleNames[stage]}<span>${items.length}</span></h3><p>${descriptions[stage]}</p></header><div class="board-card-list">${visible.map(card).join('') || `<div class="board-column-empty"><span aria-hidden="true">○</span><p>${emptyMessages[stage]}</p></div>`}</div>${items.length > 3 ? `<button type="button" class="board-more" data-board-expand="${stage}" aria-expanded="${expanded}">${expanded ? '접기' : `${items.length - 3}개 더 보기`} <span aria-hidden="true">${expanded ? '−' : '＋'}</span></button>` : ''}</section>`;
     }).join('');
-    $('#board-result').textContent = `${results.length}개 작업${state.kind !== 'all' ? ` · ${kindLabels[state.kind]}` : ''}${state.status !== 'all' ? ` · ${lifecycleNames[state.status]}` : ''}${state.query ? ' · 검색 결과' : ''}`;
-    $('#board-empty').hidden = results.length > 0 || (state.kind === 'all' && !state.query && state.status === 'all');
+    $('#board-result').textContent = `${results.length}개 작업${state.kind !== 'all' ? ` · ${kindLabels[state.kind]}` : ''}${state.visibility !== 'all' ? ` · ${visibilityLabels[state.visibility]}` : ''}${state.status !== 'all' ? ` · ${lifecycleNames[state.status]}` : ''}${state.query ? ' · 검색 결과' : ''}`;
+    $('#board-empty').hidden = results.length > 0 || (state.kind === 'all' && state.visibility === 'all' && !state.query && state.status === 'all');
     $('#board-subject-wrap').hidden = state.kind !== 'learning';
     root.querySelectorAll('[data-board-kind]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.boardKind === state.kind)));
   }
@@ -105,11 +116,17 @@ export function initBoard({ projects, profile }) {
     state.expanded.clear();
     render();
   });
+  $('#board-visibility').addEventListener('change', event => {
+    state.visibility = event.target.value;
+    state.expanded.clear();
+    render();
+  });
   $('#board-reset').addEventListener('click', () => {
-    Object.assign(state, { status: 'all', kind: 'all', subject: 'all', query: '' });
+    Object.assign(state, { status: 'all', kind: 'all', subject: 'all', visibility: 'all', query: '' });
     state.expanded.clear();
     $('#board-search').value = '';
     $('#board-subject').value = 'all';
+    $('#board-visibility').value = 'all';
     render();
     $('#board-search').focus();
   });

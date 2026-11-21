@@ -74,7 +74,7 @@
 
     <section class="intro-band section-shell reveal" aria-label="작업 범위">
       <p>아이디어에서 구현까지.<br><strong>결과와 과정을 함께 남깁니다.</strong></p>
-      <div class="scope-stats"><div><strong id="project-count">24</strong><span>프로젝트·학습 활동</span></div><div><strong id="repo-count">20</strong><span>GitHub 저장소</span></div><div><strong>2026</strong><span>계속 쌓이는 기록</span></div></div>
+      <div class="scope-stats"><div><strong id="project-count">24</strong><span>프로젝트·학습 활동</span></div><div><strong id="repo-count">20</strong><span>분류한 저장소</span></div><div><strong>2026</strong><span>계속 쌓이는 기록</span></div></div>
     </section>
 
     <section class="studio-section" id="studio" aria-labelledby="studio-title">
@@ -84,6 +84,7 @@
           <div class="board-status-filters" id="board-status-filters" role="group" aria-label="프로젝트 진행 상태"></div>
           <div class="board-refinements">
             <div class="board-kind-filters" id="board-kind-filters" role="group" aria-label="프로젝트 보드 분야"><button type="button" data-board-kind="all" aria-pressed="true">전체</button><button type="button" data-board-kind="game" aria-pressed="false">게임</button><button type="button" data-board-kind="web" aria-pressed="false">웹</button><button type="button" data-board-kind="app" aria-pressed="false">앱</button><button type="button" data-board-kind="learning" aria-pressed="false">학습</button><button type="button" data-board-kind="experiment" aria-pressed="false">실험</button></div>
+            <div class="board-visibility"><label for="board-visibility">공개 범위</label><select id="board-visibility"><option value="all">전체</option><option value="public">공개</option><option value="private">비공개</option><option value="local">로컬 기록</option></select></div>
             <div class="board-search"><label for="board-search" class="sr-only">프로젝트 보드 검색</label><span aria-hidden="true">⌕</span><input id="board-search" type="search" placeholder="이름, 기술, 작업 내용 검색" autocomplete="off"></div>
             <div id="board-subject-wrap" class="board-subject" hidden><label for="board-subject">과목</label><select id="board-subject"><option value="all">전체 과목</option></select></div>
           </div>
@@ -91,7 +92,7 @@
         <div class="board-meta"><p id="board-result" role="status" aria-live="polite"></p><a href="#archive">활동별 자세히 보기 <span aria-hidden="true">↗</span></a></div>
         <div id="project-board" class="project-board" aria-label="상태별 프로젝트 보드"></div>
         <div id="board-empty" class="board-empty" hidden><h3>조건에 맞는 작업이 없어요.</h3><p>분야를 바꾸거나 다른 검색어를 입력해 보세요.</p><button type="button" id="board-reset" class="button secondary">필터 초기화</button></div>
-        <p class="board-note">확인된 기록을 기준으로 정리한 현황입니다. 완료는 기록에 명시된 범위를 뜻합니다. 정확한 진행률은 추정하지 않으며 상태가 불분명한 작업은 확인 필요로 분리합니다. 활동 공백만으로 포기를 판단하지 않습니다.</p>
+        <p class="board-note">최근 14일 푸시와 코드 변경으로 활동성을 판단합니다. 오래된 푸시만으로 종료를 단정하지 않으며 수업 DRILL 저장소는 제외합니다. 완료는 기록에 명시된 범위를 뜻합니다. 정확한 진행률은 추정하지 않으며 상태가 불분명한 작업은 확인 필요로 분리합니다. 날짜는 한국 시간 기준입니다.</p>
         <noscript><p>프로젝트 보드는 JavaScript가 필요합니다. <a href="https://github.com/yoon778">GitHub 활동 보기</a></p></noscript>
       </div>
     </section>

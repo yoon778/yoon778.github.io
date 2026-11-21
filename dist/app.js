@@ -1,5 +1,5 @@
 import { profile, projects, learning, activity } from './data.js';
-import { initBoard, lifecycleNames } from './board.js';
+import { initBoard, lifecycleNames, repositoryVisibility, repositoryPushDate } from './board.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -159,14 +159,19 @@ function renderProject(project) {
   const currentStage = needsConfirmation ? 'unknown' : life.state;
   const lifecycle = `<section class="lifecycle-detail" data-stage="${escape(currentStage)}"><h3><span class="status-dot" data-stage="${escape(currentStage)}" aria-hidden="true"></span>${escape(lifecycleNames[currentStage])}</h3>${needsConfirmation && life.state && life.state !== 'unknown' ? `<p><strong>마지막 확인 단계</strong> · ${escape(lifecycleNames[life.state] || life.state)}</p>` : ''}<p>${escape(life.reason || '현재 진행 단계를 확인할 기록이 충분하지 않습니다.')}</p>${needsConfirmation && life.confirmationQuestion ? `<p class="confirmation-question"><strong>확인할 내용</strong><br>${escape(life.confirmationQuestion)}</p>` : ''}${life.next ? `<p><strong>다음 단계</strong> · ${escape(life.next)}</p>` : ''}<p class="lifecycle-meta">${escape((life.sourceLabels || []).join(' · ') || '작업 기록')} · ${escape(life.checkedOn || profile.collectedOn)}</p></section>`;
   const gallery = project.gallery?.length ? `<div class="detail-gallery">${project.gallery.map(shot => `<figure><a href="./assets/${escape(shot.src)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(shot.alt || project.title)} 원본 화면 보기"><img src="./assets/${escape(shot.src)}" alt="${escape(shot.alt || project.title)}" loading="lazy"></a>${shot.caption ? `<figcaption>${escape(shot.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : '';
+  const repositoryActivity = project.repositoryActivity || {};
+  const hasCurrentRepository = repositoryVisibility(project) !== 'local';
+  const pushDate = repositoryPushDate(project);
+  const repositoryFacts = hasCurrentRepository ? `<section class="repository-facts"><h3>GitHub 확인</h3><p class="repository-visibility-label">${project.private ? '비공개 저장소' : '공개 저장소'}</p><dl><div><dt>최근 푸시</dt><dd>${pushDate ? `<time datetime="${escape(repositoryActivity.lastPushedAt)}">${escape(pushDate.replaceAll('-', '.'))}</time> <span>(한국 시간)</span>` : '확인되지 않음'}</dd></div><div><dt>최근 코드 변경</dt><dd>${repositoryActivity.lastCodeChange ? `<time datetime="${escape(repositoryActivity.lastCodeChange)}">${escape(repositoryActivity.lastCodeChange.replaceAll('-', '.'))}</time>` : '확인되지 않음'}</dd></div></dl><p>${escape(repositoryActivity.summary || '저장소 활동의 구체적인 변경 범위는 추가 확인이 필요합니다.')}</p>${repositoryActivity.checkedOn ? `<p class="repository-checked">확인일 ${escape(repositoryActivity.checkedOn.replaceAll('-', '.'))}</p>` : ''}</section>` : '';
   return `<header class="detail-header"><p class="detail-status">${escape(projectLabel(project))} · ${project.year}</p><h2 id="dialog-title">${escape(project.title)}</h2><p>${escape(project.subtitle)}</p><div class="detail-tags">${project.tags.map(tag => `<span>${escape(tag)}</span>`).join('')}</div></header>
     ${gallery || (project.image ? `<figure class="detail-image"><img src="./assets/${escape(project.image)}" alt="${escape(project.imageAlt)}"></figure>` : '')}
     <div class="detail-body"><div class="detail-quicklinks">${project.repoUrl && !project.private ? `<a class="button secondary" href="${escape(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub에서 보기 <span aria-hidden="true">↗</span></a>` : ''}${project.live ? `<a class="button primary" href="${escape(project.live)}" target="_blank" rel="noopener noreferrer">서비스 열기 <span aria-hidden="true">↗</span></a>` : ''}<button class="button secondary" data-reflect-project="${escape(project.id)}">이 작업 회고하기 <span aria-hidden="true">＋</span></button></div>
     ${lifecycle}
+    ${repositoryFacts}
     <section><h3>${isLearning ? '학습 목표와 주제' : '어떤 문제를 다뤘나요?'}</h3><p>${escape(project.problem)}</p></section><section><h3>${isLearning ? '실습과 원본 범위' : '역할과 작업 범위'}</h3><p>${escape(project.role)}</p></section>
     ${progress}${list(isLearning ? '학습·실습한 내용' : '한 일', project.activities)}${list(isLearning ? '실습 결과' : '남은 결과', project.results)}${list(isLearning ? '익힌 개념과 개선할 점' : '배움으로 이어지는 주제', project.learning)}${previous}
     <section><h3>기록의 근거</h3>${project.private ? '<p>비공개 작업 기록을 확인해 공개 가능한 구현 범위만 정리했습니다.</p>' : project.evidence.length || project.commitsUrl ? `<div class="evidence-links">${project.evidence.map(item => external(item.url, item.label)).join('')}${project.commitsUrl ? external(project.commitsUrl, '커밋 기록') : ''}</div>` : `<p>${escape((life.sourceLabels || []).join(' · ') || '작업 기록')}에서 확인한 활동 요약입니다. 공개 원문 링크가 없는 기록은 확인 범위에 구분했습니다.</p>`}</section>
-    <section class="scope-note"><h3>확인 범위</h3><p>${escape(project.scope)}</p>${project.lastCommit ? `<p>기본 브랜치의 확인된 최근 커밋: ${escape(project.lastCommit)} · 자료 확인: ${escape(profile.collectedOn)}</p>` : ''}</section></div>`;
+    <section class="scope-note"><h3>확인 범위</h3><p>${escape(project.scope)}</p></section></div>`;
 }
 
 function openProject(id) {

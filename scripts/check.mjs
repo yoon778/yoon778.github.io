@@ -10,7 +10,8 @@ const identifiers = new Set(projects.map(project => project.id));
 assert.equal(identifiers.size, projects.length, 'Project IDs must be unique');
 assert.equal(profile.projectCount, projects.length, 'Displayed project count must match data');
 // A repository can hold a retired concept and its successor; historical records stay visible.
-assert.equal(new Set(projects.filter(p => p.repository && p.currentRepositoryAvailable !== false).map(p => p.repository)).size + 1, profile.repoCount, 'Current repository coverage must not count renamed or reused repositories twice');
+assert.equal(new Set(projects.filter(p => p.repository && p.currentRepositoryAvailable !== false).map(p => p.repository)).size, profile.repoCount, 'Classified repository count must exclude profile, course drills and duplicate concepts');
+assert.ok(!projects.some(p => /^drill/i.test(p.repository || '') || /^drill-/i.test(p.id)), '2D course DRILL repositories must not appear as portfolio projects');
 for (const project of projects) {
   assert.ok(['game', 'app', 'study', 'experiment'].includes(project.category), `Invalid category: ${project.id}`);
   assert.ok(['personal', 'team', 'learning', 'experiment'].includes(project.track), `Missing activity track: ${project.id}`);
@@ -29,6 +30,13 @@ for (const project of projects) {
   assert.ok(['idea', 'active', 'done', 'paused', 'dropped'].includes(project.lifecycle?.state), `Missing project lifecycle: ${project.id}`);
   assert.ok(project.lifecycle.reason && project.lifecycle.checkedOn && project.lifecycle.sourceLabels?.length, `Lifecycle needs dated evidence: ${project.id}`);
   if (project.lifecycle.needsConfirmation) assert.ok(project.lifecycle.confirmationQuestion, `Unknown progress needs a specific question: ${project.id}`);
+  if (project.repositoryActivity) {
+    const repoActivity = project.repositoryActivity;
+    assert.ok(project.repository && project.currentRepositoryAvailable, `GitHub activity needs a current repository: ${project.id}`);
+    assert.ok(['recent_code', 'docs_only', 'stale', 'unverified'].includes(repoActivity.recency), `Invalid activity assessment: ${project.id}`);
+    assert.ok(repoActivity.summary && repoActivity.checkedOn, `GitHub activity needs scope and date: ${project.id}`);
+    if (repoActivity.lastPushedAt) assert.ok(!Number.isNaN(Date.parse(repoActivity.lastPushedAt)), `Invalid push timestamp: ${project.id}`);
+  }
   assert.ok(!project.localEvidence, `Internal paths must not be shipped: ${project.id}`);
   if (project.private || project.currentRepositoryAvailable === false) {
     assert.ok(!project.repoUrl && !project.commitsUrl, `Unavailable repository links must not be exposed: ${project.id}`);
