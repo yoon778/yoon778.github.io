@@ -29,6 +29,10 @@ npm run check
 - 회고는 현재 브라우저의 localStorage에만 저장하며 Markdown으로 내보내기 지원. 계정 동기화와 사이트 공개 글 자동 반영은 없음
 - 개인 정보는 확인한 이름, GitHub, 업무용 이메일만 표시. 학교·전공·지원 직무는 확정 후 추가 가능
 
-`scripts/research.mjs`는 인증된 GitHub CLI로 읽기 전용 자료를 `.local/`에 수집합니다. `scripts/prepare-data.mjs`는 수집 자료와 검토한 설명으로 `dist/data.js`를 다시 생성하므로 직접 편집한 데이터가 있으면 실행 전 비교해야 합니다. 새로운 프로젝트의 결과·개인 감정은 수동 검토 후 추가합니다.
+과거 자료 수집·생성 도구(`scripts/research.mjs`, `scripts/prepare-data.mjs`)는 로컬에만 보관하며 저장소에 포함하지 않습니다. `dist/data.js`를 직접 편집하고, 새로운 프로젝트의 결과·개인 감정은 수동 검토 후 추가합니다.
+
+## 배포
+
+`main`에 push하면 GitHub Actions(`.github/workflows/pages.yml`)가 `dist/`를 GitHub Pages에 배포합니다. 운영 주소: https://yoon778.github.io/
 
 화면 출처는 [SOURCES.md](SOURCES.md) 참조

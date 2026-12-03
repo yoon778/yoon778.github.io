@@ -3,3 +3,5 @@
 outputs/
 node_modules/
 *.log
+scripts/prepare-data.mjs
+scripts/research.mjs
