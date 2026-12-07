@@ -1094,11 +1094,11 @@ export const projects = [
     "evidence": [
       {
         "label": "게임 소개",
-        "url": "https://github.com/yoon778/2D_project/blob/planning/first-presentation/README.md"
+        "url": "https://github.com/yoon778/dead-route/blob/planning/first-presentation/README.md"
       },
       {
         "label": "개발 순서",
-        "url": "https://github.com/yoon778/2D_project/blob/planning/first-presentation/plans/development-roadmap.md"
+        "url": "https://github.com/yoon778/dead-route/blob/planning/first-presentation/plans/development-roadmap.md"
       }
     ],
     "previousAttempts": [],
@@ -1107,13 +1107,13 @@ export const projects = [
     "kind": "game",
     "subject": null,
     "year": "2026",
-    "repoUrl": "https://github.com/yoon778/2D_project",
+    "repoUrl": "https://github.com/yoon778/dead-route",
     "private": false,
     "isFork": false,
     "lastCommit": "2026-11-18",
-    "commitsUrl": "https://github.com/yoon778/2D_project/commits/planning/first-presentation",
+    "commitsUrl": "https://github.com/yoon778/dead-route/commits/planning/first-presentation",
     "id": "dead-route",
-    "repository": "2D_project",
+    "repository": "dead-route",
     "title": "Dead Route",
     "subtitle": "소음을 남기지 않고, 배달을 끝내기",
     "summary": "좀비가 있는 골목에서 빛·소음·회피 동선을 활용해 택배를 배달하는 2D 잠입 게임.",
@@ -1613,7 +1613,7 @@ export const projects = [
   },
   {
     "id": "school-dominion",
-    "repository": "roblox_school_dominion",
+    "repository": "school-dominion",
     "title": "일진 키우기 · School Dominion",
     "shortTitle": "School Dominion",
     "status": "Roblox 성장 게임 · 개발 중",
