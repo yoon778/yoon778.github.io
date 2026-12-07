@@ -8,13 +8,13 @@ const categoryNames = { game: '게임', app: '웹·앱', study: '학습', experi
 const kindNames = { game: '게임', web: '웹', app: '앱', all: '전체' };
 const trackNames = { personal: '개인 개발', team: '팀 프로젝트', learning: '학습·실습', experiment: '실험', all: '전체 활동' };
 const trackDescriptions = {
-  personal: '서비스와 게임을 직접 기획하고 구현한 개인 프로젝트입니다. 해결한 문제와 구현 결과를 중심으로 소개합니다.',
+  personal: '서비스와 게임을 직접 기획하고 구현한 개인 프로젝트입니다. 해결한 문제와 구현 결과를 중심으로 소개합니다. 수업에서 만든 게임은 수업 프로젝트로 표시합니다.',
   team: '함께 만든 프로젝트입니다. 팀의 결과와 내가 담당한 역할을 구분해서 소개합니다.',
   learning: '수업·과제·실습과 수업 저장소 포크입니다. 익힌 개념, 직접 구현한 범위와 원본 출처를 함께 남깁니다.',
   experiment: '기술 검증과 초기 실험 자료입니다. 구현한 범위와 아직 확인하지 못한 부분을 구분합니다.',
-  all: '개인 개발, 팀 프로젝트, 학습·실습과 실험을 모두 살펴볼 수 있습니다.'
+  all: '개인 개발, 팀 프로젝트와 실험을 모두 살펴볼 수 있습니다.'
 };
-const projectLabel = project => [...new Set([trackNames[project.track], project.subject || kindNames[project.kind] || '', project.lifecycle?.needsConfirmation ? '진행 확인 필요' : project.status === '수업·실습' ? '' : project.status])].filter(Boolean).join(' · ');
+const projectLabel = project => [...new Set([trackNames[project.track], project.subject || kindNames[project.kind] || '', project.course ? '수업 프로젝트' : '', project.lifecycle?.needsConfirmation ? '진행 확인 필요' : project.status === '수업·실습' ? '' : project.status])].filter(Boolean).join(' · ');
 const external = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} <span aria-hidden="true">↗</span></a>`;
 const state = { track: 'personal', kind: 'all', subject: 'all', query: '', expanded: false };
 const noteKey = 'yoonseo-reflections-v1';
@@ -311,7 +311,29 @@ $$('[data-track-count]').forEach(element => {
 });
 renderArchive();
 renderNotes();
-initBoard({ projects, profile, ideaNotes });
+const boardApi = initBoard({ projects, profile, ideaNotes });
+loadBoardState();
+
+async function loadBoardState() {
+  let published = null;
+  try { const response = await fetch('./board-state.json', { cache: 'no-store' }); if (response.ok) published = await response.json(); } catch {}
+  let next = published;
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem('yoonseo-board-draft') || 'null'); } catch {}
+  if (draft?.saved && draft.state?.updatedAt && (!published?.updatedAt || draft.state.updatedAt > published.updatedAt)) next = draft.state;
+  else if (draft?.saved) { try { localStorage.removeItem('yoonseo-board-draft'); } catch {} }
+  if (next && boardApi) boardApi.setState(next);
+  let owner = false;
+  try { owner = Boolean(localStorage.getItem('yoonseo-board-token')); } catch {}
+  const wantsEdit = new URLSearchParams(location.search).has('edit');
+  if (owner || wantsEdit) {
+    const button = $('#board-edit');
+    button.hidden = false;
+    const start = async () => { const { startEditor } = await import('./board-editor.js'); await startEditor(boardApi, { toast }); };
+    button.addEventListener('click', start);
+    if (wantsEdit) start();
+  }
+}
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {

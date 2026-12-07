@@ -51,7 +51,12 @@ for (const project of projects) {
 }
 assert.equal(projects.find(project => project.id === 'no-save-love').track, 'team', 'The credited team project must not be presented as personal development');
 assert.ok(projects.filter(project => project.track === 'personal').every(project => project.category !== 'study' && !project.isFork), 'No coursework or classroom forks in personal development');
-assert.equal(new Set(projects.filter(project => project.track === 'learning').map(project => project.subject)).size, 7, 'All seven evidenced courses should be available');
+assert.ok(!projects.some(project => project.track === 'learning'), 'Course practice repositories are excluded; only built projects are listed');
+for (const project of projects.filter(item => item.course)) assert.ok(typeof project.course === 'string' && project.course.endsWith('수업'), `Course projects need a course label: ${project.id}`);
+const boardState = JSON.parse(readFileSync(join(dist, 'board-state.json'), 'utf8'));
+assert.equal(boardState.version, 1, 'Board state version');
+for (const [stage, ids] of Object.entries(boardState.order || {})) { assert.ok(['idea', 'active', 'done', 'paused', 'dropped'].includes(stage), `Invalid board column: ${stage}`); assert.ok(Array.isArray(ids) && ids.every(id => typeof id === 'string'), `Board order must be ids: ${stage}`); }
+for (const card of boardState.custom || []) { assert.ok(card.id?.startsWith('custom-') && card.title && ['idea', 'active', 'done', 'paused', 'dropped'].includes(card.state), `Invalid custom card: ${card.id}`); assert.ok(!identifiers.has(card.id), `Custom card id collides: ${card.id}`); }
 assert.equal(projects.find(project => project.id === 'watch').development.phase, 'early', 'The WFF spike is an initial investigation');
 for (const id of ['coffee', 'roundhouse', 'friend-pet', 'nbbang', 'run-art']) assert.notEqual(projects.find(project => project.id === id).development?.phase, 'early', 'A working prototype is not just a start');
 assert.equal(projects.find(project => project.id === 'good-deeds').previousAttempts[0].label, '보류·보존', 'Documented paused work stays separate from the current service');
@@ -73,7 +78,7 @@ assert.ok(css.includes('data-theme=midnight') && css.includes('data-theme=forest
 assert.ok(!app.includes('import-notes'), 'No unfinished import control');
 for (const match of html.matchAll(/(?:src|href)="\.\/([^"?#]+)"/g)) assert.ok(existsSync(join(dist, match[1])), `Missing HTML asset: ${match[1]}`);
 for (const file of readdirSync(join(dist, 'assets'))) assert.ok(statSync(join(dist, 'assets', file)).size > 0, `Empty asset: ${file}`);
-for (const file of ['app.js', 'board.js', 'data.js']) execFileSync(process.execPath, ['--check', join(dist, file)]);
+for (const file of ['app.js', 'board.js', 'board-editor.js', 'data.js']) execFileSync(process.execPath, ['--check', join(dist, file)]);
 const visibleCopy = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '') + projects.map(p => [p.title, p.subtitle, p.summary, ...p.activities, ...p.results].join(' ')).join(' ');
 assert.ok(!/[—–]/.test(visibleCopy), 'No em-dash styling');
 console.log(`PASS: ${projects.length} activities, ${profile.repoCount} source repositories, attribution, assets, references, syntax, responsive/theme/motion hooks`);

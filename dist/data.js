@@ -1,16 +1,16 @@
-// 공개·비공개 GitHub 및 아이디어 문서를 대조한 포트폴리오 스냅샷.
+// 공개·비공개 GitHub 저장소와 아이디어 문서를 대조한 포트폴리오 스냅샷. 수업 실습 저장소는 제외.
 export const profile = {
   "name": "최윤서",
   "english": "Yoonseo Choi",
   "github": "https://github.com/yoon778",
   "email": "choiyoonseo@tukorea.ac.kr",
-  "repoCount": 19,
-  "projectCount": 43,
-  "collectedOn": "2026-11-21",
-  "publicRepoCount": 7,
-  "privateRepoCount": 12,
-  "totalRepoCount": 23,
-  "excludedCourseRepoCount": 3
+  "repoCount": 15,
+  "projectCount": 34,
+  "collectedOn": "2026-12-07",
+  "publicRepoCount": 6,
+  "privateRepoCount": 9,
+  "totalRepoCount": 24,
+  "excludedCourseRepoNote": "수업 실습·DRILL·과목 저장소는 제외. 수업에서 만든 게임 3개는 수업 프로젝트로 표시"
 };
 export const projects = [
   {
@@ -93,7 +93,8 @@ export const projects = [
       "checkedOn": "2026-11-21",
       "recency": "stale",
       "summary": "WinAPI 팀 게임. 최신 11월 커밋은 기존 배포 EXE 삭제 기록이며 기능 코드는 10월 미니게임 개선"
-    }
+    },
+    "course": "Windows 프로그래밍 수업"
   },
   {
     "id": "giteukhae",
@@ -155,7 +156,7 @@ export const projects = [
     "lifecycle": {
       "state": "done",
       "reason": "앱인토스 출시 완료를 기준으로 분류합니다. 최신 AI 응답 수정은 로컬 검수까지이며 운영 반영은 별도입니다.",
-      "checkedOn": "2026-11-17",
+      "checkedOn": "2026-12-07",
       "sourceLabels": [
         "GitHub",
         "Codex"
@@ -173,11 +174,11 @@ export const projects = [
     ],
     "imageKind": "screenshot",
     "repositoryActivity": {
-      "lastPushedAt": "2026-10-28T06:23:46Z",
+      "lastPushedAt": "2026-11-30T09:17:19Z",
       "lastCodeChange": "2026-09-12",
-      "checkedOn": "2026-11-21",
+      "checkedOn": "2026-12-07",
       "recency": "docs_only",
-      "summary": "앱인토스 칭찬 일기. 원격 마지막 기능 변경은 AI 응답 대기 처리, 이후 문서만 변경. 로컬 출시 후 개선과 배포 여부는 별도"
+      "summary": "앱인토스 칭찬 일기. 원격 마지막 기능 변경은 AI 응답 대기 처리, 이후 문서만 변경. 로컬 출시 후 개선과 배포 여부는 별도 11월 30일에는 인수인계 문서만 정리."
     }
   },
   {
@@ -240,13 +241,13 @@ export const projects = [
     "lifecycle": {
       "state": "done",
       "reason": "토스 실제 출시 버전을 확인한 기록이 있습니다. 후속 버전과 앱 정보는 11월 13일 기준 심사 중입니다.",
-      "checkedOn": "2026-11-17",
+      "checkedOn": "2026-12-07",
       "sourceLabels": [
         "GitHub",
         "Codex"
       ],
       "next": "후속 버전 심사 결과와 출시 화면 갱신",
-      "lastActivity": "2026-11-13"
+      "lastActivity": "2026-11-30"
     },
     "currentRepositoryAvailable": true,
     "gallery": [
@@ -258,11 +259,11 @@ export const projects = [
     ],
     "imageKind": "screenshot",
     "repositoryActivity": {
-      "lastPushedAt": "2026-10-28T06:23:47Z",
-      "lastCodeChange": "2026-09-10",
-      "checkedOn": "2026-11-21",
-      "recency": "docs_only",
-      "summary": "원격 웹 프로토타입 마지막 코드는 9월 배포 보안 준비. 이후 토스 출시·후속 심사는 로컬/Codex 기록과 분리"
+      "lastPushedAt": "2026-11-30T09:00:33Z",
+      "lastCodeChange": "2026-11-30",
+      "checkedOn": "2026-12-07",
+      "recency": "recent_code",
+      "summary": "11월 30일 토스 앱 소스와 캐릭터 에셋, 회귀 테스트를 공개 저장소에 반영."
     }
   },
   {
@@ -461,7 +462,7 @@ export const projects = [
     "lifecycle": {
       "state": "done",
       "reason": "공개 서비스 배포와 후속 출제 개선까지 확인한 범위입니다. 요청함 조회 오류는 남은 운영 과제로 구분합니다.",
-      "checkedOn": "2026-11-17",
+      "checkedOn": "2026-12-07",
       "sourceLabels": [
         "GitHub",
         "Codex"
@@ -479,11 +480,11 @@ export const projects = [
     ],
     "imageKind": "screenshot",
     "repositoryActivity": {
-      "lastPushedAt": "2026-10-28T06:23:52Z",
+      "lastPushedAt": "2026-11-30T09:09:47Z",
       "lastCodeChange": "2026-10-12",
-      "checkedOn": "2026-11-21",
+      "checkedOn": "2026-12-07",
       "recency": "docs_only",
-      "summary": "Next.js 팬심 퀴즈 웹. 원격 마지막 코드는 10/12 보존본이며 이후 README만 변경. 최신 운영 개선은 로컬/Codex 근거 필요"
+      "summary": "Next.js 팬심 퀴즈 웹. 원격 마지막 코드는 10/12 보존본이며 이후 README만 변경. 최신 운영 개선은 로컬/Codex 근거 필요 11월 30일에는 인수인계 문서만 정리."
     }
   },
   {
@@ -533,23 +534,23 @@ export const projects = [
     "commitsUrl": null,
     "lifecycle": {
       "state": "active",
-      "reason": "최근 14일에 실제 코드 변경이 푸시되어 개발·실습 중으로 분류합니다. 푸시 시각과 구현 범위는 GitHub 확인 항목에서 구분합니다.",
-      "checkedOn": "2026-11-21",
+      "reason": "최근 14일에 실제 코드 변경이 푸시되어 작업중으로 분류합니다.",
+      "checkedOn": "2026-12-07",
       "sourceLabels": [
-        "GitHub",
-        "Codex"
+        "GitHub"
       ],
-      "next": "처음 시작부터 하루 마감까지 수동 플레이 검수",
-      "lastActivity": "2026-11-14"
+      "next": "Steam 출시 로드맵의 M1 범위 구현",
+      "lastActivity": "2026-12-07"
     },
     "currentRepositoryAvailable": true,
     "repositoryActivity": {
-      "lastPushedAt": "2026-11-13T17:14:04Z",
-      "lastCodeChange": "2026-11-14",
-      "checkedOn": "2026-11-21",
+      "lastPushedAt": "2026-12-07T02:04:20Z",
+      "lastCodeChange": "2026-12-07",
+      "checkedOn": "2026-12-07",
       "recency": "recent_code",
-      "summary": "최근 개발 브랜치의 주문·픽업 코드 변경 확인. 기본 브랜치보다 최신인 후속 작업입니다."
-    }
+      "summary": "개발 브랜치에서 구매형 우유 디스펜서·아이스 라떼, 손님 동선과 오피스 포털, Steam 출시 로드맵·M1 설계 추가 확인."
+    },
+    "updatedSummary": "에스프레소부터 아이스 라떼까지 직접 만들고, Steam 출시를 목표로 확장 중인 Unity 카페 시뮬레이터."
   },
   {
     "id": "good-deeds",
@@ -818,362 +819,6 @@ export const projects = [
     "currentRepositoryAvailable": false
   },
   {
-    "id": "windows-study",
-    "repository": "26_2_1_WindowProgramming",
-    "title": "Windows 프로그래밍",
-    "shortTitle": "Windows 프로그래밍",
-    "category": "study",
-    "status": "실습 결과물",
-    "subtitle": "창과 메시지에서 게임 도구까지",
-    "summary": "Win32 메시지·입력·GDI·대화상자를 익히고 맵 도구로 확장한 C++ 실습.",
-    "tags": [
-      "C++",
-      "Win32 API",
-      "GDI"
-    ],
-    "activities": [
-      "키보드·마우스·타이머 메시지 실습",
-      "대화상자와 자식 창·목록·버튼 구성",
-      "연결된 맵과 발판·배경 선택 도구 실습"
-    ],
-    "results": [
-      "날짜별 실습과 맵 도구 소스 보관"
-    ],
-    "learning": [
-      "이벤트 기반 프로그램의 실행 흐름",
-      "메시지·리소스·화면 갱신의 역할"
-    ],
-    "evidence": [],
-    "scope": "수업 실습 모음입니다. 전체 예제의 빌드·실행을 이번 포트폴리오 작업에서 재검증하지 않았습니다.",
-    "track": "learning",
-    "kind": null,
-    "subject": "Windows 프로그래밍",
-    "development": null,
-    "previousAttempts": [],
-    "year": "2026",
-    "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
-    "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
-    "repoUrl": null,
-    "private": true,
-    "isFork": false,
-    "lastCommit": "2026-10-14",
-    "commitsUrl": null,
-    "lifecycle": {
-      "state": "done",
-      "reason": "메시지·GDI·대화상자와 맵 도구를 구현한 과거 실습 산출물 기준입니다. 과목 전체 학습 종료를 뜻하지 않습니다.",
-      "checkedOn": "2026-11-17",
-      "sourceLabels": [
-        "GitHub"
-      ],
-      "next": "실습에서 재사용한 패턴과 게임 연결 사례 정리",
-      "lastActivity": "2026-10-14"
-    },
-    "currentRepositoryAvailable": true,
-    "repositoryActivity": {
-      "lastPushedAt": "2026-10-14T00:28:36Z",
-      "lastCodeChange": "2026-06-08",
-      "checkedOn": "2026-11-21",
-      "recency": "docs_only",
-      "summary": "WinAPI 수업 실습. 마지막 코드 변경은 6월이며 10월 변경은 README만"
-    }
-  },
-  {
-    "id": "data-structures",
-    "repository": "26_2_1_DataStructures",
-    "title": "자료구조",
-    "shortTitle": "자료구조",
-    "category": "study",
-    "status": "실습·회고 결과물",
-    "subtitle": "자료를 다루는 방식부터 되돌리기까지",
-    "summary": "배열·연결 리스트·이진 트리와 오목의 저장·되돌리기를 C++로 구현한 학습 기록.",
-    "tags": [
-      "C++",
-      "연결 리스트",
-      "BST"
-    ],
-    "activities": [
-      "배열·환형 연결 리스트의 조회·삽입·삭제·정렬",
-      "오목의 상태 저장과 스택 기반 Undo/Redo",
-      "대용량 데이터 처리와 이진 트리 탐색"
-    ],
-    "results": [
-      "실습 소스와 재사용 패턴을 Obsidian 회고로 정리",
-      "환형 리스트 병합 정렬·균형 BST 구축 패턴 기록"
-    ],
-    "learning": [
-      "자료구조의 불변식과 메모리 수명",
-      "출력·캐시가 성능 측정에 미치는 영향",
-      "스냅샷과 명령 기록 방식의 차이"
-    ],
-    "evidence": [],
-    "scope": "코드 회고를 바탕으로 정리한 학습입니다. 성능 향상 배수나 모든 과제의 통과를 주장하지 않습니다.",
-    "track": "learning",
-    "kind": null,
-    "subject": "자료구조",
-    "development": null,
-    "previousAttempts": [],
-    "year": "2026",
-    "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
-    "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
-    "repoUrl": null,
-    "private": true,
-    "isFork": false,
-    "lastCommit": "2026-10-14",
-    "commitsUrl": null,
-    "lifecycle": {
-      "state": "done",
-      "reason": "연결 리스트·트리·저장·되돌리기 실습과 코드 회고 결과물을 정리한 범위입니다. 모든 과제의 평가 통과를 뜻하지 않습니다.",
-      "checkedOn": "2026-11-17",
-      "sourceLabels": [
-        "GitHub",
-        "로컬 문서"
-      ],
-      "next": "자료구조 선택 이유와 구현 개선점 정리",
-      "lastActivity": "2026-10-14"
-    },
-    "currentRepositoryAvailable": true,
-    "repositoryActivity": {
-      "lastPushedAt": "2026-10-14T00:28:32Z",
-      "lastCodeChange": "2026-06-10",
-      "checkedOn": "2026-11-21",
-      "recency": "docs_only",
-      "summary": "C++ 자료구조 수업 실습. 마지막 코드 변경은 6월이며 10월 변경은 README만"
-    }
-  },
-  {
-    "id": "graphics-study",
-    "repository": "26_2_computer-graphics",
-    "title": "컴퓨터그래픽스",
-    "shortTitle": "컴퓨터그래픽스",
-    "category": "study",
-    "status": "학습 자료 · 최근 사용 뜸",
-    "subtitle": "좌표 변환을 직접 그려 보며 익히기",
-    "summary": "행렬과 좌표 변환을 OpenGL 실습·그네 구현·문제 풀이로 연결하는 학습 기록.",
-    "tags": [
-      "C++",
-      "OpenGL",
-      "행렬·좌표 변환"
-    ],
-    "activities": [
-      "기초 행렬·좌표 계산과 OpenGL 실습",
-      "실습 12~23 변환 함수 정리와 그네 구현",
-      "기준점 확대·시험용 함수와 학습 웹 설명 보강"
-    ],
-    "results": [
-      "좌표 변환을 재사용하는 실습 함수",
-      "학습 웹 배포 및 수학 기호 설명 개선 기록",
-      "그네와 기준점 확대의 구현·사용법 정리"
-    ],
-    "learning": [
-      "수학 연산을 자료 표현과 연결",
-      "독립 진입점과 과제별 빌드 구성"
-    ],
-    "evidence": [],
-    "scope": "11월 4일 GitHub 실습과 Codex 학습 웹 기록 기준입니다. 수업 코드와 학습용 구현을 상용 렌더러 제작 성과로 확대하지 않습니다. 학습 웹 접근 권한은 별도입니다.",
-    "track": "learning",
-    "kind": null,
-    "subject": "컴퓨터그래픽스",
-    "development": null,
-    "previousAttempts": [],
-    "year": "2026",
-    "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
-    "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
-    "repoUrl": null,
-    "private": true,
-    "isFork": false,
-    "lastCommit": "2026-11-04",
-    "commitsUrl": null,
-    "lifecycle": {
-      "state": "paused",
-      "reason": "11월 21일 본인이 학습 자료를 최근 거의 사용하지 않는다고 확인해 보류로 분류했습니다. 학습 완료나 프로젝트 포기를 뜻하지 않습니다.",
-      "checkedOn": "2026-11-21",
-      "sourceLabels": [
-        "GitHub",
-        "Codex",
-        "본인 확인"
-      ],
-      "next": "필요한 과목 학습 때 자료 활용 재개",
-      "lastActivity": "2026-11-04",
-      "confirmedOn": "2026-11-21"
-    },
-    "currentRepositoryAvailable": true,
-    "repositoryActivity": {
-      "lastPushedAt": "2026-11-04T02:48:05Z",
-      "lastCodeChange": "2026-11-04",
-      "checkedOn": "2026-11-21",
-      "recency": "stale",
-      "summary": "최근 14일 푸시는 없습니다. 11월 21일 본인이 학습 자료를 최근 거의 사용하지 않는다고 확인했습니다."
-    }
-  },
-  {
-    "id": "star-catcher",
-    "repository": "26_2_2d-programming",
-    "title": "별 받기",
-    "shortTitle": "별 받기",
-    "category": "study",
-    "status": "포기 · 이전 기록 보존",
-    "subtitle": "입력·진행·다시 시작을 연결한 첫 흐름",
-    "summary": "바구니를 움직여 별 다섯 개를 받는 Python·pico2d 2D 게임.",
-    "tags": [
-      "Python",
-      "pico2d"
-    ],
-    "activities": [
-      "시작·이동·성공·재시작 상태 구성",
-      "창 전환 시 일시정지 처리"
-    ],
-    "results": [
-      "방향키로 조작하는 작은 2D 게임과 실행 환경 보관"
-    ],
-    "learning": [
-      "입력 처리와 게임 상태 갱신",
-      "포커스 변경 시 게임의 안전한 정지"
-    ],
-    "evidence": [],
-    "track": "learning",
-    "kind": null,
-    "subject": "2D 게임 프로그래밍",
-    "development": null,
-    "previousAttempts": [],
-    "year": "2026",
-    "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
-    "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
-    "repoUrl": null,
-    "private": true,
-    "isFork": false,
-    "lastCommit": "2026-10-14",
-    "commitsUrl": null,
-    "scope": "저장소의 학습·구현 기록을 기준으로 정리했습니다. 이번 작업에서 원본 프로젝트의 전체 실행을 재검증한 것은 아닙니다. 현재 GitHub에서는 저장소를 확인하지 못해 이전 기록만 보존합니다.",
-    "lifecycle": {
-      "state": "dropped",
-      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
-      "checkedOn": "2026-11-17",
-      "sourceLabels": [
-        "GitHub",
-        "본인 확인"
-      ],
-      "next": "종료한 시도에서 배운 점 정리"
-    },
-    "currentRepositoryAvailable": false
-  },
-  {
-    "id": "2d-course",
-    "repository": "2DGP-2023184034",
-    "title": "2D 게임 프로그래밍",
-    "shortTitle": "2D 게임 프로그래밍",
-    "category": "study",
-    "status": "수업 포크 · 학습 중",
-    "subtitle": "수업 예제를 따라 읽고 확장한 기록",
-    "summary": "한국공학대학교 2D 게임 프로그래밍 수업 저장소를 포크한 학습 기록.",
-    "tags": [
-      "Python",
-      "pico2d",
-      "수업 포크"
-    ],
-    "activities": [
-      "수업 예제·교수 코드와 개인 수정 범위 구분",
-      "게임 루프·프레임 시간·애니메이션 실습",
-      "LEC17 충돌·공 획득·발사·재획득과 좀비 표시 구현"
-    ],
-    "results": [
-      "11월 16일까지 이어진 수업 실습·정리",
-      "공 획득·재획득과 여러 좀비의 실행 확인 기록"
-    ],
-    "learning": [
-      "기존 게임 코드의 구조 파악",
-      "포크와 원본 저장소의 변경 이력 관리"
-    ],
-    "evidence": [
-      {
-        "label": "수업 원본",
-        "url": "https://github.com/unreal-class/2026-2DGP"
-      }
-    ],
-    "scope": "수업 원본에서 포크한 저장소입니다. 전체 코드나 원본 커밋을 개인의 독자적 구현 성과로 계산하지 않습니다.",
-    "track": "learning",
-    "kind": null,
-    "subject": "2D 게임 프로그래밍",
-    "development": null,
-    "previousAttempts": [],
-    "year": "2026",
-    "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
-    "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
-    "repoUrl": "https://github.com/yoon778/2DGP-2023184034",
-    "private": false,
-    "isFork": true,
-    "lastCommit": "2026-11-16",
-    "commitsUrl": "https://github.com/yoon778/2DGP-2023184034/commits/main",
-    "lifecycle": {
-      "state": "active",
-      "reason": "최근 14일에 실제 코드 변경이 푸시되어 개발·실습 중으로 분류합니다. 푸시 시각과 구현 범위는 GitHub 확인 항목에서 구분합니다.",
-      "checkedOn": "2026-11-21",
-      "sourceLabels": [
-        "GitHub",
-        "Codex"
-      ],
-      "next": "충돌·상태·객체 간 역할을 다음 과제에 적용",
-      "lastActivity": "2026-11-16"
-    },
-    "currentRepositoryAvailable": true,
-    "repositoryActivity": {
-      "lastPushedAt": "2026-11-16T09:30:47Z",
-      "lastCodeChange": "2026-11-16",
-      "checkedOn": "2026-11-21",
-      "recency": "recent_code",
-      "summary": "최근 수업 실습 코드 변경 확인. 독자 프로젝트와 수업 원본의 범위를 구분합니다."
-    }
-  },
-  {
-    "id": "lec-11",
-    "repository": "2023184034_lec11",
-    "title": "LEC 11 · 공 움직임",
-    "shortTitle": "LEC 11",
-    "category": "study",
-    "status": "포기 · 이전 기록 보존",
-    "subtitle": "작은 움직임을 반복해서 조정하기",
-    "summary": "공의 생성 위치와 크기, 출렁거림을 조정한 Python 수업 활동.",
-    "tags": [
-      "Python",
-      "2D 실습"
-    ],
-    "activities": [
-      "공 생성 위치·크기 수정",
-      "공의 출렁거림 표현 조정"
-    ],
-    "results": [
-      "2026-10-14의 변경 커밋 4건에서 활동 확인"
-    ],
-    "learning": [
-      "움직임을 작은 변경 단위로 조정하는 실습"
-    ],
-    "evidence": [],
-    "scope": "README가 없어 최근 커밋 메시지로 확인한 범위만 정리했습니다. 상세 과제 목표와 개인 회고는 보완할 항목입니다. 현재 GitHub에서는 저장소를 확인하지 못해 이전 기록만 보존합니다.",
-    "track": "learning",
-    "kind": null,
-    "subject": "2D 게임 프로그래밍",
-    "development": null,
-    "previousAttempts": [],
-    "year": "2026",
-    "role": "저장소의 코드·README·커밋에 남은 활동을 정리했습니다. 세부 개인 역할은 회고에서 보완할 수 있습니다.",
-    "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
-    "repoUrl": null,
-    "private": false,
-    "isFork": false,
-    "lastCommit": "2026-10-14",
-    "commitsUrl": null,
-    "lifecycle": {
-      "state": "dropped",
-      "reason": "2026년 11월 17일 본인 확인으로 포기한 작업입니다. 이전 구현·실습·기획 기록은 배운 점과 함께 남깁니다.",
-      "checkedOn": "2026-11-17",
-      "sourceLabels": [
-        "GitHub",
-        "본인 확인"
-      ],
-      "next": "종료한 시도에서 배운 점 정리"
-    },
-    "currentRepositoryAvailable": false
-  },
-  {
     "id": "arcade",
     "repository": "after-school-arcade",
     "title": "방과후 오락실",
@@ -1236,171 +881,6 @@ export const projects = [
       "recency": "stale",
       "summary": "Stone Skip 타이밍 콤보 마지막 코드는 한국 시간 10/29. 11/17 본인 포기 확인 이후 새 코드 푸시 없음"
     }
-  },
-  {
-    "id": "operating-systems",
-    "title": "운영체제 학습실",
-    "shortTitle": "운영체제",
-    "category": "study",
-    "status": "기말 학습 웹 배포",
-    "subtitle": "스케줄링과 주소 변환을 따라 읽고 계산하기",
-    "summary": "OSTEP 교재의 개념·숙제 해설과 CPU 스케줄링·페이징·페이지 교체 실험을 정리한 학습 자료.",
-    "tags": [
-      "운영체제",
-      "OSTEP",
-      "스케줄링",
-      "메모리"
-    ],
-    "activities": [
-      "교재 개념과 공식 숙제의 풀이·출처 정리",
-      "스케줄링·주소 변환·교체 정책의 계산 실험",
-      "문제 풀이와 오답 복습용 학습실 구성"
-    ],
-    "results": [
-      "개념·숙제·상태 변화·복습을 연결한 기말 학습 웹",
-      "공식 코드 실행 결과와 해설 대조 기록",
-      "채점·명령어·코드 연결 및 숙제 설명 보강"
-    ],
-    "learning": [
-      "CPU 가상화와 프로세스 실행 흐름",
-      "페이징·TLB·페이지 교체 정책의 차이",
-      "공식 실험과 단순화한 학습 모델의 구분"
-    ],
-    "evidence": [],
-    "scope": "10월 26일 기말 학습 웹 배포 기록 기준입니다. 교재와 공식 코드는 출처를 구분하며 과목 전체 학습 완료를 뜻하지 않습니다. 학습 사이트의 접근 권한은 별도입니다.",
-    "track": "learning",
-    "kind": null,
-    "subject": "운영체제",
-    "development": null,
-    "previousAttempts": [],
-    "year": "2026",
-    "role": "로컬 자료에서 확인한 활동입니다.",
-    "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
-    "repoUrl": null,
-    "private": false,
-    "isFork": false,
-    "lastCommit": null,
-    "commitsUrl": null,
-    "lifecycle": {
-      "state": "done",
-      "reason": "기말 학습 웹의 배포를 마친 결과물 기준입니다. 운영체제 과목을 모두 학습했다는 의미는 아닙니다.",
-      "checkedOn": "2026-11-17",
-      "sourceLabels": [
-        "Codex"
-      ],
-      "next": "학습하며 생긴 오답·추가 해설 누적",
-      "lastActivity": "2026-10-26"
-    },
-    "currentRepositoryAvailable": false
-  },
-  {
-    "id": "algorithms",
-    "title": "알고리즘 학습실",
-    "shortTitle": "알고리즘",
-    "category": "study",
-    "status": "알고리즘 구현 · 학습 중",
-    "subtitle": "코드의 실행 순서와 비용을 함께 살펴보기",
-    "summary": "수업 코드의 개념·실행 추적·호출 횟수·연습 문제와 오답을 정리한 알고리즘 학습 자료.",
-    "tags": [
-      "알고리즘",
-      "Python",
-      "실행 추적",
-      "복잡도"
-    ],
-    "activities": [
-      "정렬·분할정복·탐욕·그래프 코드 실행 추적",
-      "문제 풀이·출력 예측·오답 재도전 구성",
-      "Prim·Dijkstra·A*의 heapdict와 실행 환경 원인 분석"
-    ],
-    "results": [
-      "단원별 개념·연습을 담은 학습실",
-      "우선순위 자료구조와 알고리즘 실행 환경의 연결 정리"
-    ],
-    "learning": [
-      "알고리즘의 실행 흐름과 연산 횟수",
-      "시각화 함수 호출과 실제 비교·교환의 구분"
-    ],
-    "evidence": [],
-    "scope": "교수 코드와 개인 학습을 구분합니다. 11월 3일 환경 진단은 원인·해결 방법 설명이며 패키지 설치 완료로 기록하지 않았습니다.",
-    "track": "learning",
-    "kind": null,
-    "subject": "알고리즘",
-    "development": null,
-    "previousAttempts": [],
-    "year": "2026",
-    "role": "로컬 자료에서 확인한 활동입니다.",
-    "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
-    "repoUrl": null,
-    "private": false,
-    "isFork": false,
-    "lastCommit": null,
-    "commitsUrl": null,
-    "lifecycle": {
-      "state": "active",
-      "reason": "그래프 알고리즘과 실행 환경의 원인을 살피는 학습이 이어지고 있습니다. 원본 수업 코드는 개인 독자 구현과 구분합니다.",
-      "checkedOn": "2026-11-17",
-      "sourceLabels": [
-        "Codex",
-        "로컬 문서"
-      ],
-      "next": "자료구조·알고리즘의 선택 이유와 실행 추적 정리",
-      "lastActivity": "2026-11-03"
-    },
-    "currentRepositoryAvailable": false
-  },
-  {
-    "id": "game-math",
-    "title": "게임수학",
-    "shortTitle": "게임수학",
-    "category": "study",
-    "status": "벡터·카메라 학습 중",
-    "subtitle": "수식을 좌표와 움직임으로 이해하기",
-    "summary": "매개변수 곡선 발표 준비에서 벡터·외적·정규화·카메라 좌표계로 이어지는 학습.",
-    "tags": [
-      "게임수학",
-      "매개변수 곡선",
-      "발표 준비"
-    ],
-    "activities": [
-      "매개변수 곡선의 설명 순서와 발표 대본 정리",
-      "카메라 기저 벡터의 외적·정규화 계산",
-      "외적 순서와 부호를 실제 예제로 확인"
-    ],
-    "results": [
-      "발표 준비 자료와 계산 과정 기록",
-      "UP 벡터와 시선 방향으로 카메라 기저를 구하는 학습"
-    ],
-    "learning": [
-      "매개변수에 따른 곡선 표현",
-      "수식·풀이·화면 전환의 설명 순서"
-    ],
-    "evidence": [],
-    "scope": "11월 11일 카메라·벡터 계산 학습 기록까지 반영했습니다. 발표 촬영·과제 제출·평가 결과는 확인하지 않았습니다.",
-    "track": "learning",
-    "kind": null,
-    "subject": "게임수학",
-    "development": null,
-    "previousAttempts": [],
-    "year": "2026",
-    "role": "로컬 자료에서 확인한 활동입니다.",
-    "problem": "학습하거나 실험한 주제를 실제 코드와 결과물로 연결한 작업입니다.",
-    "repoUrl": null,
-    "private": false,
-    "isFork": false,
-    "lastCommit": null,
-    "commitsUrl": null,
-    "lifecycle": {
-      "state": "active",
-      "reason": "곡선 설명과 카메라 기저 계산을 이어가는 과목 학습입니다. 계산을 이해하고 설명하는 과정을 기록합니다.",
-      "checkedOn": "2026-11-17",
-      "sourceLabels": [
-        "Codex",
-        "로컬 문서"
-      ],
-      "next": "좌표계와 벡터 연산을 그래픽스 장면에 적용",
-      "lastActivity": "2026-11-11"
-    },
-    "currentRepositoryAvailable": false
   },
   {
     "id": "watch",
@@ -1578,33 +1058,34 @@ export const projects = [
     "scope": "군대 구간의 한 이정표와 전체 게임 완성을 구분합니다. 11월 17일 동굴 연결은 진행 중이고 내 방의 새 구성은 구현 예정입니다. 직접 조작 검수는 별도입니다.",
     "lifecycle": {
       "state": "active",
-      "reason": "최근 14일에 실제 코드 변경이 푸시되어 개발·실습 중으로 분류합니다. 푸시 시각과 구현 범위는 GitHub 확인 항목에서 구분합니다.",
-      "checkedOn": "2026-11-21",
+      "reason": "최근 14일에 실제 코드 변경이 푸시되어 작업중으로 분류합니다.",
+      "checkedOn": "2026-12-07",
       "sourceLabels": [
-        "GitHub",
-        "Codex"
+        "GitHub"
       ],
-      "next": "동굴 연결·내 방 구성·팀 통합 플레이 검수",
-      "lastActivity": "2026-11-21"
+      "next": "최종 발표 이후 마무리 여부 확인",
+      "lastActivity": "2026-12-05"
     },
     "currentRepositoryAvailable": true,
     "repositoryActivity": {
-      "lastPushedAt": "2026-11-20T15:39:11Z",
-      "lastCodeChange": "2026-11-21",
-      "checkedOn": "2026-11-21",
+      "lastPushedAt": "2026-12-05T16:02:46Z",
+      "lastCodeChange": "2026-12-05",
+      "checkedOn": "2026-12-07",
       "recency": "recent_code",
-      "summary": "최근 개인 개발 브랜치의 실제 코드 변경 확인. 기본 브랜치 문서 갱신과 구분합니다."
+      "summary": "네 구역 독백과 퍼즐 안내 통합, 기억의 전당 전시물, 배경음악 교체, 최종 결과 보고서·발표 자료 추가까지 확인."
     },
     "ideaOrigin": {
       "section": "게임 아이디어",
       "summary": "1인칭에서 물건을 잡고 놓는 거리에 따라 크기가 달라지는 착시 퍼즐. 초기에는 확대·축소 총과 1~4번 인벤토리도 구상했습니다.",
       "checkedOn": "2026-11-21"
-    }
+    },
+    "course": "컴퓨터그래픽스 수업",
+    "updatedSummary": "네 구역 독백·퍼즐 안내를 통합하고 최종 보고서와 발표 자료까지 정리한 1인칭 크기 착시 퍼즐."
   },
   {
     "shortTitle": "Dead Route",
-    "category": "study",
-    "status": "과제 게임 · 개선 중",
+    "category": "game",
+    "status": "수업 게임 · 개선 중",
     "tags": [
       "Python",
       "pico2d",
@@ -1622,9 +1103,9 @@ export const projects = [
     ],
     "previousAttempts": [],
     "development": null,
-    "track": "learning",
+    "track": "personal",
     "kind": "game",
-    "subject": "2D 게임 프로그래밍",
+    "subject": null,
     "year": "2026",
     "repoUrl": "https://github.com/yoon778/2D_project",
     "private": false,
@@ -1655,14 +1136,13 @@ export const projects = [
     "scope": "11월 15일 GitHub R9 기록과 11월 17일 Codex의 지도·조명 후속 작업을 함께 반영했습니다. 실행 패키지 제작과 전체 과제 제출·완성은 구분합니다.",
     "lifecycle": {
       "state": "active",
-      "reason": "최근 14일에 실제 코드 변경이 푸시되어 개발·실습 중으로 분류합니다. 푸시 시각과 구현 범위는 GitHub 확인 항목에서 구분합니다.",
-      "checkedOn": "2026-11-21",
+      "reason": "최근 14일에 실제 코드 변경이 푸시되어 작업중으로 분류합니다.",
+      "checkedOn": "2026-12-07",
       "sourceLabels": [
-        "GitHub",
-        "Codex"
+        "GitHub"
       ],
-      "next": "계약별 맵·조명 보정과 처음부터 끝까지 플레이 검수",
-      "lastActivity": "2026-11-18"
+      "next": "3차 발표 이후 최종 정리",
+      "lastActivity": "2026-12-01"
     },
     "currentRepositoryAvailable": true,
     "gallery": [
@@ -1681,12 +1161,14 @@ export const projects = [
     "imageAlt": "Dead Route 상점 앞에서 택배를 전달하는 실제 게임 화면",
     "imageKind": "screenshot",
     "repositoryActivity": {
-      "lastPushedAt": "2026-11-18T14:08:36Z",
-      "lastCodeChange": "2026-11-18",
-      "checkedOn": "2026-11-21",
+      "lastPushedAt": "2026-12-03T02:19:25Z",
+      "lastCodeChange": "2026-12-01",
+      "checkedOn": "2026-12-07",
       "recency": "recent_code",
-      "summary": "최근 배달 게임의 코드 변경 확인. 과제 전체 제출·완료 여부와 구분합니다."
-    }
+      "summary": "대피소 배달 후 트럭 복귀와 정비 통로, 실녹음 배트·철문 효과음, 3차 발표 자료와 90초 시연 영상 추가 확인."
+    },
+    "course": "2D 게임 프로그래밍 수업",
+    "updatedSummary": "빛과 소음을 피해 좀비 골목을 지나 택배를 배달하는 2D 잠입 게임. 3차 발표와 시연 영상까지 완료."
   },
   {
     "shortTitle": "Academy Ranking",
@@ -1802,15 +1284,14 @@ export const projects = [
     "scope": "최신 내용은 로컬 README와 11월 14일 Codex 검수 기록 기준입니다. 같은 저장소의 GitHub README는 이전 친구고찌 자료입니다. 최신 검수에서 교수전·3분 완주는 확인하지 않았으며 공개 배포 근거는 없습니다.",
     "lifecycle": {
       "state": "active",
-      "reason": "11월 21일 본인이 계속 업데이트 중이라고 확인했습니다. 원격에 남은 이전 친구고찌 코드와 현재 로컬 학점 서바이버 구현을 구분합니다.",
-      "checkedOn": "2026-11-21",
+      "reason": "11월 30일 학점 서바이버 소스가 저장소에 반영되었고, 본인이 계속 업데이트 중이라고 확인한 작업입니다.",
+      "checkedOn": "2026-12-07",
       "sourceLabels": [
-        "Codex",
-        "로컬 문서",
+        "GitHub",
         "본인 확인"
       ],
-      "next": "로컬 후속 수정 검수와 원격 코드 동기화",
-      "lastActivity": "2026-11-14",
+      "next": "웹·Android 빌드 플레이 검수",
+      "lastActivity": "2026-11-30",
       "confirmedOn": "2026-11-21"
     },
     "currentRepositoryAvailable": true,
@@ -1830,11 +1311,11 @@ export const projects = [
     "imageAlt": "학점 서바이버 캠퍼스 전투 화면과 무기 슬롯",
     "imageKind": "screenshot",
     "repositoryActivity": {
-      "lastPushedAt": "2026-10-28T06:23:55Z",
-      "lastCodeChange": "2026-10-12",
-      "checkedOn": "2026-11-21",
-      "recency": "docs_only",
-      "summary": "원격에는 이전 친구고찌 코드가 남아 있습니다. 학점 서바이버의 지속 업데이트는 11월 21일 본인 확인을 기준으로 합니다."
+      "lastPushedAt": "2026-11-30T09:18:19Z",
+      "lastCodeChange": "2026-11-30",
+      "checkedOn": "2026-12-07",
+      "recency": "recent_code",
+      "summary": "11월 30일 웹·Android·Unity용 학점 서바이버 소스와 에셋을 저장소에 반영. 이전 친구고찌 코드 대신 현재 게임이 원격에 올라감."
     }
   },
   {
@@ -2174,28 +1655,28 @@ export const projects = [
     "currentRepositoryAvailable": true,
     "lifecycle": {
       "state": "active",
-      "reason": "최근 14일 코드 푸시와 11월 21일 로컬 후속 구현이 확인된 작업입니다.",
-      "checkedOn": "2026-11-21",
+      "reason": "최근 14일에 실제 코드 변경이 푸시되어 작업중으로 분류합니다.",
+      "checkedOn": "2026-12-07",
       "sourceLabels": [
-        "GitHub",
-        "로컬 문서"
+        "GitHub"
       ],
-      "next": "최신 로컬 변경의 Studio 플레이 검수와 정리·푸시",
-      "lastActivity": "2026-11-21"
+      "next": "60층 전체 흐름 플레이 검수",
+      "lastActivity": "2026-12-03"
     },
     "lastCommit": "2026-11-18",
     "repositoryActivity": {
-      "lastPushedAt": "2026-11-18T07:40:19Z",
-      "lastCodeChange": "2026-11-18",
-      "checkedOn": "2026-11-21",
+      "lastPushedAt": "2026-12-04T00:18:10Z",
+      "lastCodeChange": "2026-12-03",
+      "checkedOn": "2026-12-07",
       "recency": "recent_code",
-      "summary": "최근 학교 타워 코드 푸시 확인. 11월 21일 로컬 후속 구현은 아직 원격 범위와 다릅니다."
+      "summary": "60층 종례식까지 학교 타워 구현, 모바일 전투 터치 조작, 운동별 체형 변화, 꼬봉 동행과 순위판 추가 확인."
     },
     "ideaOrigin": {
       "section": "게임 아이디어",
       "summary": "운동으로 능력치를 반자동 성장시키고 학생 NPC를 상대해 돈을 벌면서 여러 학교를 정복하는 게임 구상.",
       "checkedOn": "2026-11-21"
-    }
+    },
+    "updatedSummary": "60층 종례식까지 이어지는 학교 타워와 실시간 권투, 모바일 터치 전투를 갖춘 Roblox 성장 게임."
   },
   {
     "id": "magic-on-shift",
@@ -2241,23 +1722,23 @@ export const projects = [
     "currentRepositoryAvailable": true,
     "lifecycle": {
       "state": "active",
-      "reason": "최근 14일 코드 푸시와 11월 21일 로컬 후속 구현이 확인된 작업입니다.",
-      "checkedOn": "2026-11-21",
+      "reason": "최근 14일에 실제 코드 변경이 푸시되어 작업중으로 분류합니다.",
+      "checkedOn": "2026-12-07",
       "sourceLabels": [
-        "GitHub",
-        "로컬 문서"
+        "GitHub"
       ],
-      "next": "Unity 플레이 흐름 검수와 로컬 변경 정리·푸시",
-      "lastActivity": "2026-11-21"
+      "next": "랜덤 디펜스 밸런스와 웨이브 흐름 검수",
+      "lastActivity": "2026-12-03"
     },
     "lastCommit": "2026-11-18",
     "repositoryActivity": {
-      "lastPushedAt": "2026-11-18T07:24:58Z",
-      "lastCodeChange": "2026-11-18",
-      "checkedOn": "2026-11-21",
+      "lastPushedAt": "2026-12-03T16:31:47Z",
+      "lastCodeChange": "2026-12-03",
+      "checkedOn": "2026-12-07",
       "recency": "recent_code",
-      "summary": "최근 초기 Phaser 프로토타입 푸시 확인. 최신 Unity 버전은 로컬 후속 작업입니다."
-    }
+      "summary": "Unity 카페 디펜스 플레이 버전을 저장소에 반영하고, 카드 드로우·판매형 랜덤 디펜스와 캐릭터 8명 보행 아트까지 확인."
+    },
+    "updatedSummary": "로봇 직원과 카드 드로우로 손님 웨이브를 막는 Unity 카페 랜덤 디펜스."
   },
   {
     "id": "idea-firefighter",
@@ -2720,15 +2201,6 @@ export const learning = [
     "reference": "학습 노트 · 상태 머신과 지연된 장면 전환"
   },
   {
-    "id": "data",
-    "title": "잘 돌아가는 코드에서, 다시 쓸 수 있는 패턴으로",
-    "category": "자료구조",
-    "projectId": "data-structures",
-    "summary": "환형 리스트의 병합 정렬, 두 스택의 Undo/Redo, 정렬 리스트에서 균형 BST를 만드는 패턴 정리.",
-    "body": "구현 코드 회고에는 환형 리스트를 선형으로 끊어 병합 정렬한 뒤 다시 연결하는 방식이 정리되어 있습니다. 출력 시간을 제거한 성능 측정, 빈 리스트의 불변식, 저장 파일 검증처럼 다시 작성할 때 고칠 점도 함께 기록되어 있습니다.",
-    "reference": "학습 노트 · 자료구조 구현 회고"
-  },
-  {
     "id": "ai",
     "title": "AI 피드백에도 근거가 필요하다",
     "category": "AI 서비스",
@@ -2775,16 +2247,6 @@ export const learning = [
   }
 ];
 export const activity = [
-  {
-    "month": "03",
-    "title": "창과 자료구조에서 출발",
-    "text": "Windows 메시지 처리와 C++ 자료구조 실습을 저장소에 쌓기 시작했습니다.",
-    "projectIds": [
-      "windows-study",
-      "data-structures"
-    ],
-    "source": "저장소 생성·실습 기록"
-  },
   {
     "month": "05",
     "title": "배운 기초를 팀 게임으로",
@@ -2870,6 +2332,19 @@ export const activity = [
       "magic-on-shift"
     ],
     "source": "GitHub · 로컬 문서 · 2026.11.21 확인"
+  },
+  {
+    "month": "12",
+    "title": "수업 게임 마무리, 개인 게임은 더 크게",
+    "text": "나가도 되나요?와 Dead Route는 최종 발표 자료까지 정리했고, School Dominion은 60층, Magic on Shift는 Unity 랜덤 디펜스로, Extra Shot, Please!는 Steam 출시 계획으로 넓혔습니다.",
+    "projectIds": [
+      "out-of-scale",
+      "dead-route",
+      "school-dominion",
+      "magic-on-shift",
+      "coffee"
+    ],
+    "source": "GitHub · 2026.12.07 확인"
   }
 ];
 export const ideaNotes = [
