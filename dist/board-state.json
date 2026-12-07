@@ -1,8 +1,60 @@
 {
   "version": 1,
-  "updatedAt": null,
-  "order": {},
-  "states": {},
+  "updatedAt": "2026-12-07T03:08:57.838Z",
+  "order": {
+    "active": [
+      "coffee",
+      "magic-on-shift",
+      "school-dominion",
+      "campus-survivors",
+      "video"
+    ],
+    "idea": [
+      "idea-first-person-mafia",
+      "idea-first-person-defense",
+      "idea-walking-growth",
+      "idea-food-discovery",
+      "idea-blacksmith",
+      "idea-pet-snacks",
+      "idea-firefighter",
+      "idea-animal-care",
+      "idea-fortune-judgement"
+    ],
+    "done": [
+      "giteukhae",
+      "out-of-scale",
+      "mal-sai",
+      "dead-route",
+      "fan-check",
+      "no-save-love",
+      "roundhouse",
+      "good-deeds"
+    ],
+    "paused": [
+      "benefitjup",
+      "academy-ranking",
+      "tower-defense",
+      "philosophy-court",
+      "some-story"
+    ],
+    "dropped": [
+      "arcade",
+      "friend-pet",
+      "automoney",
+      "nbbang",
+      "watch",
+      "fortune-shop",
+      "run-art"
+    ]
+  },
+  "states": {
+    "out-of-scale": "done",
+    "dead-route": "done",
+    "academy-ranking": "paused",
+    "some-story": "paused",
+    "tower-defense": "paused",
+    "philosophy-court": "paused"
+  },
   "custom": [],
   "hidden": []
 }
