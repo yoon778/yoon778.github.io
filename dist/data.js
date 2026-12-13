@@ -4,12 +4,12 @@ export const profile = {
   "english": "Yoonseo Choi",
   "github": "https://github.com/yoon778",
   "email": "choiyoonseo@tukorea.ac.kr",
-  "repoCount": 15,
-  "projectCount": 34,
-  "collectedOn": "2026-12-07",
+  "repoCount": 16,
+  "projectCount": 35,
+  "collectedOn": "2026-12-14",
   "publicRepoCount": 6,
-  "privateRepoCount": 9,
-  "totalRepoCount": 24,
+  "privateRepoCount": 10,
+  "totalRepoCount": 25,
   "excludedCourseRepoNote": "수업 실습·DRILL·과목 저장소는 제외. 수업에서 만든 게임 3개는 수업 프로젝트로 표시"
 };
 export const projects = [
@@ -535,22 +535,22 @@ export const projects = [
     "lifecycle": {
       "state": "active",
       "reason": "최근 14일에 실제 코드 변경이 푸시되어 작업중으로 분류합니다.",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-14",
       "sourceLabels": [
         "GitHub"
       ],
-      "next": "Steam 출시 로드맵의 M1 범위 구현",
-      "lastActivity": "2026-12-07"
+      "next": "Steam 출시 로드맵 M1 마무리",
+      "lastActivity": "2026-12-11"
     },
     "currentRepositoryAvailable": true,
     "repositoryActivity": {
-      "lastPushedAt": "2026-12-07T02:04:20Z",
-      "lastCodeChange": "2026-12-07",
-      "checkedOn": "2026-12-07",
+      "lastPushedAt": "2026-12-11T07:18:15Z",
+      "lastCodeChange": "2026-12-11",
+      "checkedOn": "2026-12-14",
       "recency": "recent_code",
-      "summary": "개발 브랜치에서 구매형 우유 디스펜서·아이스 라떼, 손님 동선과 오피스 포털, Steam 출시 로드맵·M1 설계 추가 확인."
+      "summary": "한국어·영어 지원, 화면·품질 설정, 바닐라 라떼, 미리 만든 음료의 신선도, 손님 유형별 인내심·취향, 평판 단계와 일일 목표를 main에 병합."
     },
-    "updatedSummary": "에스프레소부터 아이스 라떼까지 직접 만들고, Steam 출시를 목표로 확장 중인 Unity 카페 시뮬레이터."
+    "updatedSummary": "손님 유형·평판·일일 목표와 한국어/영어를 갖추며 Steam 출시를 준비하는 Unity 카페 시뮬레이터."
   },
   {
     "id": "good-deeds",
@@ -1059,20 +1059,20 @@ export const projects = [
     "lifecycle": {
       "state": "active",
       "reason": "최근 14일에 실제 코드 변경이 푸시되어 작업중으로 분류합니다.",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-14",
       "sourceLabels": [
         "GitHub"
       ],
       "next": "최종 발표 이후 마무리 여부 확인",
-      "lastActivity": "2026-12-05"
+      "lastActivity": "2026-12-07"
     },
     "currentRepositoryAvailable": true,
     "repositoryActivity": {
-      "lastPushedAt": "2026-12-05T16:02:46Z",
+      "lastPushedAt": "2026-12-11T02:31:49Z",
       "lastCodeChange": "2026-12-05",
-      "checkedOn": "2026-12-07",
-      "recency": "recent_code",
-      "summary": "네 구역 독백과 퍼즐 안내 통합, 기억의 전당 전시물, 배경음악 교체, 최종 결과 보고서·발표 자료 추가까지 확인."
+      "checkedOn": "2026-12-14",
+      "recency": "docs_only",
+      "summary": "12월 7일 발표용 퍼즐 풀이 영상 재촬영과 자막·배경음악 검증 기록 추가. 게임 코드 변경은 12월 5일이 마지막."
     },
     "ideaOrigin": {
       "section": "게임 아이디어",
@@ -1137,12 +1137,12 @@ export const projects = [
     "lifecycle": {
       "state": "active",
       "reason": "최근 14일에 실제 코드 변경이 푸시되어 작업중으로 분류합니다.",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-14",
       "sourceLabels": [
         "GitHub"
       ],
       "next": "3차 발표 이후 최종 정리",
-      "lastActivity": "2026-12-01"
+      "lastActivity": "2026-12-13"
     },
     "currentRepositoryAvailable": true,
     "gallery": [
@@ -1161,11 +1161,11 @@ export const projects = [
     "imageAlt": "Dead Route 상점 앞에서 택배를 전달하는 실제 게임 화면",
     "imageKind": "screenshot",
     "repositoryActivity": {
-      "lastPushedAt": "2026-12-03T02:19:25Z",
+      "lastPushedAt": "2026-12-13T12:36:13Z",
       "lastCodeChange": "2026-12-01",
-      "checkedOn": "2026-12-07",
-      "recency": "recent_code",
-      "summary": "대피소 배달 후 트럭 복귀와 정비 통로, 실녹음 배트·철문 효과음, 3차 발표 자료와 90초 시연 영상 추가 확인."
+      "checkedOn": "2026-12-14",
+      "recency": "docs_only",
+      "summary": "12월 13일 4차 발표용 지인 플레이·인터뷰 90초 영상 추가. 게임 코드 변경은 12월 1일이 마지막."
     },
     "course": "2D 게임 프로그래밍 수업",
     "updatedSummary": "빛과 소음을 피해 좀비 골목을 지나 택배를 배달하는 2D 잠입 게임. 3차 발표와 시연 영상까지 완료."
@@ -1656,27 +1656,27 @@ export const projects = [
     "lifecycle": {
       "state": "active",
       "reason": "최근 14일에 실제 코드 변경이 푸시되어 작업중으로 분류합니다.",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-14",
       "sourceLabels": [
         "GitHub"
       ],
-      "next": "60층 전체 흐름 플레이 검수",
-      "lastActivity": "2026-12-03"
+      "next": "재입학·순위판 포함 장기 플레이 검수",
+      "lastActivity": "2026-12-11"
     },
     "lastCommit": "2026-11-18",
     "repositoryActivity": {
-      "lastPushedAt": "2026-12-04T00:18:10Z",
-      "lastCodeChange": "2026-12-03",
-      "checkedOn": "2026-12-07",
+      "lastPushedAt": "2026-12-11T07:06:55Z",
+      "lastCodeChange": "2026-12-11",
+      "checkedOn": "2026-12-14",
       "recency": "recent_code",
-      "summary": "60층 종례식까지 학교 타워 구현, 모바일 전투 터치 조작, 운동별 체형 변화, 꼬봉 동행과 순위판 추가 확인."
+      "summary": "재입학(영구 배수), 일일 퀘스트, 전 서버 순위판, 머리 위 칭호, 달리기·벤치프레스 모션 개선까지 확인."
     },
     "ideaOrigin": {
       "section": "게임 아이디어",
       "summary": "운동으로 능력치를 반자동 성장시키고 학생 NPC를 상대해 돈을 벌면서 여러 학교를 정복하는 게임 구상.",
       "checkedOn": "2026-11-21"
     },
-    "updatedSummary": "60층 종례식까지 이어지는 학교 타워와 실시간 권투, 모바일 터치 전투를 갖춘 Roblox 성장 게임."
+    "updatedSummary": "60층 학교 타워와 실시간 권투에 재입학·일일 퀘스트·전 서버 순위판을 더한 Roblox 성장 게임."
   },
   {
     "id": "magic-on-shift",
@@ -1723,22 +1723,86 @@ export const projects = [
     "lifecycle": {
       "state": "active",
       "reason": "최근 14일에 실제 코드 변경이 푸시되어 작업중으로 분류합니다.",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-14",
       "sourceLabels": [
         "GitHub"
       ],
-      "next": "랜덤 디펜스 밸런스와 웨이브 흐름 검수",
-      "lastActivity": "2026-12-03"
+      "next": "STOVE 등급 심사와 스토어 공개 준비",
+      "lastActivity": "2026-12-13"
     },
     "lastCommit": "2026-11-18",
     "repositoryActivity": {
-      "lastPushedAt": "2026-12-03T16:31:47Z",
-      "lastCodeChange": "2026-12-03",
-      "checkedOn": "2026-12-07",
+      "lastPushedAt": "2026-12-13T11:41:32Z",
+      "lastCodeChange": "2026-12-13",
+      "checkedOn": "2026-12-14",
       "recency": "recent_code",
-      "summary": "Unity 카페 디펜스 플레이 버전을 저장소에 반영하고, 카드 드로우·판매형 랜덤 디펜스와 캐릭터 8명 보행 아트까지 확인."
+      "summary": "STOVE 스토어 페이지 초안과 등급 심사용 게임 설명서, 안드로이드 소녀 직원 아트와 손님 6종, 구매형 직원 자리 배치까지 확인."
     },
-    "updatedSummary": "로봇 직원과 카드 드로우로 손님 웨이브를 막는 Unity 카페 랜덤 디펜스."
+    "updatedSummary": "로봇 직원과 카드 드로우로 손님 웨이브를 막는 Unity 카페 랜덤 디펜스. STOVE 출시를 준비 중."
+  },
+  {
+    "id": "hwama-jinapdae",
+    "repository": "hwama-jinapdae",
+    "title": "화마 진압대",
+    "shortTitle": "화마 진압대",
+    "category": "game",
+    "status": "Unity 픽셀 액션 · 개발 중",
+    "subtitle": "불을 끄면서 싸우는 소방관 액션",
+    "summary": "호스와 도끼, 교체형 헬멧으로 불의 괴물을 진압하는 Unity 2D 픽셀 액션 로그라이트.",
+    "updatedSummary": "호스·도끼·헬멧 교체로 불의 괴물과 보스 버너를 진압하는 Unity 2D 픽셀 액션 로그라이트.",
+    "tags": [
+      "Unity 6",
+      "C#",
+      "URP",
+      "픽셀 액션"
+    ],
+    "image": null,
+    "problem": "적의 체력뿐 아니라 화력도 줄여야 하는 소방 전투를 읽기 쉬운 액션과 방 단위 진행으로 만들고자 했습니다.",
+    "role": "개인 프로젝트. 기획과 단계별 구현 계획을 세우고 AI 도구와 함께 전투·적·방 구성을 구현했습니다.",
+    "activities": [
+      "640x360 픽셀화 렌더, 툰 셰이더와 화력 연동 불꽃 셰이더",
+      "이동·2단 점프·대시와 호스·도끼 콤보, 헬멧 2슬롯 교체 스킬",
+      "불씨 임프·연기 망령·폭발귀·숯덩이 거인 등 적과 방 템플릿 12개, 보스 버너와 보스방"
+    ],
+    "results": [
+      "단계별 기능 브랜치(기술 검증, 전투 코어, 데모 콘텐츠, 보스 허브)",
+      "규칙별 자동 테스트와 리뷰 반영 기록"
+    ],
+    "learning": [
+      "체력과 화력 두 축의 피해 규칙 설계",
+      "적 종류별 분기를 인터페이스로 분리하는 구조"
+    ],
+    "evidence": [],
+    "scope": "12월 8~11일 비공개 저장소의 기능 브랜치 커밋 기준입니다. 플레이 검수와 출시 여부는 확인하지 않았습니다.",
+    "track": "personal",
+    "kind": "game",
+    "subject": null,
+    "development": null,
+    "previousAttempts": [],
+    "year": "2026",
+    "repoUrl": null,
+    "private": true,
+    "isFork": false,
+    "lastCommit": "2026-12-11",
+    "commitsUrl": null,
+    "currentRepositoryAvailable": true,
+    "lifecycle": {
+      "state": "active",
+      "reason": "12월 8일 저장소를 만든 뒤 보스방까지 매일 코드가 푸시되고 있어 작업중으로 분류합니다.",
+      "checkedOn": "2026-12-14",
+      "sourceLabels": [
+        "GitHub"
+      ],
+      "next": "보스방 플레이 검수와 기능 브랜치 main 병합",
+      "lastActivity": "2026-12-11"
+    },
+    "repositoryActivity": {
+      "lastPushedAt": "2026-12-11T02:54:19Z",
+      "lastCodeChange": "2026-12-11",
+      "checkedOn": "2026-12-14",
+      "recency": "recent_code",
+      "summary": "기술 검증, 전투 코어, 데모 콘텐츠, 보스 허브 브랜치에서 실제 코드 변경 확인. main에는 아직 템플릿만 있습니다."
+    }
   },
   {
     "id": "idea-firefighter",
@@ -2345,6 +2409,18 @@ export const activity = [
       "coffee"
     ],
     "source": "GitHub · 2026.12.07 확인"
+  },
+  {
+    "month": "12",
+    "title": "출시 준비와 새 액션 게임",
+    "text": "Magic on Shift는 STOVE 스토어 페이지와 등급 심사 자료를, Extra Shot, Please!는 한국어·영어와 설정을 갖췄고, 소방관 액션 화마 진압대를 새로 시작했습니다.",
+    "projectIds": [
+      "magic-on-shift",
+      "coffee",
+      "hwama-jinapdae",
+      "school-dominion"
+    ],
+    "source": "GitHub · 2026.12.14 확인"
   }
 ];
 export const ideaNotes = [
